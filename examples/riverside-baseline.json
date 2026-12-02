@@ -1,0 +1,151 @@
+{
+  "name": "现行 · 河岸机房",
+  "receivers": [
+    {
+      "id": "edge",
+      "name": "边缘值班"
+    },
+    {
+      "id": "primary",
+      "name": "平台主值"
+    },
+    {
+      "id": "cold",
+      "name": "制冷巡检"
+    },
+    {
+      "id": "review",
+      "name": "巡检备班"
+    }
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "roots",
+      "priority": 5,
+      "receiver": "primary",
+      "match": [
+        {
+          "key": "signal",
+          "op": "eq",
+          "value": "root"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 2,
+      "interval": 3,
+      "repeat": 6
+    },
+    {
+      "id": "gateway",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 2,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "cooling",
+      "priority": 20,
+      "receiver": "cold",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "cooling"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "review",
+      "match": [],
+      "group_by": [
+        "service"
+      ],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    }
+  ],
+  "mutes": [
+    {
+      "id": "maint-south",
+      "start": 0,
+      "end": 4,
+      "match": [
+        {
+          "key": "cluster",
+          "op": "eq",
+          "value": "south"
+        },
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "reason": "南站网关巡检"
+    },
+    {
+      "id": "root-console",
+      "start": 2,
+      "end": 4,
+      "match": [
+        {
+          "key": "signal",
+          "op": "eq",
+          "value": "root"
+        },
+        {
+          "key": "cluster",
+          "op": "eq",
+          "value": "north"
+        }
+      ],
+      "reason": "根探针切换观察"
+    }
+  ],
+  "inhibitions": [
+    {
+      "id": "co-located",
+      "root": [
+        {
+          "key": "signal",
+          "op": "eq",
+          "value": "root"
+        }
+      ],
+      "target": [
+        {
+          "key": "signal",
+          "op": "eq",
+          "value": "symptom"
+        }
+      ],
+      "equal": [
+        "cluster",
+        "service"
+      ]
+    }
+  ]
+}

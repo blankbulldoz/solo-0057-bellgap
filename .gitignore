@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.bellgap-data/
+.DS_Store

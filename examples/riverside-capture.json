@@ -1,0 +1,188 @@
+{
+  "name": "河岸 · 网关与制冷",
+  "duration": 20,
+  "initial": [
+    {
+      "id": "heartbeat-old",
+      "labels": {
+        "service": "gateway",
+        "cluster": "south",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "backbone"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "id": "relay-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "root",
+        "zone": "backbone"
+      }
+    },
+    {
+      "tick": 1,
+      "id": "http-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 1,
+      "id": "http-south",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "south",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 2,
+      "id": "chiller-north",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 2,
+      "id": "debug-pulse",
+      "kind": "firing",
+      "labels": {
+        "service": "metrics",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 3,
+      "id": "heartbeat-old",
+      "kind": "resolved"
+    },
+    {
+      "tick": 3,
+      "id": "debug-pulse",
+      "kind": "resolved"
+    },
+    {
+      "tick": 4,
+      "id": "batch-south",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "south",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "backbone"
+      }
+    },
+    {
+      "tick": 5,
+      "id": "relay-north",
+      "kind": "resolved"
+    },
+    {
+      "tick": 5,
+      "id": "chiller-aux",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 6,
+      "id": "batch-south",
+      "kind": "resolved"
+    },
+    {
+      "tick": 7,
+      "id": "queue-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "backbone"
+      }
+    },
+    {
+      "tick": 8,
+      "id": "http-south",
+      "kind": "resolved"
+    },
+    {
+      "tick": 9,
+      "id": "chiller-north",
+      "kind": "resolved"
+    },
+    {
+      "tick": 10,
+      "id": "queue-north",
+      "kind": "resolved"
+    },
+    {
+      "tick": 11,
+      "id": "fan-north",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 12,
+      "id": "http-north",
+      "kind": "resolved"
+    },
+    {
+      "tick": 13,
+      "id": "http-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 14,
+      "id": "chiller-aux",
+      "kind": "resolved"
+    },
+    {
+      "tick": 18,
+      "id": "fan-north",
+      "kind": "resolved"
+    }
+  ]
+}

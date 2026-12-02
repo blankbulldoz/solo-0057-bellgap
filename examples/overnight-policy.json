@@ -1,0 +1,146 @@
+{
+  "name": "现行 · 凌晨接班",
+  "receivers": [
+    {
+      "id": "edge",
+      "name": "边缘值班"
+    },
+    {
+      "id": "primary",
+      "name": "平台主值"
+    },
+    {
+      "id": "cold",
+      "name": "制冷巡检"
+    },
+    {
+      "id": "review",
+      "name": "巡检备班"
+    }
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "roots",
+      "priority": 5,
+      "receiver": "primary",
+      "match": [
+        {
+          "key": "signal",
+          "op": "eq",
+          "value": "root"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 2,
+      "interval": 3,
+      "repeat": 6
+    },
+    {
+      "id": "gateway",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 2,
+      "interval": 3,
+      "repeat": 5
+    },
+    {
+      "id": "cooling",
+      "priority": 20,
+      "receiver": "cold",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "cooling"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "review",
+      "match": [],
+      "group_by": [
+        "service"
+      ],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    }
+  ],
+  "mutes": [
+    {
+      "id": "night-maint",
+      "start": 3,
+      "end": 6,
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        },
+        {
+          "key": "cluster",
+          "op": "eq",
+          "value": "east"
+        }
+      ],
+      "reason": "东侧机柜迁线"
+    },
+    {
+      "id": "fiber-panel",
+      "start": 5,
+      "end": 8,
+      "match": [
+        {
+          "key": "zone",
+          "op": "eq",
+          "value": "fiber"
+        }
+      ],
+      "reason": "光纤盘巡检"
+    }
+  ],
+  "inhibitions": [
+    {
+      "id": "co-located",
+      "root": [
+        {
+          "key": "signal",
+          "op": "eq",
+          "value": "root"
+        }
+      ],
+      "target": [
+        {
+          "key": "signal",
+          "op": "eq",
+          "value": "symptom"
+        }
+      ],
+      "equal": [
+        "cluster",
+        "service"
+      ]
+    }
+  ]
+}

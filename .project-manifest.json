@@ -1,0 +1,453 @@
+{
+  "project_name": "鸣隙 Bellgap",
+  "project_shape": "fullstack",
+  "description": "SRE 值班团队在策略上线前导入带时间边界的告警录制和策略，复算静默、同域抑制、路由、分组通知与恢复信号，向接班人提供可独立核查的通知证据。",
+  "modules": [
+    {
+      "id": "http",
+      "name": "环回 HTTP 与资源",
+      "paths": [
+        "bellgap/http.py",
+        "bellgap/static.py",
+        "bellgap/__main__.py"
+      ],
+      "responsibility": "环回 HTTP 与资源",
+      "owned_facts": "本地请求边界、响应和档案附件",
+      "consumers": [
+        "application",
+        "screen"
+      ]
+    },
+    {
+      "id": "application",
+      "name": "材料与演练入口",
+      "paths": [
+        "bellgap/api.py",
+        "bellgap/materials.py"
+      ],
+      "responsibility": "材料与演练入口",
+      "owned_facts": "规范化、对象和摘要引用、用例编排",
+      "consumers": [
+        "http"
+      ]
+    },
+    {
+      "id": "capture",
+      "name": "录制与活跃事实",
+      "paths": [
+        "bellgap/capture.py",
+        "bellgap/activity.py",
+        "bellgap/events.py"
+      ],
+      "responsibility": "录制与活跃事实",
+      "owned_facts": "开场、分钟帧、状态转换和事件顺序",
+      "consumers": [
+        "application",
+        "decisions",
+        "replay"
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "策略与匹配",
+      "paths": [
+        "bellgap/policy.py",
+        "bellgap/receivers.py",
+        "bellgap/routes.py",
+        "bellgap/matcher.py",
+        "bellgap/schema.py"
+      ],
+      "responsibility": "策略与匹配",
+      "owned_facts": "接收端引用、优先规则、兜底、比较谓词和分组参数",
+      "consumers": [
+        "application",
+        "decisions",
+        "replay"
+      ]
+    },
+    {
+      "id": "decisions",
+      "name": "逐时刻裁决",
+      "paths": [
+        "bellgap/decision.py",
+        "bellgap/mutes.py",
+        "bellgap/inhibitions.py"
+      ],
+      "responsibility": "逐时刻裁决",
+      "owned_facts": "生效静默、同域活跃根与首匹配证据",
+      "consumers": [
+        "replay",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "replay",
+      "name": "分组通知引擎",
+      "paths": [
+        "bellgap/engine.py",
+        "bellgap/clock.py",
+        "bellgap/groups.py",
+        "bellgap/keys.py",
+        "bellgap/notices.py",
+        "bellgap/trace.py"
+      ],
+      "responsibility": "分组通知引擎",
+      "owned_facts": "分钟边界、组身份与可见成员、发送锚点、展开预算",
+      "consumers": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "name": "结果与证据投影",
+      "paths": [
+        "bellgap/rehearsal.py",
+        "bellgap/compare.py",
+        "bellgap/explain.py"
+      ],
+      "responsibility": "结果与证据投影",
+      "owned_facts": "回放报告、首达位置与告警追查",
+      "consumers": [
+        "application",
+        "archive",
+        "screen"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "本机内容存储",
+      "paths": [
+        "bellgap/codec.py",
+        "bellgap/vault.py"
+      ],
+      "responsibility": "本机内容存储",
+      "owned_facts": "规范字节、摘要身份与原子替换",
+      "consumers": [
+        "application",
+        "archive"
+      ]
+    },
+    {
+      "id": "archive",
+      "name": "交接复算",
+      "paths": [
+        "bellgap/archive.py"
+      ],
+      "responsibility": "交接复算",
+      "owned_facts": "档案规约、输入与报告绑定",
+      "consumers": [
+        "application",
+        "http"
+      ]
+    },
+    {
+      "id": "screen",
+      "name": "浏览器演练台",
+      "paths": [
+        "bellgap/web/index.html",
+        "bellgap/web/main.js",
+        "bellgap/web/client.js",
+        "bellgap/web/dom.js",
+        "bellgap/web/details.js",
+        "bellgap/web/materials.js",
+        "bellgap/web/timeline.js",
+        "bellgap/web/base.css",
+        "bellgap/web/workspace.css",
+        "bellgap/web/timeline.css"
+      ],
+      "responsibility": "浏览器演练台",
+      "owned_facts": "材料、策略版本、接收端泳道及可追查记录",
+      "consumers": [
+        "http"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "validate-policy",
+      "name": "预检策略",
+      "entry": "POST /api/validate (policy)",
+      "success": "合法策略显示内容摘要，无效策略给出具体规则",
+      "failure": "重复优先级或无效引用返回具体错误",
+      "verification": "python3 -m bellgap --check=validate-policy",
+      "steps": [
+        "检查引用、路由顺序和时钟关系",
+        "规范化策略并求内容摘要"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "policy",
+        "storage"
+      ]
+    },
+    {
+      "id": "register-policy",
+      "name": "登记策略版",
+      "entry": "POST /api/items (policy)",
+      "success": "同定义复用内容 ID，修订另存",
+      "failure": "非法策略拒绝持久化，内容相异的同名策略使用不同标识",
+      "verification": "python3 -m bellgap --check=register-policy",
+      "steps": [
+        "规范化策略",
+        "按摘要原子保存并读回"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "policy",
+        "storage"
+      ]
+    },
+    {
+      "id": "validate-capture",
+      "name": "预检告警录制",
+      "entry": "POST /api/validate (capture)",
+      "success": "按回放时钟归并，非法序列定位到事件",
+      "failure": "重复触发、孤立恢复和结束分钟事件拒绝",
+      "verification": "python3 -m bellgap --check=validate-capture",
+      "steps": [
+        "读开场和全部事件",
+        "验证身份状态转换并求摘要"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "capture",
+        "storage"
+      ]
+    },
+    {
+      "id": "register-capture",
+      "name": "固定录制",
+      "entry": "POST /api/items (capture)",
+      "success": "开场状态和事件均被内容标识固定",
+      "failure": "同名但开场成员不同的录制拥有独立摘要",
+      "verification": "python3 -m bellgap --check=register-capture",
+      "steps": [
+        "校验完整时间区间",
+        "按规范事实落盘"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "capture",
+        "storage"
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": "检查瞬时裁决",
+      "entry": "POST /api/inspect",
+      "success": "显示选择的路由、静默和根告警",
+      "failure": "结束时刻或之后拒绝检查",
+      "verification": "python3 -m bellgap --check=inspect",
+      "steps": [
+        "按请求分钟还原活跃身份",
+        "首匹配路由并查两种抑止证据"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "capture",
+        "policy",
+        "decisions",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "replay",
+      "name": "生成通知预演",
+      "entry": "POST /api/replay",
+      "success": "给出首次、更新、重复、恢复和未完成组",
+      "failure": "超出记录范围或展开预算时停止并明确报错",
+      "verification": "python3 -m bellgap --check=replay",
+      "steps": [
+        "合并事件、静默与组时钟边界",
+        "产出有序通知、裁决变化和末态"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "capture",
+        "policy",
+        "decisions",
+        "replay",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "explain",
+      "name": "追查通知",
+      "entry": "POST /api/explain",
+      "success": "按身份列事件状态、在场裁决、已送记录",
+      "failure": "从未出现在录制中的身份返回不存在",
+      "verification": "python3 -m bellgap --check=explain",
+      "steps": [
+        "抽取未结束或重复触发的原始身份记录",
+        "联合裁决、通知批次与组末态"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "capture",
+        "decisions",
+        "replay",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "对照策略",
+      "entry": "POST /api/compare",
+      "success": "列告警到接收人的首次差异及缺失",
+      "failure": "同策略首达差异为空，接收端改道显示一出一入",
+      "verification": "python3 -m bellgap --check=compare",
+      "steps": [
+        "以相同录制独立运行策略",
+        "按告警与接收端对齐首次投递"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "policy",
+        "capture",
+        "decisions",
+        "replay",
+        "evaluation",
+        "screen"
+      ]
+    },
+    {
+      "id": "seal",
+      "name": "封存实验",
+      "entry": "POST /api/seal",
+      "success": "形成带输入与结果摘要的档案",
+      "failure": "超过复算体积限制的报告拒绝封存",
+      "verification": "python3 -m bellgap --check=seal",
+      "steps": [
+        "构造版本绑定的完整回放档案",
+        "确认可下载复算体积后原子保存"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "evaluation",
+        "replay",
+        "archive",
+        "storage"
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "复算交接档案",
+      "entry": "POST /api/verify",
+      "success": "回报档案一致或明确拒绝",
+      "failure": "摘要或规约不一致时拒绝",
+      "verification": "python3 -m bellgap --check=verify",
+      "steps": [
+        "读取自带材料并规范化",
+        "重跑并比对内容摘要及重放摘要"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "archive",
+        "evaluation",
+        "replay",
+        "storage"
+      ]
+    },
+    {
+      "id": "catalog",
+      "name": "查看实验历史",
+      "entry": "GET /api/items?kind=archive",
+      "success": "重启后仍能读取已保存的策略、录制和实验",
+      "failure": "未知类型拒绝，单个损坏对象可标记不可读",
+      "verification": "python3 -m bellgap --check=catalog",
+      "steps": [
+        "按类型及摘要游标读目录",
+        "区分材料名称和可用状态"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "screen"
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "下载交接证据",
+      "entry": "GET /api/receipt/{id}",
+      "success": "离线档案含输入、报告、摘要及规约版本",
+      "failure": "未知 ID 返回不存在，本地摘要不符时拒绝",
+      "verification": "python3 -m bellgap --check=receipt",
+      "steps": [
+        "按摘要读取已封存档案",
+        "送出固定 JSON 及附件文件名"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "time_semantics",
+      "policy_rules",
+      "error_propagation",
+      "idempotency",
+      "export_freeze",
+      "versioning_audit",
+      "lineage",
+      "snapshot_consistency",
+      "capacity"
+    ],
+    "mechanism_evidence": {
+      "state_machine": [
+        "validate-capture",
+        "replay"
+      ],
+      "time_semantics": [
+        "inspect",
+        "replay"
+      ],
+      "policy_rules": [
+        "validate-policy",
+        "inspect"
+      ],
+      "error_propagation": [
+        "validate-capture",
+        "verify"
+      ],
+      "idempotency": [
+        "register-policy",
+        "register-capture",
+        "seal"
+      ],
+      "export_freeze": [
+        "seal",
+        "receipt"
+      ],
+      "versioning_audit": [
+        "seal",
+        "verify"
+      ],
+      "lineage": [
+        "explain"
+      ],
+      "snapshot_consistency": [
+        "compare",
+        "verify"
+      ],
+      "capacity": [
+        "replay",
+        "seal"
+      ]
+    }
+  }
+}

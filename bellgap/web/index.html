@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f27">
+  <title>鸣隙 · 告警演练台</title>
+  <link rel="stylesheet" href="/web/base.css">
+  <link rel="stylesheet" href="/web/workspace.css">
+  <link rel="stylesheet" href="/web/timeline.css">
+  <script type="module" src="/web/main.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><strong>鸣隙</strong><span class="brand-caption">告警演练台</span></div>
+      <span class="mode"><span aria-hidden="true"></span>离线演练</span>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="workspace-head">
+      <div><h1>策略回放</h1><p id="material-title">正在载入录制</p></div>
+      <div class="actionbar">
+        <button id="load-sample" class="button light" type="button">切换样例</button>
+        <button id="replay" class="button dark" type="button">运行对照 <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="columns">
+      <section class="workbench" aria-label="回放结果">
+        <article class="card results">
+          <div class="card-title timeline-head">
+            <div><h2>通知时间线</h2><p id="time-label">告警录制时间</p></div>
+            <fieldset class="segmented" aria-label="所选策略">
+              <label><input type="radio" name="side" value="before" checked>现行</label>
+              <label><input type="radio" name="side" value="after">候选</label>
+            </fieldset>
+          </div>
+          <div class="stats" id="stats" aria-live="polite"></div>
+          <div class="chart-scroll"><div id="timeline" aria-label="按接收端排列的通知"></div></div>
+          <div class="timeline-foot" id="legend" aria-label="通知图例"></div>
+          <section class="selected-notice" id="selected-notice" aria-live="polite" hidden></section>
+        </article>
+        <article class="card">
+          <div class="card-title"><div><h2>接收端首达变化</h2><p>按告警与接收端核对两版策略</p></div></div>
+          <div class="table-scroll" id="effects"></div>
+        </article>
+        <article class="card">
+          <div class="card-title"><div><h2>瞬时裁决</h2><p>查看指定分钟的活跃告警与抑制证据</p></div>
+            <form id="inspect-form" class="inline-form"><label for="tick">分钟</label><input id="tick" type="number" value="2" min="0" required><button class="button light">检查</button></form>
+          </div>
+          <div id="decisions" class="table-scroll"></div>
+        </article>
+        <article class="card" id="explain-panel">
+          <div class="card-title"><div><h2>告警追查</h2></div>
+            <form id="explain-form" class="inline-form"><label for="alert" class="sr-only">告警</label><select id="alert" required><option value="">选择告警</option></select><button class="button light">查看</button></form>
+          </div>
+          <div id="explanation" class="detail" aria-live="polite"></div>
+        </article>
+      </section>
+      <aside aria-label="输入与交接" class="materials">
+        <article class="card">
+          <div class="card-title"><h2>演练材料</h2></div>
+          <div class="material-list" id="materials"></div>
+        </article>
+        <article class="card handoff">
+          <div class="card-title"><h2>交接档案</h2></div>
+          <div class="panel-body">
+            <p>固定当前所选策略、录制和通知报告。</p>
+            <button id="seal" class="button light full">封存当前策略</button>
+            <a id="receipt" class="text-link" hidden>下载封存档案</a>
+            <label class="text-link import-link" for="verify">复算档案文件</label>
+            <input id="verify" class="sr-only" type="file" accept=".json,application/json">
+            <p id="archive-status" role="status"></p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-title"><h2>材料历史</h2><button id="history-reload" class="text-link">刷新</button></div>
+          <div class="panel-body">
+            <label class="sr-only" for="history-kind">材料种类</label>
+            <select id="history-kind"><option value="policy">策略</option><option value="capture">录制</option><option value="archive">交接档案</option></select>
+            <div id="history"></div>
+            <button id="history-next" class="text-link" hidden>下一页</button>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+  "name": "凌晨 · 双队换班",
+  "duration": 22,
+  "initial": [
+    {
+      "id": "old-east",
+      "labels": {
+        "service": "gateway",
+        "cluster": "east",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "fiber"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "id": "base-ping",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom"
+      }
+    },
+    {
+      "tick": 0,
+      "id": "api-latency",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": ""
+      }
+    },
+    {
+      "tick": 0,
+      "id": "api-drop",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "fiber"
+      }
+    },
+    {
+      "tick": 1,
+      "id": "control",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 2,
+      "id": "control-root",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "root",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 2,
+      "id": "db-east",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "east",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "fiber"
+      }
+    },
+    {
+      "tick": 4,
+      "id": "api-drop",
+      "kind": "resolved"
+    },
+    {
+      "tick": 5,
+      "id": "base-ping",
+      "kind": "resolved"
+    },
+    {
+      "tick": 6,
+      "id": "control-root",
+      "kind": "resolved"
+    },
+    {
+      "tick": 7,
+      "id": "api-drop",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 8,
+      "id": "control",
+      "kind": "resolved"
+    },
+    {
+      "tick": 9,
+      "id": "control",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 10,
+      "id": "old-east",
+      "kind": "resolved"
+    },
+    {
+      "tick": 12,
+      "id": "api-latency",
+      "kind": "resolved"
+    },
+    {
+      "tick": 13,
+      "id": "api-drop",
+      "kind": "resolved"
+    },
+    {
+      "tick": 13,
+      "id": "battery",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "fiber"
+      }
+    },
+    {
+      "tick": 15,
+      "id": "control",
+      "kind": "resolved"
+    },
+    {
+      "tick": 17,
+      "id": "db-east",
+      "kind": "resolved"
+    },
+    {
+      "tick": 19,
+      "id": "switch",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    }
+  ]
+}

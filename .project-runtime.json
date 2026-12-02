@@ -1,0 +1,67 @@
+{
+  "language": "Python + HTML + CSS + JavaScript",
+  "project_shape": "fullstack",
+  "requirements": [
+    "Python 3.11+",
+    "支持原生 ES 模块的浏览器"
+  ],
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "build_command": "python3 -m compileall -q bellgap",
+  "run_command": "python3 -m bellgap",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "validate-policy",
+      "command": "python3 -m bellgap --check=validate-policy"
+    },
+    {
+      "workflow_id": "register-policy",
+      "command": "python3 -m bellgap --check=register-policy"
+    },
+    {
+      "workflow_id": "validate-capture",
+      "command": "python3 -m bellgap --check=validate-capture"
+    },
+    {
+      "workflow_id": "register-capture",
+      "command": "python3 -m bellgap --check=register-capture"
+    },
+    {
+      "workflow_id": "inspect",
+      "command": "python3 -m bellgap --check=inspect"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "python3 -m bellgap --check=replay"
+    },
+    {
+      "workflow_id": "explain",
+      "command": "python3 -m bellgap --check=explain"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "python3 -m bellgap --check=compare"
+    },
+    {
+      "workflow_id": "seal",
+      "command": "python3 -m bellgap --check=seal"
+    },
+    {
+      "workflow_id": "verify",
+      "command": "python3 -m bellgap --check=verify"
+    },
+    {
+      "workflow_id": "catalog",
+      "command": "python3 -m bellgap --check=catalog"
+    },
+    {
+      "workflow_id": "receipt",
+      "command": "python3 -m bellgap --check=receipt"
+    }
+  ]
+}

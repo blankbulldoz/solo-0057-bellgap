@@ -1,0 +1,1016 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "基础设施",
+  "project_subdirection": "SRE & Ops",
+  "supported_task_types": [
+    "功能开发",
+    "功能优化",
+    "代码重构",
+    "依赖升级与迁移",
+    "质量保障",
+    "项目维护",
+    "技术讨论",
+    "问题排查与诊断",
+    "部署运维",
+    "泛Agent需求"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "规则裁决、组时钟和比较结果可支持维护计划、值班接收归属、可达性和发送预算新能力。",
+      "source_anchors": [
+        "bellgap/decision.py",
+        "bellgap/routes.py",
+        "bellgap/groups.py",
+        "bellgap/compare.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "结束边界、策略版本和首达投影允许扩展已有回放及交接语义。",
+      "source_anchors": [
+        "bellgap/engine.py",
+        "bellgap/compare.py",
+        "bellgap/archive.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "冻结前工作流通过，没有已确认且适合独立出题的契约违例。"
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "逐时刻快照与边界回放都调用裁决，适合保持顺序与根证据的规则求值边界重构。",
+      "source_anchors": [
+        "bellgap/decision.py",
+        "bellgap/rehearsal.py",
+        "bellgap/engine.py",
+        "bellgap/inhibitions.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "supported",
+      "reason": "文件内容库可迁移到标准库 SQLite，现有材料与游标、下载 ID、规约复算提供迁移契约。",
+      "source_anchors": [
+        "bellgap/vault.py",
+        "bellgap/codec.py",
+        "bellgap/api.py",
+        "bellgap/archive.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "有独立的通知语义、边界规则、等价输入和档案完整性可作为回归验证目标。",
+      "source_anchors": [
+        "bellgap/groups.py",
+        "bellgap/notices.py",
+        "bellgap/compare.py",
+        "bellgap/archive.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "策略交接有确定的材料指纹、时钟边界和跨实例复算，用于编写带停止条件的值班交接规程。",
+      "source_anchors": [
+        "bellgap/capture.py",
+        "bellgap/clock.py",
+        "bellgap/archive.py",
+        "bellgap/checks.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "左边界、空窗与末态证据允许从现有契约分析通知可证结论与交接选择。",
+      "source_anchors": [
+        "bellgap/capture.py",
+        "bellgap/groups.py",
+        "bellgap/engine.py",
+        "bellgap/compare.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "两套有对照的样例和追查路径可验证通知缺口的多个竞争机制。",
+      "source_anchors": [
+        "bellgap/routes.py",
+        "bellgap/decision.py",
+        "bellgap/inhibitions.py",
+        "bellgap/explain.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "环回进程、独立数据目录及固定档案允许在双实例交接时实测切换、恢复和回读一致性。",
+      "source_anchors": [
+        "bellgap/http.py",
+        "bellgap/__main__.py",
+        "bellgap/vault.py",
+        "bellgap/archive.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "supported",
+      "reason": "可用交接档案和解释结果作值班证据，形成面向不同接收团队的上线交接材料并复核缺口。",
+      "source_anchors": [
+        "bellgap/api.py",
+        "bellgap/explain.py",
+        "bellgap/compare.py",
+        "bellgap/archive.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {},
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "capture",
+      "label": "告警录制",
+      "relations": [
+        "opening",
+        "event"
+      ],
+      "invariants": [
+        "时域是从零开始的半开区间，使用同一份录制比较策略"
+      ]
+    },
+    {
+      "id": "opening",
+      "label": "开场事实",
+      "relations": [
+        "capture",
+        "alert"
+      ],
+      "invariants": [
+        "触发身份唯一，只列边界前仍活跃告警"
+      ]
+    },
+    {
+      "id": "event",
+      "label": "告警事件",
+      "relations": [
+        "capture",
+        "alert"
+      ],
+      "invariants": [
+        "同一分钟同一 ID 至多一项事件"
+      ]
+    },
+    {
+      "id": "alert",
+      "label": "告警身份",
+      "relations": [
+        "opening",
+        "event",
+        "decision",
+        "group"
+      ],
+      "invariants": [
+        "一个触发周期内标签固定，可在恢复后携新标签重报"
+      ]
+    },
+    {
+      "id": "policy",
+      "label": "通知策略",
+      "relations": [
+        "route",
+        "receiver",
+        "mute",
+        "inhibition"
+      ],
+      "invariants": [
+        "恰有最后兜底，路由引用真实接收端"
+      ]
+    },
+    {
+      "id": "route",
+      "label": "路由",
+      "relations": [
+        "policy",
+        "receiver",
+        "group"
+      ],
+      "invariants": [
+        "有不同优先序，命中首项即可唯一归属"
+      ]
+    },
+    {
+      "id": "receiver",
+      "label": "接收端",
+      "relations": [
+        "route",
+        "notice"
+      ],
+      "invariants": [
+        "是模拟通知的可追踪目标"
+      ]
+    },
+    {
+      "id": "mute",
+      "label": "静默窗口",
+      "relations": [
+        "policy",
+        "alert",
+        "decision"
+      ],
+      "invariants": [
+        "只在半开时间窗中阻断可见性"
+      ]
+    },
+    {
+      "id": "inhibition",
+      "label": "同域抑制规则",
+      "relations": [
+        "policy",
+        "alert",
+        "decision"
+      ],
+      "invariants": [
+        "根与目标不同身份，关联键必须都存在且相等"
+      ]
+    },
+    {
+      "id": "decision",
+      "label": "瞬时裁决",
+      "relations": [
+        "alert",
+        "route",
+        "mute",
+        "inhibition"
+      ],
+      "invariants": [
+        "静默及抑制证据均可保留，活跃态独立"
+      ]
+    },
+    {
+      "id": "group",
+      "label": "通知组",
+      "relations": [
+        "route",
+        "alert",
+        "notice"
+      ],
+      "invariants": [
+        "路由和配置键确定组身份，缺失与空值分离"
+      ]
+    },
+    {
+      "id": "notice",
+      "label": "模拟通知",
+      "relations": [
+        "group",
+        "receiver",
+        "alert"
+      ],
+      "invariants": [
+        "首次、更新、重复、恢复带分钟和成员证据"
+      ]
+    },
+    {
+      "id": "material",
+      "label": "内容寻址材料",
+      "relations": [
+        "capture",
+        "policy",
+        "archive"
+      ],
+      "invariants": [
+        "规范对象决定存储 ID，读回须复核摘要"
+      ]
+    },
+    {
+      "id": "archive",
+      "label": "交接档案",
+      "relations": [
+        "policy",
+        "capture",
+        "notice",
+        "material"
+      ],
+      "invariants": [
+        "规约、原材料、报告和档案摘要绑定"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "alert",
+      "states": [
+        "不在场",
+        "活跃"
+      ],
+      "transitions": [
+        "不在场→触发后活跃",
+        "活跃→恢复后不在场"
+      ],
+      "invariants": [
+        "开场可直接活跃，重复触发和孤立恢复无效"
+      ]
+    },
+    {
+      "subject": "mute",
+      "states": [
+        "待生效",
+        "生效",
+        "结束"
+      ],
+      "transitions": [
+        "待生效→开始分钟生效",
+        "生效→结束分钟移除"
+      ],
+      "invariants": [
+        "结束分钟不参与裁决"
+      ]
+    },
+    {
+      "subject": "decision",
+      "states": [
+        "不在场",
+        "可发送",
+        "受阻"
+      ],
+      "transitions": [
+        "活跃进入可发送或受阻",
+        "随根、静默边界或事件改变",
+        "恢复后退出裁决"
+      ],
+      "invariants": [
+        "静默根可继续抑制目标"
+      ]
+    },
+    {
+      "subject": "group",
+      "states": [
+        "未建组",
+        "待首发",
+        "已发",
+        "待恢复"
+      ],
+      "transitions": [
+        "首成员入组→待首发",
+        "首发前清空→未建组",
+        "首次发送→已发",
+        "清空→待恢复",
+        "成员返回→已发",
+        "恢复发送→未建组"
+      ],
+      "invariants": [
+        "相同最近发送锚点决定变化与重复各自的资格时间"
+      ]
+    },
+    {
+      "subject": "material",
+      "states": [
+        "未保存",
+        "可取回",
+        "不可读"
+      ],
+      "transitions": [
+        "保存有效材料→可取回",
+        "摘要不符→不可读"
+      ],
+      "invariants": [
+        "同内容 ID 可复用，目录状态对应当前读回结果"
+      ]
+    },
+    {
+      "subject": "archive",
+      "states": [
+        "待构造",
+        "已封存",
+        "复算一致",
+        "复算拒绝"
+      ],
+      "transitions": [
+        "固定输入复算→封存",
+        "已封存→复算一致或拒绝"
+      ],
+      "invariants": [
+        "内容摘要和以现行规约复算的摘要均须一致"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "版本化与审计",
+      "occupied_by": [
+        "policy",
+        "material",
+        "archive"
+      ],
+      "available": true
+    },
+    {
+      "family": "静默与裁决",
+      "occupied_by": [
+        "mute",
+        "decision"
+      ],
+      "available": true
+    },
+    {
+      "family": "值班路由",
+      "occupied_by": [
+        "route",
+        "receiver"
+      ],
+      "available": true
+    },
+    {
+      "family": "规则分析",
+      "occupied_by": [
+        "policy",
+        "inhibition"
+      ],
+      "available": true
+    },
+    {
+      "family": "通知调度",
+      "occupied_by": [
+        "group",
+        "notice"
+      ],
+      "available": true
+    },
+    {
+      "family": "时钟与连续性",
+      "occupied_by": [
+        "capture",
+        "group"
+      ],
+      "available": true
+    },
+    {
+      "family": "批次谱系",
+      "occupied_by": [
+        "notice",
+        "alert"
+      ],
+      "available": true
+    },
+    {
+      "family": "交接与封存",
+      "occupied_by": [
+        "archive",
+        "material"
+      ],
+      "available": true
+    },
+    {
+      "family": "告警语义验证",
+      "occupied_by": [
+        "event",
+        "notice"
+      ],
+      "available": true
+    },
+    {
+      "family": "历史可证性",
+      "occupied_by": [
+        "opening",
+        "group"
+      ],
+      "available": true
+    },
+    {
+      "family": "多因素诊断",
+      "occupied_by": [
+        "mute",
+        "inhibition"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "maintenance-design",
+      "workflow_id": "inspect",
+      "anchor": "显示选择的路由、静默和根告警",
+      "entry": "matching_mutes",
+      "distinct_outcome": "可用已知维护范围派生可审查静默",
+      "mechanism": "policy_rules",
+      "source_anchors": [
+        "bellgap/mutes.py"
+      ]
+    },
+    {
+      "id": "roster-routing",
+      "workflow_id": "replay",
+      "anchor": "给出首次、更新、重复、恢复和未完成组",
+      "entry": "advance",
+      "distinct_outcome": "同一逻辑接收端按真实值班时刻验证交接",
+      "mechanism": "time_semantics",
+      "source_anchors": [
+        "bellgap/groups.py"
+      ]
+    },
+    {
+      "id": "reachable-policy",
+      "workflow_id": "validate-policy",
+      "anchor": "合法策略显示内容摘要，无效策略给出具体规则",
+      "entry": "select_route",
+      "distinct_outcome": "对上线策略报告可成立路径、证据及分析界限",
+      "mechanism": "policy_rules",
+      "source_anchors": [
+        "bellgap/routes.py"
+      ]
+    },
+    {
+      "id": "receiver-budget",
+      "workflow_id": "replay",
+      "anchor": "给出首次、更新、重复、恢复和未完成组",
+      "entry": "run",
+      "distinct_outcome": "用共享接收时隙验证组队列的可行排程",
+      "mechanism": "capacity",
+      "source_anchors": [
+        "bellgap/engine.py"
+      ]
+    },
+    {
+      "id": "open-boundary",
+      "workflow_id": "validate-capture",
+      "anchor": "按回放时钟归并，非法序列定位到事件",
+      "entry": "parse_capture",
+      "distinct_outcome": "从接片材料判定开场连续性",
+      "mechanism": "time_semantics",
+      "source_anchors": [
+        "bellgap/capture.py"
+      ]
+    },
+    {
+      "id": "clock-carry",
+      "workflow_id": "replay",
+      "anchor": "给出首次、更新、重复、恢复和未完成组",
+      "entry": "describe",
+      "distinct_outcome": "允许在证据连续时承接发送锚点",
+      "mechanism": "state_machine",
+      "source_anchors": [
+        "bellgap/groups.py"
+      ]
+    },
+    {
+      "id": "batch-lineage",
+      "workflow_id": "compare",
+      "anchor": "列告警到接收人的首次差异及缺失",
+      "entry": "first_deliveries",
+      "distinct_outcome": "解释跨接收端、跨组的批次来源和去向",
+      "mechanism": "lineage",
+      "source_anchors": [
+        "bellgap/compare.py"
+      ]
+    },
+    {
+      "id": "mute-revision",
+      "workflow_id": "register-policy",
+      "anchor": "同定义复用内容 ID，修订另存",
+      "entry": "save",
+      "distinct_outcome": "发布缩短静默的独立版本并核对重叠效果",
+      "mechanism": "versioning_audit",
+      "source_anchors": [
+        "bellgap/vault.py"
+      ]
+    },
+    {
+      "id": "evidence-oracle",
+      "workflow_id": "verify",
+      "anchor": "回报档案一致或明确拒绝",
+      "entry": "verify",
+      "distinct_outcome": "独立区分相等计数下的语义结果",
+      "mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "bellgap/archive.py"
+      ]
+    },
+    {
+      "id": "uncertain-opening",
+      "workflow_id": "replay",
+      "anchor": "给出首次、更新、重复、恢复和未完成组",
+      "entry": "replay",
+      "distinct_outcome": "区分确定或因未知开场发送历史而不确定的结果",
+      "mechanism": "time_semantics",
+      "source_anchors": [
+        "bellgap/rehearsal.py"
+      ]
+    },
+    {
+      "id": "counterfactual",
+      "workflow_id": "explain",
+      "anchor": "按身份列事件状态、在场裁决、已送记录",
+      "entry": "explain",
+      "distinct_outcome": "用可复算的单项与组合调整区分阻塞原因",
+      "mechanism": "lineage",
+      "source_anchors": [
+        "bellgap/explain.py"
+      ]
+    },
+    {
+      "id": "portable-receipt",
+      "workflow_id": "receipt",
+      "anchor": "离线档案含输入、报告、摘要及规约版本",
+      "entry": "read",
+      "distinct_outcome": "旧导出可跨新存储实例按原规约核查",
+      "mechanism": "export_freeze",
+      "source_anchors": [
+        "bellgap/api.py"
+      ]
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "validate-policy",
+      "description": "重复优先级使首匹配不可判定",
+      "observable_failure": "重复优先级或无效引用返回具体错误"
+    },
+    {
+      "workflow_id": "register-policy",
+      "description": "同时登记两个同名版本不得相互覆盖",
+      "observable_failure": "非法策略拒绝持久化，内容相异的同名策略使用不同标识"
+    },
+    {
+      "workflow_id": "validate-capture",
+      "description": "重复触发和孤立恢复需要区分",
+      "observable_failure": "重复触发、孤立恢复和结束分钟事件拒绝"
+    },
+    {
+      "workflow_id": "register-capture",
+      "description": "左边界事件不能替代开场仍在报警的事实",
+      "observable_failure": "同名但开场成员不同的录制拥有独立摘要"
+    },
+    {
+      "workflow_id": "inspect",
+      "description": "静默根告警仍提供抑制证据",
+      "observable_failure": "结束时刻或之后拒绝检查"
+    },
+    {
+      "workflow_id": "replay",
+      "description": "临界点解除静默或收到恢复会改变出站内容",
+      "observable_failure": "超出记录范围或展开预算时停止并明确报错"
+    },
+    {
+      "workflow_id": "explain",
+      "description": "裁决可见与分组等待是不同阶段",
+      "observable_failure": "从未出现在录制中的身份返回不存在"
+    },
+    {
+      "workflow_id": "compare",
+      "description": "跨组移动无法直接以旧接收组 ID 定位",
+      "observable_failure": "同策略首达差异为空，接收端改道显示一出一入"
+    },
+    {
+      "workflow_id": "seal",
+      "description": "策略变动不能重写既有证据",
+      "observable_failure": "超过复算体积限制的报告拒绝封存"
+    },
+    {
+      "workflow_id": "verify",
+      "description": "一个格式合法的报告仍可能与输入不一致",
+      "observable_failure": "摘要或规约不一致时拒绝"
+    },
+    {
+      "workflow_id": "catalog",
+      "description": "缺失或损坏的记录不能被误显示为成功",
+      "observable_failure": "未知类型拒绝，单个损坏对象可标记不可读"
+    },
+    {
+      "workflow_id": "receipt",
+      "description": "浏览器下载应与复算对象完全对应",
+      "observable_failure": "未知 ID 返回不存在，本地摘要不符时拒绝"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "maintenance-design",
+      "task_type": "功能开发",
+      "capability_family": "静默与裁决",
+      "subject": "维护候选",
+      "state": "有重叠窗口且紧急告警会受根影响",
+      "invariant": "保护关键告警的指定接收端及时可见",
+      "observable": "可登记的静默草案或可重放反例",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "bellgap/mutes.py",
+        "bellgap/decision.py",
+        "bellgap/inhibitions.py",
+        "bellgap/groups.py",
+        "bellgap/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/mutes.py",
+          "bellgap/decision.py",
+          "bellgap/inhibitions.py",
+          "bellgap/groups.py",
+          "bellgap/compare.py"
+        ],
+        "functions": [
+          "evaluate",
+          "compare"
+        ]
+      },
+      "extension_seam_id": "maintenance-design"
+    },
+    {
+      "id": "roster-routing",
+      "task_type": "功能开发",
+      "capability_family": "值班路由",
+      "subject": "值班人",
+      "state": "轮换交接与成批发送跨时段",
+      "invariant": "通知归属由发送时刻决定且接收交接线索可查",
+      "observable": "带成员和实际归属的接收班线",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "bellgap/receivers.py",
+        "bellgap/groups.py",
+        "bellgap/engine.py",
+        "bellgap/notices.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/receivers.py",
+          "bellgap/groups.py",
+          "bellgap/engine.py",
+          "bellgap/notices.py"
+        ],
+        "functions": [
+          "advance",
+          "notification"
+        ]
+      },
+      "extension_seam_id": "roster-routing"
+    },
+    {
+      "id": "reachable-policy",
+      "task_type": "功能开发",
+      "capability_family": "规则分析",
+      "subject": "路由和抑制规则",
+      "state": "优先规则覆盖、关联键空值及根自抑制",
+      "invariant": "见证必须同时满足告警身份、路由和抑制条件",
+      "observable": "可重放的见证或可解释的不可达判断",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "bellgap/routes.py",
+        "bellgap/matcher.py",
+        "bellgap/inhibitions.py",
+        "bellgap/decision.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/routes.py",
+          "bellgap/matcher.py",
+          "bellgap/inhibitions.py",
+          "bellgap/decision.py"
+        ],
+        "functions": [
+          "select_route",
+          "root_indexes"
+        ]
+      },
+      "extension_seam_id": "reachable-policy"
+    },
+    {
+      "id": "receiver-budget",
+      "task_type": "功能开发",
+      "capability_family": "通知调度",
+      "subject": "接收资源",
+      "state": "多个组的有资格分钟接近且不同最后时限",
+      "invariant": "等待和间隔下限以及关键告警交付条件",
+      "observable": "资源约束下的可核对发送时隙或无解说明",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "bellgap/engine.py",
+        "bellgap/groups.py",
+        "bellgap/keys.py",
+        "bellgap/clock.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/engine.py",
+          "bellgap/groups.py",
+          "bellgap/keys.py",
+          "bellgap/clock.py"
+        ],
+        "functions": [
+          "advance",
+          "next_deadline"
+        ]
+      },
+      "extension_seam_id": "receiver-budget"
+    },
+    {
+      "id": "clock-carry",
+      "task_type": "功能优化",
+      "capability_family": "时钟与连续性",
+      "subject": "相邻录制",
+      "state": "右边界存在未完成发送时钟或中间缺口",
+      "invariant": "不能将未知记录当已观察且相邻连续应等价长段",
+      "observable": "可对照的边界通知及不确定性",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "bellgap/capture.py",
+        "bellgap/activity.py",
+        "bellgap/groups.py",
+        "bellgap/engine.py",
+        "bellgap/archive.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/capture.py",
+          "bellgap/activity.py",
+          "bellgap/groups.py",
+          "bellgap/engine.py",
+          "bellgap/archive.py"
+        ],
+        "functions": [
+          "initial_state",
+          "describe"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "batch-lineage",
+      "task_type": "功能优化",
+      "capability_family": "批次谱系",
+      "subject": "通知成员批次",
+      "state": "分组键或接收端变化且身份重报",
+      "invariant": "同一次触发的生命周期与批次分拆关系可追溯",
+      "observable": "双向批次来源、去向及未匹配成员",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "bellgap/compare.py",
+        "bellgap/activity.py",
+        "bellgap/notices.py",
+        "bellgap/explain.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/compare.py",
+          "bellgap/activity.py",
+          "bellgap/notices.py",
+          "bellgap/explain.py"
+        ],
+        "functions": [
+          "first_deliveries",
+          "notification"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "mute-revision",
+      "task_type": "功能优化",
+      "capability_family": "静默与裁决",
+      "subject": "已存策略的在途静默",
+      "state": "窗口需提前结束并与其他静默重叠",
+      "invariant": "保留旧策略与档案身份，只改获准的静默剩余窗口",
+      "observable": "可复算的新旧策略与误放或仍阻塞证据",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "bellgap/mutes.py",
+        "bellgap/policy.py",
+        "bellgap/vault.py",
+        "bellgap/compare.py",
+        "bellgap/archive.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/mutes.py",
+          "bellgap/policy.py",
+          "bellgap/vault.py",
+          "bellgap/compare.py",
+          "bellgap/archive.py"
+        ],
+        "functions": [
+          "matching_mutes",
+          "make_archive"
+        ]
+      },
+      "workflow_ids": [
+        "register-policy"
+      ]
+    },
+    {
+      "id": "evidence-oracle",
+      "task_type": "质量保障",
+      "capability_family": "告警语义验证",
+      "subject": "关键告警回放契约",
+      "state": "通知总数相同但边界裁决或身份语义分叉",
+      "invariant": "期望不依赖产品实现自举且应识别合法等价输入",
+      "observable": "可重现的语义回归用例及反例",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "bellgap/groups.py",
+        "bellgap/keys.py",
+        "bellgap/notices.py",
+        "bellgap/compare.py",
+        "bellgap/archive.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/groups.py",
+          "bellgap/keys.py",
+          "bellgap/notices.py",
+          "bellgap/compare.py",
+          "bellgap/archive.py"
+        ],
+        "functions": [
+          "advance",
+          "verify"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "uncertain-opening",
+      "task_type": "技术讨论",
+      "capability_family": "历史可证性",
+      "subject": "录制开场交接判断",
+      "state": "活跃事实已知且零时刻前通知历史缺失",
+      "invariant": "确定结论要在所有可解释历史中成立",
+      "observable": "同观测多历史的可复核区间与规约选择",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "bellgap/capture.py",
+        "bellgap/groups.py",
+        "bellgap/rehearsal.py",
+        "bellgap/compare.py",
+        "bellgap/archive.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/capture.py",
+          "bellgap/groups.py",
+          "bellgap/rehearsal.py",
+          "bellgap/compare.py",
+          "bellgap/archive.py"
+        ],
+        "functions": [
+          "parse_capture",
+          "first_deliveries"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "counterfactual",
+      "task_type": "问题排查与诊断",
+      "capability_family": "多因素诊断",
+      "subject": "同域告警通知缺口",
+      "state": "静默、支持根和组等待共同遮蔽效果",
+      "invariant": "减轻缺口时保留其他接收端已有行为",
+      "observable": "跨两个样例的最小因果复盘和缓解证据",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "bellgap/routes.py",
+        "bellgap/inhibitions.py",
+        "bellgap/mutes.py",
+        "bellgap/groups.py",
+        "bellgap/compare.py",
+        "bellgap/explain.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "bellgap/routes.py",
+          "bellgap/inhibitions.py",
+          "bellgap/mutes.py",
+          "bellgap/groups.py",
+          "bellgap/compare.py",
+          "bellgap/explain.py"
+        ],
+        "functions": [
+          "suppressors",
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "explain"
+      ]
+    }
+  ]
+}
