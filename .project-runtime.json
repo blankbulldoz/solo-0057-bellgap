@@ -62,6 +62,18 @@
     {
       "workflow_id": "receipt",
       "command": "python3 -m bellgap --check=receipt"
+    },
+    {
+      "workflow_id": "boundary",
+      "command": "python3 -m bellgap --check=boundary"
+    },
+    {
+      "workflow_id": "convert",
+      "command": "python3 -m bellgap --check=convert"
+    },
+    {
+      "workflow_id": "legacy",
+      "command": "python3 -m bellgap --check=legacy"
     }
   ]
 }

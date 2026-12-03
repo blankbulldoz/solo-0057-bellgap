@@ -2,6 +2,7 @@ from itertools import groupby
 
 from .matcher import labels
 from .schema import InputError, array, fields, identifier, integer, unique
+from .units import unit_name
 
 
 def parse_initial(raw):
@@ -14,12 +15,13 @@ def parse_initial(raw):
     return sorted(result, key=lambda row: row['id'])
 
 
-def parse_events(raw, duration):
+def parse_events(raw, duration, unit):
     result = []
+    name = unit_name(unit)
     for row in array(raw, 'events', 0, 2000):
         fields(row, '告警事件', ('id', 'tick', 'kind'), ('labels',))
         alert = identifier(row['id'], '告警 ID')
-        tick = integer(row['tick'], f'{alert} 的分钟', 0, duration - 1)
+        tick = integer(row['tick'], f'{alert} 的{name}', 0, duration - 1)
         kind = row['kind']
         event = {'id': alert, 'tick': tick, 'kind': kind}
         if kind == 'firing' and 'labels' in row:
@@ -27,7 +29,7 @@ def parse_events(raw, duration):
         elif kind != 'resolved' or 'labels' in row:
             raise InputError(f'{alert} 的事件类型或标签不合法')
         result.append(event)
-    unique([(row['tick'], row['id']) for row in result], '分钟与告警组合')
+    unique([(row['tick'], row['id']) for row in result], f'{name}与告警组合')
     return sorted(result, key=lambda row: (row['tick'], row['id']))
 
 

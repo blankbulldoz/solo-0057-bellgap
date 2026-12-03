@@ -142,5 +142,6 @@
         "service"
       ]
     }
-  ]
+  ],
+  "unit": "minute"
 }

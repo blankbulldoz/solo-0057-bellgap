@@ -60,7 +60,7 @@ class Vault:
                 continue
             if kind == 'archive':
                 label = doc['policy']['name'] + ' / ' + doc['capture']['name']
-                items.append({'id': key, 'archive': doc['id'], 'name': label, 'state': 'ready'})
+                items.append({'id': key, 'archive': doc['id'], 'name': label, 'engine': doc.get('engine'), 'state': 'ready'})
             else:
                 items.append({'id': key, 'name': doc['name'], 'state': 'ready'})
         return {'items': items, 'after': keys[limit - 1] if len(keys) > limit else None}

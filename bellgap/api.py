@@ -11,6 +11,7 @@ ACTION_FIELDS = {
     '/api/explain': ('alert',),
     '/api/compare': ('candidate',),
     '/api/seal': (),
+    '/api/convert': (),
 }
 
 
@@ -38,6 +39,14 @@ class Operations:
         if route in ('/api/validate', '/api/items'):
             fields(body, '材料请求', ('kind', 'document'))
             kind = body['kind']
+            if kind == 'archive':
+                document = body['document']
+                archive.verify(document)
+                key = self.vault.save('archive', document) if route == '/api/items' else digest(document)
+                return {
+                    'id': key, 'receipt': document['id'], 'kind': 'archive', 'engine': document['engine'],
+                    'name': document['capture']['name'] + ' / ' + document['policy']['name'],
+                }
             document = normalize(kind, body['document'])
             key = self.vault.save(kind, document) if route == '/api/items' else digest(document)
             return {'id': key, 'name': document['name'], 'kind': kind, 'document': document}
@@ -49,6 +58,11 @@ class Operations:
             return archive.verify(source)
         if route not in ACTION_FIELDS:
             raise MissingError('没有该接口')
+        if route == '/api/convert':
+            fields(body, '换算请求', ('capture', 'policy'))
+            capture = resolve(self.vault, 'capture', body['capture'], convert=True)
+            policy = resolve(self.vault, 'policy', body['policy'], convert=True)
+            return {'capture': capture, 'policy': policy}
         fields(body, '演练请求', ('capture', 'policy', *ACTION_FIELDS[route]))
         capture = resolve(self.vault, 'capture', body['capture'])
         policy = resolve(self.vault, 'policy', body['policy'])
@@ -64,5 +78,5 @@ class Operations:
             if len(encode({'archive': evidence})) > MAX_BODY:
                 raise InputError('交接档案超过上传复算上限，请缩短录制或缩小策略范围')
             key = self.vault.save('archive', evidence)
-            return {'id': key, 'receipt': evidence['id']}
+            return {'id': key, 'receipt': evidence['id'], 'engine': evidence['engine']}
         return rehearsal.replay(capture, policy)

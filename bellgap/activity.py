@@ -5,7 +5,7 @@ def apply_event(active, event):
     alert = event['id']
     kind = event['kind']
     if (alert in active) == (kind == 'firing'):
-        raise InputError(f'第 {event["tick"]} 分钟的 {alert} 不能执行 {kind} 事件')
+        raise InputError(f'时刻 {event["tick"]} 的 {alert} 不能执行 {kind} 事件')
     if kind == 'firing':
         active[alert] = event['labels']
     else:

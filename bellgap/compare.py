@@ -17,4 +17,4 @@ def compare(capture, policy, candidate):
         for alert, receiver in sorted(left.keys() | right.keys())
         if left.get((alert, receiver)) != right.get((alert, receiver))
     ]
-    return {'before': before, 'after': after, 'effects': effects}
+    return {'unit': 'second', 'before': before, 'after': after, 'effects': effects}

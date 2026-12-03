@@ -188,5 +188,6 @@
         "cluster"
       ]
     }
-  ]
+  ],
+  "unit": "minute"
 }

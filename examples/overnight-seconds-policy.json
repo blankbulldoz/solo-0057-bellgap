@@ -1,0 +1,85 @@
+{
+  "name": "凌晨 · 秒级边界",
+  "unit": "second",
+  "receivers": [
+    {
+      "id": "edge",
+      "name": "边缘值班"
+    },
+    {
+      "id": "cold",
+      "name": "制冷巡检"
+    },
+    {
+      "id": "review",
+      "name": "巡检备班"
+    }
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "gateway",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 300,
+      "interval": 60,
+      "repeat": 600
+    },
+    {
+      "id": "cooling",
+      "priority": 20,
+      "receiver": "cold",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "cooling"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 80,
+      "interval": 60,
+      "repeat": 600
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "review",
+      "match": [],
+      "group_by": [
+        "service"
+      ],
+      "wait": 300,
+      "interval": 60,
+      "repeat": 600
+    }
+  ],
+  "mutes": [
+    {
+      "id": "east-window",
+      "start": 120,
+      "end": 300,
+      "match": [
+        {
+          "key": "cluster",
+          "op": "eq",
+          "value": "east"
+        }
+      ],
+      "reason": "东侧机柜巡检"
+    }
+  ],
+  "inhibitions": []
+}

@@ -1,0 +1,49 @@
+{
+  "name": "秒级 · 首发一百二十一秒",
+  "unit": "second",
+  "receivers": [
+    {
+      "id": "edge",
+      "name": "边缘值班"
+    },
+    {
+      "id": "review",
+      "name": "巡检备班"
+    }
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "gateway",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 121,
+      "interval": 60,
+      "repeat": 600
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "review",
+      "match": [],
+      "group_by": [
+        "service"
+      ],
+      "wait": 121,
+      "interval": 60,
+      "repeat": 600
+    }
+  ],
+  "mutes": [],
+  "inhibitions": []
+}

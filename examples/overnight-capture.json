@@ -1,5 +1,6 @@
 {
   "name": "凌晨 · 双队换班",
+  "unit": "minute",
   "duration": 22,
   "initial": [
     {

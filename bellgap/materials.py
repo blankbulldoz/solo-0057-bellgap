@@ -1,9 +1,11 @@
 from .capture import parse_capture
 from .policy import parse_policy
 from .schema import InputError
+from .units import capture_to_seconds, policy_to_seconds
 
 
 PARSERS = {'policy': parse_policy, 'capture': parse_capture}
+CONVERTERS = {'policy': policy_to_seconds, 'capture': capture_to_seconds}
 
 
 def normalize(kind, raw):
@@ -12,6 +14,7 @@ def normalize(kind, raw):
     return PARSERS[kind](raw)
 
 
-def resolve(vault, kind, source):
+def resolve(vault, kind, source, convert=False):
     raw = vault.read(kind, source) if isinstance(source, str) else source
-    return normalize(kind, raw)
+    document = normalize(kind, raw)
+    return CONVERTERS[kind](document) if convert else document

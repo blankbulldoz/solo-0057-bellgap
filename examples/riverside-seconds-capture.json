@@ -1,0 +1,42 @@
+{
+  "name": "河岸 · 秒级抖动",
+  "unit": "second",
+  "duration": 900,
+  "initial": [],
+  "events": [
+    {
+      "tick": 0,
+      "id": "http-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 0,
+      "id": "queue-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "backbone"
+      }
+    },
+    {
+      "tick": 598,
+      "id": "queue-north",
+      "kind": "resolved"
+    },
+    {
+      "tick": 600,
+      "id": "http-north",
+      "kind": "resolved"
+    }
+  ]
+}

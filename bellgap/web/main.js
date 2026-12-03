@@ -40,7 +40,7 @@ async function inspect() {
 async function showSide() {
   if (!state.result) return;
   const current = report();
-  byId('time-label').textContent = `从开场到第 ${current.duration} 分钟 · 右端为录制结束`;
+  byId('time-label').textContent = `从开场到第 ${current.duration} 秒 · 右端为录制结束`;
   const summary = [
     [current.notifications.length, '条模拟通知'],
     [new Set(current.notifications.map(row => row.receiver)).size, '个已通知接收端'],
@@ -66,6 +66,10 @@ async function run(materials = state.materials, sample = state.sample) {
       policy: source('policy', materials),
       candidate: source('candidate', materials),
     });
+    const seconds = await write('convert', {
+      capture: source('capture', materials),
+      policy: source('policy', materials),
+    });
     if (materials !== state.materials) {
       state.materials = materials;
       state.sample = sample;
@@ -73,8 +77,9 @@ async function run(materials = state.materials, sample = state.sample) {
       redrawMaterials();
     }
     state.result = result;
-    const capture = materials.capture.document;
-    const ids = new Set([...capture.initial, ...capture.events].map(row => row.id));
+    state.seconds = seconds;
+    const capture = seconds.capture;
+    const ids = new Set([...seconds.capture.initial, ...seconds.capture.events].map(row => row.id));
     const choices = byId('alert');
     const old = choices.value;
     choices.replaceChildren(new Option('选择告警', ''), ...[...ids].sort().map(id => new Option(id, id)));
@@ -82,7 +87,7 @@ async function run(materials = state.materials, sample = state.sample) {
     if (!choices.value) resetDetails();
     byId('material-title').textContent = capture.name;
     const tick = byId('tick');
-    tick.max = capture.duration - 1;
+    tick.max = Math.max(0, seconds.duration - 1);
     tick.value = Math.min(Math.max(0, tick.valueAsNumber || 0), Number(tick.max));
     renderEffects(state.result.effects, [state.result.before, state.result.after], action(chooseAlert));
     await showSide();
@@ -122,7 +127,7 @@ function sealedLink(id, message) {
 
 async function verify(archive) {
   const result = await write('verify', {archive});
-  const text = `复算一致 · ${result.id.slice(0, 12)}`;
+  const text = `复算一致 · ${result.engine} · ${result.id.slice(0, 12)}`;
   if (typeof archive === 'string') sealedLink(archive, text);
   else byId('archive-status').textContent = text;
 }
@@ -144,7 +149,11 @@ async function history(after = null) {
   renderHistory(result, kind, action(useHistory));
 }
 
-byId('load-sample').addEventListener('click', action(() => loadSample(state.sample === 'riverside' ? 'overnight' : 'riverside')));
+const SAMPLES = ['riverside', 'overnight', 'seconds', 'boundary'];
+byId('load-sample').addEventListener('click', action(() => {
+  const next = SAMPLES[(SAMPLES.indexOf(state.sample) + 1) % SAMPLES.length];
+  return loadSample(next);
+}));
 byId('replay').addEventListener('click', action(() => run()));
 for (const control of document.querySelectorAll('input[name="side"]')) {
   control.addEventListener('change', action(async () => {

@@ -1,0 +1,62 @@
+{
+  "name": "凌晨 · 秒级静默边界",
+  "unit": "second",
+  "duration": 780,
+  "initial": [],
+  "events": [
+    {
+      "tick": 0,
+      "id": "relay",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "symptom"
+      }
+    },
+    {
+      "tick": 60,
+      "id": "api-drop",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "east",
+        "severity": "warning",
+        "signal": "symptom"
+      }
+    },
+    {
+      "tick": 90,
+      "id": "battery",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "symptom"
+      }
+    },
+    {
+      "tick": 450,
+      "id": "battery",
+      "kind": "resolved"
+    },
+    {
+      "tick": 660,
+      "id": "api-drop",
+      "kind": "resolved"
+    },
+    {
+      "tick": 700,
+      "id": "switch",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "east",
+        "severity": "warning",
+        "signal": "symptom"
+      }
+    }
+  ]
+}

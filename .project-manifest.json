@@ -40,7 +40,7 @@
         "bellgap/events.py"
       ],
       "responsibility": "录制与活跃事实",
-      "owned_facts": "开场、分钟帧、状态转换和事件顺序",
+      "owned_facts": "开场、时刻帧、状态转换和事件顺序",
       "consumers": [
         "application",
         "decisions",
@@ -55,10 +55,11 @@
         "bellgap/receivers.py",
         "bellgap/routes.py",
         "bellgap/matcher.py",
-        "bellgap/schema.py"
+        "bellgap/schema.py",
+        "bellgap/units.py"
       ],
       "responsibility": "策略与匹配",
-      "owned_facts": "接收端引用、优先规则、兜底、比较谓词和分组参数",
+      "owned_facts": "接收端引用、优先规则、兜底、比较谓词、单位换算和分组参数",
       "consumers": [
         "application",
         "decisions",
@@ -92,7 +93,7 @@
         "bellgap/trace.py"
       ],
       "responsibility": "分组通知引擎",
-      "owned_facts": "分钟边界、组身份与可见成员、发送锚点、展开预算",
+      "owned_facts": "秒级时刻边界、组身份与可见成员、发送锚点、展开预算",
       "consumers": [
         "evaluation"
       ]
@@ -131,10 +132,11 @@
       "id": "archive",
       "name": "交接复算",
       "paths": [
-        "bellgap/archive.py"
+        "bellgap/archive.py",
+        "bellgap/legacy.py"
       ],
       "responsibility": "交接复算",
-      "owned_facts": "档案规约、输入与报告绑定",
+      "owned_facts": "档案规约、输入与报告绑定，以及 bellgap/1 的冻结复算",
       "consumers": [
         "application",
         "http"

@@ -6,6 +6,7 @@ from .groups import GroupClock
 from .keys import partition, sort_key
 from .schema import InputError
 from .trace import decision_changes
+from .units import capture_to_seconds, policy_to_seconds
 
 
 MAX_NOTIFICATIONS = 12000
@@ -13,6 +14,12 @@ MAX_EVIDENCE_REFERENCES = 100000
 
 
 def run(capture, policy):
+    """按整数秒展开通知时钟。
+
+    材料声明的单位先在这里统一换算成秒：分钟材料的数值乘以 60，因此旧版
+    的首次、恢复与重报都落在与签发时相同的物理时刻。
+    """
+    capture, policy = capture_to_seconds(capture), policy_to_seconds(policy)
     routes = {route['id']: route for route in policy['routes']}
     event_frames = frames(capture['events'])
     changes = boundaries(capture, policy, event_frames)
@@ -49,6 +56,7 @@ def run(capture, policy):
         tick = min(next_change, next_deadline(clocks, routes, current, tick, end))
 
     return {
+        'unit': 'second',
         'duration': end,
         'receivers': policy['receivers'],
         'notifications': notices,

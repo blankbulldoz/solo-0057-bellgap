@@ -1,13 +1,13 @@
 import {byId, element, empty, table, tagsText, textButton} from './dom.js';
-import {kinds} from './timeline.js';
+import {kinds, stamp} from './timeline.js';
 
-const minute = tick => tick === null ? '未通知' : `${tick} 分钟`;
+const moment = tick => tick === null ? '未通知' : stamp(tick);
 const asCode = value => element('span', value, 'mono');
 
 export function renderEffects(effects, reports, chooseAlert) {
   const names = Object.fromEntries(reports.flatMap(report => report.receivers.map(row => [row.id, row.name])));
   table(byId('effects'), ['告警', '接收端', '现行首达', '候选首达'], effects.map(row => [
-    textButton(row.alert, () => chooseAlert(row.alert)), names[row.receiver], minute(row.before), minute(row.after),
+    textButton(row.alert, () => chooseAlert(row.alert)), names[row.receiver], moment(row.before), moment(row.after),
   ]), '所选录制内，告警与接收端的首次通知一致。');
 }
 
@@ -23,7 +23,7 @@ export function renderDecisions(result, chooseAlert, report) {
   const names = new Map(report.receivers.map(row => [row.id, row.name]));
   table(byId('decisions'), ['告警', '路由', '接收端', '裁决证据'], result.decisions.map(row => [
     textButton(row.id, () => chooseAlert(row.id)), asCode(row.route), names.get(row.receiver), decisionEvidence(row),
-  ]), `第 ${result.tick} 分钟没有活跃告警。`);
+  ]), `${stamp(result.tick)} 没有活跃告警。`);
 }
 
 function detailList(panel, title, rows) {
@@ -43,13 +43,13 @@ export function renderExplanation(result, report) {
   panel.replaceChildren();
   detailList(panel, '活动记录', [
     ...(result.opening ? [`开场已触发 · ${tagsText(result.opening.labels)}`] : []),
-    ...result.events.map(row => `${row.tick} 分钟 · ${row.kind === 'firing' ? `触发 · ${tagsText(row.labels)}` : '恢复'}`),
+    ...result.events.map(row => `${stamp(row.tick)} · ${row.kind === 'firing' ? `触发 · ${tagsText(row.labels)}` : '恢复'}`),
   ]);
   detailList(panel, '裁决变化', result.decisions.map(row => row.decision
-    ? `${row.tick} 分钟 · ${list.get(row.decision.receiver)} · ${decisionEvidence(row.decision)}`
-    : `${row.tick} 分钟 · 已离开活动集`));
-  detailList(panel, '关联通知', result.notifications.map(row => `${row.tick} 分钟 · ${list.get(row.receiver)} · ${kinds[row.kind]} · ${row.departed.includes(result.alert) ? '退出成员' : '在场成员'}${row.relabelled.includes(result.alert) ? ' · 标签变化' : ''}`));
-  detailList(panel, '录制末态', result.groups.map(row => `${list.get(row.receiver)} · ${row.group.route} · 下一有资格分钟 ${row.next}`));
+    ? `${stamp(row.tick)} · ${list.get(row.decision.receiver)} · ${decisionEvidence(row.decision)}`
+    : `${stamp(row.tick)} · 已离开活动集`));
+  detailList(panel, '关联通知', result.notifications.map(row => `${stamp(row.tick)} · ${list.get(row.receiver)} · ${kinds[row.kind]} · ${row.departed.includes(result.alert) ? '退出成员' : '在场成员'}${row.relabelled.includes(result.alert) ? ' · 标签变化' : ''}`));
+  detailList(panel, '录制末态', result.groups.map(row => `${list.get(row.receiver)} · ${row.group.route} · 下一有资格时刻 ${stamp(row.next)}`));
 }
 
 export function resetDetails() {

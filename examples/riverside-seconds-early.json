@@ -1,0 +1,25 @@
+{
+  "name": "河岸 · 首发前一刻恢复",
+  "unit": "second",
+  "duration": 300,
+  "initial": [],
+  "events": [
+    {
+      "tick": 0,
+      "id": "http-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 120,
+      "id": "http-north",
+      "kind": "resolved"
+    }
+  ]
+}
