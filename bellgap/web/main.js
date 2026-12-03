@@ -1,5 +1,5 @@
 import {read, readJsonFile, write} from './client.js';
-import {renderDecisions, renderEffects, renderExplanation, resetDetails} from './details.js';
+import {renderDecisions, renderEffects, renderExplanation, renderLineage, resetDetails} from './details.js';
 import {byId, element} from './dom.js';
 import {renderHistory, renderMaterials} from './materials.js';
 import {renderTimeline} from './timeline.js';
@@ -51,7 +51,8 @@ async function showSide() {
     item.append(element('strong', count), element('span', label));
     return item;
   }));
-  renderTimeline(current, action(chooseAlert));
+  renderTimeline(current, action(chooseAlert), state.side, state.result.lineage);
+  renderLineage(state.result, action(chooseAlert), state.side);
   const alert = byId('alert').value;
   if (alert) await chooseAlert(alert, false);
   await inspect();
@@ -84,7 +85,7 @@ async function run(materials = state.materials, sample = state.sample) {
     const tick = byId('tick');
     tick.max = capture.duration - 1;
     tick.value = Math.min(Math.max(0, tick.valueAsNumber || 0), Number(tick.max));
-    renderEffects(state.result.effects, [state.result.before, state.result.after], action(chooseAlert));
+    renderEffects(state.result.effects, [state.result.before, state.result.after], state.result.lineage, action(chooseAlert));
     await showSide();
   } finally {
     button.disabled = false;

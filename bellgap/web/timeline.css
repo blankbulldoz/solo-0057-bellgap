@@ -30,4 +30,5 @@
 .selected-notice { border-top: 1px solid var(--line); background: #f1f7f3; padding: 11px 17px; display: grid; gap: 4px; font-size: 12px; }
 .selected-notice h3 { font-size: 13px; }
 .selected-notice .alert-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.selected-notice ul { margin: 2px 0 0; padding-left: 18px; }
 @media (max-width: 560px) { .metric { padding: 9px; flex-direction: column; gap: 0; } .metric strong { font-size: 20px; } }

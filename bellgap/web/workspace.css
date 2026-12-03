@@ -41,6 +41,9 @@
 .inline-form { display: flex; gap: 7px; align-items: center; }
 .inline-form input { width: 65px; }
 .inline-form select { max-width: 165px; }
+.lineage-summary { padding: 10px 17px; color: var(--muted); font-size: 12px; background: #f7faf8; border-bottom: 1px solid var(--line); }
+.results-table td .detail-cell { white-space: normal; min-width: 260px; font-size: 11px; color: #3d5450; }
+.results-table td .detail-cell ul { margin: 3px 0 0; padding-left: 15px; }
 .detail { font-size: 13px; padding: 14px 17px; }
 .detail h3 { margin: 10px 0 3px; font-size: 13px; }
 .detail ul { margin: 6px 0; padding-left: 19px; }

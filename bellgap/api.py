@@ -12,6 +12,7 @@ ACTION_FIELDS = {
     '/api/compare': ('candidate',),
     '/api/seal': (),
 }
+OPTIONAL_FIELDS = {'/api/compare': ('alert',)}
 
 
 def query_first(query, key, default=None):
@@ -49,7 +50,8 @@ class Operations:
             return archive.verify(source)
         if route not in ACTION_FIELDS:
             raise MissingError('没有该接口')
-        fields(body, '演练请求', ('capture', 'policy', *ACTION_FIELDS[route]))
+        fields(body, '演练请求', ('capture', 'policy', *ACTION_FIELDS[route]),
+               OPTIONAL_FIELDS.get(route, ()))
         capture = resolve(self.vault, 'capture', body['capture'])
         policy = resolve(self.vault, 'policy', body['policy'])
         if route == '/api/inspect':
@@ -58,7 +60,7 @@ class Operations:
             return explain.explain(capture, policy, body['alert'])
         if route == '/api/compare':
             candidate = resolve(self.vault, 'policy', body['candidate'])
-            return compare.compare(capture, policy, candidate)
+            return compare.compare(capture, policy, candidate, body.get('alert'))
         if route == '/api/seal':
             evidence = archive.make_archive(capture, policy)
             if len(encode({'archive': evidence})) > MAX_BODY:

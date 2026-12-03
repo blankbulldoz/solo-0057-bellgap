@@ -91,7 +91,43 @@ class LocalRun:
         result = self.call('/api/compare', args)
         require({'alert':'chiller-north','receiver':'cold','before':3,'after':None} in result['effects'], '缺失通知未列出')
         require(self.call('/api/compare', {**args, 'candidate': args['policy']})['effects'] == [], '同策略应无差异')
-        return '同录制对照首达变更、重路由和缺失'
+        lineage = result['lineage']
+        missing = next(row for row in lineage['episodes'] if row['episode'] == 'chiller-north@2')
+        require(missing['relation'] == 'missing' and missing['after'] is None, '缺失触发应标明候选侧无发送')
+        require(missing['sources']['before'], '缺失触发应保留退出成员挂回周期的依据')
+        merged = next(batch for batch in lineage['batches']['before'] if batch['id'] == 'before-9')
+        require(any(target['joined'] for target in merged['destinations']['targets']),
+                '批次去向未指出并批的触发')
+        split = next(batch for batch in lineage['batches']['before'] if batch['id'] == 'before-7')
+        require(split['destinations']['relations'] == ['split'], '一批成员拆到多批时未标明')
+        recovery = next(batch for batch in lineage['batches']['before'] if batch['id'] == 'before-5')
+        require(recovery['destinations']['relations'] == ['recovery'] and
+                recovery['items'][0]['source_batch'] == 'before-2',
+                '空成员恢复应标明退出记录来源')
+        sampled = self.get('/api/sample?name=overnight')
+        night = self.call('/api/compare', {'capture': sampled['capture'], 'policy': sampled['policy'], 'candidate': sampled['candidate']})
+        night_lineage = night['lineage']
+        require(any(row['relation'] == 'same' and row['later'] for row in night_lineage['episodes']),
+                '缺少首达相同而后续批次不同的触发')
+        require(any(row['relation'] == 'delay' for row in night_lineage['episodes']), '缺少同端延迟')
+        split = next(row for row in night_lineage['episodes'] if row['episode'] == 'old-east@-1')
+        require(split['relation'] == 'delay' and split['direction'] == 'after-earlier', '改道与延迟未区分')
+        relabel = next(batch for batch in result['lineage']['batches']['before'] if batch['id'] == 'before-8')
+        require(relabel['items'][-1]['role'] == 'replaced' and
+                relabel['items'][-1]['next'] == 'http-north@13', '重报通知未关联旧触发周期')
+        grouped = next(batch for batch in night_lineage['batches']['before'] if batch['id'] == 'before-0')
+        require('split' in grouped['destinations']['relations'] and
+                len(grouped['destinations']['targets']) == 3, '空值与缺失标签的拆分去向缺失')
+        require(len(grouped['destinations']['targets'][0]['group']['tags']) == 2,
+                '拆分去向应带各目标的分组键')
+        recovery = next(batch for batch in night_lineage['batches']['after'] if batch['id'] == 'after-7')
+        require(recovery['destinations']['basis'] == 'departed' and recovery['destinations']['relations'] == ['recovery'],
+                '空成员恢复未从退出记录关联')
+        focused = self.call('/api/compare', {**args, 'alert': 'http-north'})
+        require(focused['lineage']['summary']['episodes'] == 2, '聚焦告警应只列该身份的两个触发周期')
+        require(all(row['alert'] == 'http-north' for row in focused['effects']), '聚焦告警不应保留其他首达差异')
+        require(self.call('/api/compare', {**args, 'alert': 'nonexistent'}, 404), '未知告警应拒绝聚焦')
+        return '同录制对照首达变更、重路由、延迟与缺失，批次可双向追溯'
 
     def sealed(self):
         data = self.call('/api/seal', self.inputs)

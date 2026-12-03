@@ -40,10 +40,15 @@
           <div class="chart-scroll"><div id="timeline" aria-label="按接收端排列的通知"></div></div>
           <div class="timeline-foot" id="legend" aria-label="通知图例"></div>
           <section class="selected-notice" id="selected-notice" aria-live="polite" hidden></section>
+          <section class="selected-notice" id="batch-notice" aria-live="polite" hidden></section>
         </article>
         <article class="card">
           <div class="card-title"><div><h2>接收端首达变化</h2><p>按告警与接收端核对两版策略</p></div></div>
           <div class="table-scroll" id="effects"></div>
+        </article>
+        <article class="card">
+          <div class="card-title"><div><h2>批次谱系</h2><p>同一次触发的首达、改道、缺失与后续批次</p></div></div>
+          <div class="table-scroll" id="lineage"></div>
         </article>
         <article class="card">
           <div class="card-title"><div><h2>瞬时裁决</h2><p>查看指定分钟的活跃告警与抑制证据</p></div>

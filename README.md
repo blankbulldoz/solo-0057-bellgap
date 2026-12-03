@@ -13,8 +13,8 @@
 - `examples/overnight-capture.json`、`examples/overnight-policy.json` 与 `examples/overnight-proposed.json` 提供段边界检查、重报、接收组拆分、边界和同时多组发送的代表输入。
 - 浏览器的实验档案可下载为 JSON，并通过交接区回读复算。在独立目录运行另一实例即可离线交接。
 
-接口接收 JSON 对象。`GET /api/sample?name=riverside` 读完整演示。`POST /api/validate` 用 `kind` 和 `document` 检查材料。`POST /api/items` 保存材料，`GET /api/items?kind=policy` 查目录，`GET /api/items/{kind}/{id}` 读取对象，`GET /api/receipt/{id}` 下载档案。`/api/inspect`、`/api/replay`、`/api/explain`、`/api/compare` 和 `/api/seal` 使用 `capture`、`policy`，其中对照使用 `candidate`，瞬时检查另带 `tick`，追查另带 `alert`。这些输入可传原对象或已保存 ID。`POST /api/verify` 使用 `archive` 传完整档案或 ID。细则见 `PROJECT_SPEC.md`。
+接口接收 JSON 对象。`GET /api/sample?name=riverside` 读完整演示。`POST /api/validate` 用 `kind` 和 `document` 检查材料。`POST /api/items` 保存材料，`GET /api/items?kind=policy` 查目录，`GET /api/items/{kind}/{id}` 读取对象，`GET /api/receipt/{id}` 下载档案。`/api/inspect`、`/api/replay`、`/api/explain`、`/api/compare` 和 `/api/seal` 使用 `capture`、`policy`，其中对照使用 `candidate`，可选 `alert` 把谱系聚焦到一个身份；瞬时检查另带 `tick`，追查另带 `alert`。对照结果既有首达差异，也有两侧批次谱系：每次触发的送达批次、退出与换标签记录、成员拆并去向和区间内缺失。档案仍按单侧报告封存与复算。这些输入可传原对象或已保存 ID。`POST /api/verify` 使用 `archive` 传完整档案或 ID。细则见 `PROJECT_SPEC.md`。
 
 ## 验证
 
-`python3 -m compileall -q bellgap` 编译生产模块。`python3 -m bellgap --check all` 启动临时实例并走 12 条真实 HTTP 路径，包括无效策略、重复身份、分组取消、越界检查和档案篡改拒绝。正式自动化测试套件延后。
+`python3 -m compileall -q bellgap` 编译生产模块。`python3 -m bellgap --check all` 启动临时实例并走 12 条真实 HTTP 路径，包括无效策略、重复身份、分组取消、越界检查、档案篡改拒绝，以及批次谱系里的拆分、并批与空成员恢复关联。正式自动化测试套件延后。
