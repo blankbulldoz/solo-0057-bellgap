@@ -1,0 +1,22 @@
+{
+  "name": "场景二 · 容量一：两条零余量硬时限确实无解",
+  "capacity": {
+    "edge": 1
+  },
+  "deadlines": [
+    {
+      "alert": "control",
+      "phase": "initial",
+      "by": 3,
+      "priority": 1,
+      "label": "cabinet 关键控制告警第 3 分钟前到达"
+    },
+    {
+      "alert": "edge-watch",
+      "phase": "initial",
+      "by": 3,
+      "priority": 1,
+      "label": "watch 专区关键巡检告警同样要求第 3 分钟到达"
+    }
+  ]
+}

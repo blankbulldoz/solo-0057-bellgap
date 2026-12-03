@@ -1,0 +1,15 @@
+{
+  "name": "场景一 · 容量二：换序可满足关键硬时限",
+  "capacity": {
+    "edge": 2
+  },
+  "deadlines": [
+    {
+      "alert": "control",
+      "phase": "initial",
+      "by": 3,
+      "priority": 1,
+      "label": "凌晨 cabinet 关键控制告警必须在第 3 分钟到达边缘值班"
+    }
+  ]
+}

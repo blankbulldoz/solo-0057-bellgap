@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/web/base.css">
   <link rel="stylesheet" href="/web/workspace.css">
   <link rel="stylesheet" href="/web/timeline.css">
+  <link rel="stylesheet" href="/web/budget.css">
   <script type="module" src="/web/main.js"></script>
 </head>
 <body>
@@ -17,7 +18,11 @@
       <span class="mode"><span aria-hidden="true"></span>离线演练</span>
     </div>
   </header>
-  <main class="workspace">
+  <nav class="view-tabs" aria-label="演练视图">
+    <button id="tab-replay" class="view-tab active" type="button" aria-pressed="true">策略对照回放</button>
+    <button id="tab-budget" class="view-tab" type="button" aria-pressed="false">限额排程演练</button>
+  </nav>
+  <main class="workspace" id="view-replay">
     <div class="workspace-head">
       <div><h1>策略回放</h1><p id="material-title">正在载入录制</p></div>
       <div class="actionbar">
@@ -84,6 +89,79 @@
           </div>
         </article>
       </aside>
+    </div>
+  </main>
+
+  <main class="workspace budget-view" id="view-budget" hidden>
+    <div class="workspace-head">
+      <div>
+        <h1>限额排程演练</h1>
+        <p id="budget-material-title">凌晨同时到期组 · 共享接收时隙</p>
+      </div>
+      <div class="actionbar">
+        <label class="sr-only" for="budget-scenario">内置场景</label>
+        <select id="budget-scenario">
+          <option value="budget">场景一 · 容量 2：换序满足硬时限</option>
+          <option value="budget-tight">场景二 · 容量 1：硬时限冲突</option>
+          <option value="custom">自定义（导入材料）</option>
+        </select>
+        <button id="budget-run" class="button dark" type="button">运行限额演练 <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <p id="budget-error" role="alert" hidden></p>
+
+    <div class="budget-grid">
+      <section class="card budget-inputs" aria-label="容量与时限输入">
+        <div class="card-title">
+          <div><h2>容量与最晚到达点</h2><p>容量按接收端「每分钟通知条数」计，同端各组共享；留空为不限</p></div>
+        </div>
+        <div class="budget-panel-body">
+          <h3 class="budget-sub">接收端分钟容量</h3>
+          <div id="budget-capacity" class="capacity-grid"></div>
+
+          <h3 class="budget-sub">硬时限 · 指定告警与通知阶段</h3>
+          <div class="table-scroll">
+            <table class="results-table deadline-table">
+              <thead><tr><th>告警</th><th>阶段</th><th>最晚分钟</th><th>优先</th><th></th></tr></thead>
+              <tbody id="budget-deadline-rows"></tbody>
+            </table>
+          </div>
+          <button id="budget-add-deadline" class="button light" type="button">添加时限</button>
+
+          <h3 class="budget-sub">材料</h3>
+          <div class="budget-import-row">
+            <label class="button light import-file">导入录制<input id="budget-capture-file" type="file" accept=".json,application/json" hidden></label>
+            <label class="button light import-file">导入策略<input id="budget-policy-file" type="file" accept=".json,application/json" hidden></label>
+          </div>
+          <p id="budget-material-names" class="budget-material-names"></p>
+          <p class="budget-note">排程不得早于现行组时钟的合格分钟；排队等待期间的并入、恢复与再触发，以实际发送时的可见成员出批，后续更新与重复沿实际发送时刻计时。</p>
+        </div>
+      </section>
+
+      <section class="budget-results" aria-label="排程结果">
+        <div id="budget-verdict" class="verdict" aria-live="polite"></div>
+        <article class="card">
+          <div class="card-title">
+            <div><h2>排程比较</h2><p>比较延迟、高优先告警余量与其他组的最长排队饥饿</p></div>
+          </div>
+          <div class="table-scroll" id="budget-compare"></div>
+        </article>
+        <article class="card">
+          <div class="card-title timeline-head">
+            <div><h2>发送时隙与追查</h2><p id="budget-schedule-label">选择一个排程查看逐分钟分配</p></div>
+            <fieldset class="segmented" id="budget-schedule-tabs" aria-label="排程策略">
+              <label><input type="radio" name="bsched" value="fcfs" checked>先到先发</label>
+              <label><input type="radio" name="bsched" value="priority">时限优先</label>
+              <label><input type="radio" name="bsched" value="search">搜索排程</label>
+              <label><input type="radio" name="bsched" value="eager">无约束</label>
+            </fieldset>
+          </div>
+          <div id="budget-deadline-chips" class="deadline-chips"></div>
+          <div class="chart-scroll"><div id="budget-timeline" class="budget-timeline" aria-label="限额排程接收端泳道"></div></div>
+          <div class="budget-notice-list" id="budget-notices"></div>
+          <section class="selected-notice budget-trace" id="budget-trace" aria-live="polite" hidden></section>
+        </article>
+      </section>
     </div>
   </main>
 </body>

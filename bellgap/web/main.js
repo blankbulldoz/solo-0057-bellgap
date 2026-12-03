@@ -1,6 +1,7 @@
 import {read, readJsonFile, write} from './client.js';
 import {renderDecisions, renderEffects, renderExplanation, resetDetails} from './details.js';
 import {byId, element} from './dom.js';
+import {initBudget} from './budget.js';
 import {renderHistory, renderMaterials} from './materials.js';
 import {renderTimeline} from './timeline.js';
 
@@ -182,3 +183,5 @@ action(async () => {
   await loadSample(state.sample);
   await history();
 })();
+
+initBudget();

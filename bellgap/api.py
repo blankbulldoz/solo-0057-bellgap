@@ -1,4 +1,4 @@
-from . import archive, compare, explain, rehearsal
+from . import archive, budget, compare, explain, rehearsal
 from .codec import MAX_BODY, digest, encode
 from .materials import normalize, resolve
 from .samples import sample
@@ -47,6 +47,11 @@ class Operations:
             if isinstance(source, str):
                 source = self.vault.read('archive', source)
             return archive.verify(source)
+        if route == '/api/schedule':
+            fields(body, '限额排程请求', ('capture', 'policy'), ('plan',))
+            capture = resolve(self.vault, 'capture', body['capture'])
+            policy = resolve(self.vault, 'policy', body['policy'])
+            return budget.schedule_rehearsal(capture, policy, body.get('plan') or {})
         if route not in ACTION_FIELDS:
             raise MissingError('没有该接口')
         fields(body, '演练请求', ('capture', 'policy', *ACTION_FIELDS[route]))

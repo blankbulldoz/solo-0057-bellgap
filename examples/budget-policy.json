@@ -1,0 +1,74 @@
+{
+  "name": "限额演练 · 凌晨同时到期组（派生自凌晨候选）",
+  "receivers": [
+    {
+      "id": "edge",
+      "name": "边缘值班"
+    },
+    {
+      "id": "primary",
+      "name": "平台主值"
+    },
+    {
+      "id": "cold",
+      "name": "制冷巡检"
+    },
+    {
+      "id": "review",
+      "name": "巡检备班"
+    }
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "gw-zone",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "group_by": [
+        "zone"
+      ],
+      "wait": 3,
+      "interval": 2,
+      "repeat": 6
+    },
+    {
+      "id": "cooling",
+      "priority": 20,
+      "receiver": "cold",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "cooling"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "review",
+      "match": [],
+      "group_by": [
+        "service"
+      ],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    }
+  ],
+  "mutes": [],
+  "inhibitions": []
+}
