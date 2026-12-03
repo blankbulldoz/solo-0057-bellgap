@@ -1,0 +1,166 @@
+{
+  "basis": "由 regression/oracle.py 按 PROJECT_SPEC.md 独立重放生成",
+  "capture_digest": "9ff05e25244219b57d71f790b21288fe1fa8f89b19a96e8246d52f5f3cb7978f",
+  "case": "twin-b",
+  "first_deliveries": [
+    {
+      "alert": "alpha",
+      "receiver": "edge",
+      "tick": 2
+    },
+    {
+      "alert": "beta",
+      "receiver": "edge",
+      "tick": 6
+    }
+  ],
+  "notification_count": 3,
+  "policy_digest": "ca4d184891b9366c266da095f5cd31aa6b8259a6aff6dd409d77f7745aacf84e",
+  "report": {
+    "changes": [
+      {
+        "decision": {
+          "id": "alpha",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "alpha",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "beta",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "beta",
+        "tick": 5
+      },
+      {
+        "decision": null,
+        "id": "beta",
+        "tick": 7
+      },
+      {
+        "decision": {
+          "id": "beta",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "beta",
+        "tick": 11
+      },
+      {
+        "decision": null,
+        "id": "alpha",
+        "tick": 12
+      },
+      {
+        "decision": null,
+        "id": "beta",
+        "tick": 12
+      }
+    ],
+    "duration": 13,
+    "groups": [
+      {
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          }
+        },
+        "last": 10,
+        "next": 14,
+        "opened": 0,
+        "phase": "closing",
+        "receiver": "edge",
+        "sent": [
+          "alpha"
+        ],
+        "visible": []
+      }
+    ],
+    "notifications": [
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "alpha"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 2
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "alpha",
+          "beta"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 6
+      },
+      {
+        "departed": [
+          "beta"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "alpha"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 10
+      }
+    ],
+    "receivers": [
+      {
+        "id": "edge",
+        "name": "边缘值班"
+      }
+    ]
+  },
+  "title": "孪生乙：第二人间隔点退出再重入"
+}

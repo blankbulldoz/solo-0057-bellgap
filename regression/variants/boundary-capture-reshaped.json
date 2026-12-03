@@ -1,0 +1,128 @@
+{
+
+     "events": [
+
+          {
+
+               "tick": 16,
+               "id": "g6",
+               "kind": "resolved"
+          },
+          {
+               "tick": 13,
+               "id": "g6",
+               "kind": "firing",
+               "labels": {
+                    "zone": "z1",
+                    "service": "gateway"
+               }
+          },
+          {
+               "tick": 7,
+               "id": "g5",
+               "kind": "firing",
+               "labels": {
+                    "zone": "z2",
+                    "service": "gateway"
+               }
+          },
+          {
+               "tick": 14,
+               "id": "g3",
+               "kind": "resolved"
+          },
+          {
+               "tick": 19,
+               "id": "g7",
+               "kind": "firing",
+               "labels": {
+                    "zone": "z2",
+                    "service": "gateway"
+               }
+          },
+          {
+               "tick": 12,
+               "id": "g2",
+               "kind": "resolved"
+          },
+          {
+               "tick": 18,
+               "id": "g0",
+               "kind": "resolved"
+          },
+          {
+               "tick": 17,
+               "id": "g6",
+               "kind": "firing",
+               "labels": {
+                    "zone": "z1",
+                    "track": "b",
+                    "service": "gateway"
+               }
+          },
+          {
+               "tick": 9,
+               "id": "g5",
+               "kind": "resolved"
+          },
+          {
+               "tick": 11,
+               "id": "g4",
+               "kind": "resolved"
+          },
+          {
+               "tick": 3,
+               "id": "g4",
+               "kind": "firing",
+               "labels": {
+                    "zone": "z1",
+                    "service": "gateway"
+               }
+          },
+          {
+               "tick": 7,
+               "id": "g1",
+               "kind": "resolved"
+          },
+          {
+               "tick": 15,
+               "id": "g3",
+               "kind": "firing",
+               "labels": {
+                    "zone": "z3",
+                    "service": "gateway"
+               }
+          }
+     ],
+     "initial": [
+          {
+               "id": "g0",
+               "labels": {
+                    "service": "gateway",
+                    "zone": "z1"
+               }
+          },
+          {
+               "id": "g1",
+               "labels": {
+                    "zone": "z2",
+                    "service": "gateway"
+               }
+          },
+          {
+               "id": "g2",
+               "labels": {
+                    "service": "gateway"
+               }
+          },
+          {
+               "id": "g3",
+               "labels": {
+                    "service": "gateway",
+                    "zone": ""
+               }
+          }
+     ],
+     "duration": 20,
+     "name": "回归 · 间隔边界与空值分组"
+}

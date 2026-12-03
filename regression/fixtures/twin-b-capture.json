@@ -1,0 +1,48 @@
+{
+  "name": "孪生乙 · 第二人同分钟加入、间隔点退出、结束前重入再同批清空",
+  "duration": 13,
+  "initial": [
+    {
+      "id": "alpha",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 5,
+      "id": "beta",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west"
+      }
+    },
+    {
+      "tick": 7,
+      "id": "beta",
+      "kind": "resolved"
+    },
+    {
+      "tick": 11,
+      "id": "beta",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west"
+      }
+    },
+    {
+      "tick": 12,
+      "id": "alpha",
+      "kind": "resolved"
+    },
+    {
+      "tick": 12,
+      "id": "beta",
+      "kind": "resolved"
+    }
+  ]
+}

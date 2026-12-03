@@ -1,0 +1,619 @@
+{
+  "basis": "由 regression/oracle.py 按 PROJECT_SPEC.md 独立重放生成",
+  "capture_digest": "71c17e67c6096d64b10020c9318e88f6e67c10484b377d7748a32e00de23ac5d",
+  "case": "riverside-baseline",
+  "first_deliveries": [
+    {
+      "alert": "chiller-aux",
+      "receiver": "cold",
+      "tick": 5
+    },
+    {
+      "alert": "chiller-north",
+      "receiver": "cold",
+      "tick": 3
+    },
+    {
+      "alert": "fan-north",
+      "receiver": "cold",
+      "tick": 11
+    },
+    {
+      "alert": "http-north",
+      "receiver": "edge",
+      "tick": 7
+    },
+    {
+      "alert": "http-south",
+      "receiver": "edge",
+      "tick": 6
+    },
+    {
+      "alert": "queue-north",
+      "receiver": "edge",
+      "tick": 7
+    }
+  ],
+  "notification_count": 11,
+  "policy_digest": "ee4c0d5d6f3cf5a34cd954c7664df425ff5e84aee38704ef61ca5d2a80bf4786",
+  "report": {
+    "changes": [
+      {
+        "decision": {
+          "id": "heartbeat-old",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "south",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "backbone"
+          },
+          "mutes": [
+            "maint-south"
+          ],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "heartbeat-old",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "relay-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "root",
+            "zone": "backbone"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "roots",
+          "visible": true
+        },
+        "id": "relay-north",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "http-north",
+          "inhibitors": [
+            {
+              "root": "relay-north",
+              "rule": "co-located"
+            }
+          ],
+          "labels": {
+            "cluster": "north",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "panel"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "http-north",
+        "tick": 1
+      },
+      {
+        "decision": {
+          "id": "http-south",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "south",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "panel"
+          },
+          "mutes": [
+            "maint-south"
+          ],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "http-south",
+        "tick": 1
+      },
+      {
+        "decision": {
+          "id": "chiller-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "cooling",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "panel"
+          },
+          "mutes": [],
+          "receiver": "cold",
+          "route": "cooling",
+          "visible": true
+        },
+        "id": "chiller-north",
+        "tick": 2
+      },
+      {
+        "decision": {
+          "id": "debug-pulse",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "metrics",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "review",
+          "route": "other",
+          "visible": true
+        },
+        "id": "debug-pulse",
+        "tick": 2
+      },
+      {
+        "decision": {
+          "id": "relay-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "root",
+            "zone": "backbone"
+          },
+          "mutes": [
+            "root-console"
+          ],
+          "receiver": "primary",
+          "route": "roots",
+          "visible": false
+        },
+        "id": "relay-north",
+        "tick": 2
+      },
+      {
+        "decision": null,
+        "id": "debug-pulse",
+        "tick": 3
+      },
+      {
+        "decision": null,
+        "id": "heartbeat-old",
+        "tick": 3
+      },
+      {
+        "decision": {
+          "id": "batch-south",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "south",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "backbone"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "batch-south",
+        "tick": 4
+      },
+      {
+        "decision": {
+          "id": "http-south",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "south",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "panel"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "http-south",
+        "tick": 4
+      },
+      {
+        "decision": {
+          "id": "relay-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "root",
+            "zone": "backbone"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "roots",
+          "visible": true
+        },
+        "id": "relay-north",
+        "tick": 4
+      },
+      {
+        "decision": {
+          "id": "chiller-aux",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "cooling",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "cold",
+          "route": "cooling",
+          "visible": true
+        },
+        "id": "chiller-aux",
+        "tick": 5
+      },
+      {
+        "decision": {
+          "id": "http-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "panel"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "http-north",
+        "tick": 5
+      },
+      {
+        "decision": null,
+        "id": "relay-north",
+        "tick": 5
+      },
+      {
+        "decision": null,
+        "id": "batch-south",
+        "tick": 6
+      },
+      {
+        "decision": {
+          "id": "queue-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "backbone"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "queue-north",
+        "tick": 7
+      },
+      {
+        "decision": null,
+        "id": "http-south",
+        "tick": 8
+      },
+      {
+        "decision": null,
+        "id": "chiller-north",
+        "tick": 9
+      },
+      {
+        "decision": null,
+        "id": "queue-north",
+        "tick": 10
+      },
+      {
+        "decision": {
+          "id": "fan-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "cooling",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "panel"
+          },
+          "mutes": [],
+          "receiver": "cold",
+          "route": "cooling",
+          "visible": true
+        },
+        "id": "fan-north",
+        "tick": 11
+      },
+      {
+        "decision": null,
+        "id": "http-north",
+        "tick": 12
+      },
+      {
+        "decision": {
+          "id": "http-north",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "north",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "http-north",
+        "tick": 13
+      },
+      {
+        "decision": null,
+        "id": "chiller-aux",
+        "tick": 14
+      },
+      {
+        "decision": null,
+        "id": "fan-north",
+        "tick": 18
+      }
+    ],
+    "duration": 20,
+    "groups": [
+      {
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "last": 13,
+        "next": 20,
+        "opened": 5,
+        "phase": "open",
+        "receiver": "edge",
+        "sent": [
+          "http-north"
+        ],
+        "visible": [
+          "http-north"
+        ]
+      }
+    ],
+    "notifications": [
+      {
+        "departed": [],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "chiller-north"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 3
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "chiller-aux",
+          "chiller-north"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 5
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "http-south"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 6
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "http-north",
+          "queue-north"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 7
+      },
+      {
+        "departed": [
+          "chiller-north"
+        ],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "chiller-aux"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 9
+      },
+      {
+        "departed": [
+          "http-south"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 9
+      },
+      {
+        "departed": [
+          "queue-north"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "http-north"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 10
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "chiller-aux",
+          "fan-north"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 11
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "http-north"
+        ],
+        "receiver": "edge",
+        "relabelled": [
+          "http-north"
+        ],
+        "tick": 13
+      },
+      {
+        "departed": [
+          "chiller-aux"
+        ],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "fan-north"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 14
+      },
+      {
+        "departed": [
+          "fan-north"
+        ],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 18
+      }
+    ],
+    "receivers": [
+      {
+        "id": "cold",
+        "name": "制冷巡检"
+      },
+      {
+        "id": "edge",
+        "name": "边缘值班"
+      },
+      {
+        "id": "primary",
+        "name": "平台主值"
+      },
+      {
+        "id": "review",
+        "name": "巡检备班"
+      }
+    ]
+  },
+  "title": "河岸样例 · 现行策略（端到端回归）"
+}

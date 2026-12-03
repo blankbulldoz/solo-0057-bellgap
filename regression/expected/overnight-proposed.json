@@ -1,0 +1,999 @@
+{
+  "basis": "由 regression/oracle.py 按 PROJECT_SPEC.md 独立重放生成",
+  "capture_digest": "0cccf072b5e4a88b8bc39e5e2ebed8fb01e9eb0a3d936ed0883caaee809b0972",
+  "case": "overnight-proposed",
+  "first_deliveries": [
+    {
+      "alert": "api-drop",
+      "receiver": "edge",
+      "tick": 1
+    },
+    {
+      "alert": "api-latency",
+      "receiver": "edge",
+      "tick": 1
+    },
+    {
+      "alert": "base-ping",
+      "receiver": "edge",
+      "tick": 1
+    },
+    {
+      "alert": "battery",
+      "receiver": "primary",
+      "tick": 16
+    },
+    {
+      "alert": "control",
+      "receiver": "primary",
+      "tick": 12
+    },
+    {
+      "alert": "db-east",
+      "receiver": "cold",
+      "tick": 3
+    },
+    {
+      "alert": "old-east",
+      "receiver": "edge",
+      "tick": 1
+    },
+    {
+      "alert": "switch",
+      "receiver": "edge",
+      "tick": 20
+    }
+  ],
+  "notification_count": 23,
+  "policy_digest": "ce0140513f9b7fa35b6dac661cc292bf538cc9fa978eb6d9d90cfe65b7be6127",
+  "report": {
+    "changes": [
+      {
+        "decision": {
+          "id": "api-drop",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "api-drop",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "api-latency",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": ""
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "api-latency",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "base-ping",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "base-ping",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "old-east",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "old-east",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "control",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "east-page",
+          "visible": true
+        },
+        "id": "control",
+        "tick": 1
+      },
+      {
+        "decision": {
+          "id": "control",
+          "inhibitors": [
+            {
+              "root": "control-root",
+              "rule": "co-located"
+            }
+          ],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "east-page",
+          "visible": false
+        },
+        "id": "control",
+        "tick": 2
+      },
+      {
+        "decision": {
+          "id": "control-root",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "root",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "roots",
+          "visible": true
+        },
+        "id": "control-root",
+        "tick": 2
+      },
+      {
+        "decision": {
+          "id": "db-east",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "cooling",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [],
+          "receiver": "cold",
+          "route": "cooling",
+          "visible": true
+        },
+        "id": "db-east",
+        "tick": 2
+      },
+      {
+        "decision": {
+          "id": "old-east",
+          "inhibitors": [
+            {
+              "root": "control-root",
+              "rule": "co-located"
+            }
+          ],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "old-east",
+        "tick": 2
+      },
+      {
+        "decision": {
+          "id": "control",
+          "inhibitors": [
+            {
+              "root": "control-root",
+              "rule": "co-located"
+            }
+          ],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [
+            "night-maint"
+          ],
+          "receiver": "primary",
+          "route": "east-page",
+          "visible": false
+        },
+        "id": "control",
+        "tick": 3
+      },
+      {
+        "decision": {
+          "id": "control-root",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "root",
+            "zone": "cabinet"
+          },
+          "mutes": [
+            "night-maint"
+          ],
+          "receiver": "primary",
+          "route": "roots",
+          "visible": false
+        },
+        "id": "control-root",
+        "tick": 3
+      },
+      {
+        "decision": {
+          "id": "old-east",
+          "inhibitors": [
+            {
+              "root": "control-root",
+              "rule": "co-located"
+            }
+          ],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [
+            "night-maint"
+          ],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "old-east",
+        "tick": 3
+      },
+      {
+        "decision": null,
+        "id": "api-drop",
+        "tick": 4
+      },
+      {
+        "decision": null,
+        "id": "base-ping",
+        "tick": 5
+      },
+      {
+        "decision": {
+          "id": "db-east",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "cooling",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [
+            "fiber-panel"
+          ],
+          "receiver": "cold",
+          "route": "cooling",
+          "visible": false
+        },
+        "id": "db-east",
+        "tick": 5
+      },
+      {
+        "decision": {
+          "id": "old-east",
+          "inhibitors": [
+            {
+              "root": "control-root",
+              "rule": "co-located"
+            }
+          ],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [
+            "fiber-panel",
+            "night-maint"
+          ],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "old-east",
+        "tick": 5
+      },
+      {
+        "decision": {
+          "id": "control",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "east-page",
+          "visible": true
+        },
+        "id": "control",
+        "tick": 6
+      },
+      {
+        "decision": null,
+        "id": "control-root",
+        "tick": 6
+      },
+      {
+        "decision": {
+          "id": "old-east",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [
+            "fiber-panel"
+          ],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "old-east",
+        "tick": 6
+      },
+      {
+        "decision": {
+          "id": "api-drop",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "api-drop",
+        "tick": 7
+      },
+      {
+        "decision": null,
+        "id": "control",
+        "tick": 8
+      },
+      {
+        "decision": {
+          "id": "db-east",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "cooling",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [],
+          "receiver": "cold",
+          "route": "cooling",
+          "visible": true
+        },
+        "id": "db-east",
+        "tick": 8
+      },
+      {
+        "decision": {
+          "id": "old-east",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "old-east",
+        "tick": 8
+      },
+      {
+        "decision": {
+          "id": "control",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "gateway",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "east-page",
+          "visible": true
+        },
+        "id": "control",
+        "tick": 9
+      },
+      {
+        "decision": null,
+        "id": "old-east",
+        "tick": 10
+      },
+      {
+        "decision": null,
+        "id": "api-latency",
+        "tick": 12
+      },
+      {
+        "decision": null,
+        "id": "api-drop",
+        "tick": 13
+      },
+      {
+        "decision": {
+          "id": "battery",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "east",
+            "service": "cooling",
+            "severity": "critical",
+            "signal": "symptom",
+            "zone": "fiber"
+          },
+          "mutes": [],
+          "receiver": "primary",
+          "route": "east-page",
+          "visible": true
+        },
+        "id": "battery",
+        "tick": 13
+      },
+      {
+        "decision": null,
+        "id": "control",
+        "tick": 15
+      },
+      {
+        "decision": null,
+        "id": "db-east",
+        "tick": 17
+      },
+      {
+        "decision": {
+          "id": "switch",
+          "inhibitors": [],
+          "labels": {
+            "cluster": "west",
+            "service": "gateway",
+            "severity": "warning",
+            "signal": "symptom",
+            "zone": "cabinet"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "switch",
+        "tick": 19
+      }
+    ],
+    "duration": 22,
+    "groups": [
+      {
+        "group": {
+          "route": "east-page",
+          "tags": {
+            "zone": "fiber"
+          }
+        },
+        "last": 16,
+        "next": 23,
+        "opened": 13,
+        "phase": "open",
+        "receiver": "primary",
+        "sent": [
+          "battery"
+        ],
+        "visible": [
+          "battery"
+        ]
+      },
+      {
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          }
+        },
+        "last": 20,
+        "next": 25,
+        "opened": 19,
+        "phase": "open",
+        "receiver": "edge",
+        "sent": [
+          "switch"
+        ],
+        "visible": [
+          "switch"
+        ]
+      }
+    ],
+    "notifications": [
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "old-east"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 1
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "base-ping"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 1
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "api-latency"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 1
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "api-drop"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 1
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "db-east"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 3
+      },
+      {
+        "departed": [
+          "old-east"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 4
+      },
+      {
+        "departed": [
+          "api-drop"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 4
+      },
+      {
+        "departed": [
+          "db-east"
+        ],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 5
+      },
+      {
+        "departed": [
+          "base-ping"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 5
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "api-latency"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 6
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "api-drop"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 8
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "db-east"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 9
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "old-east"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 9
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "api-latency"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 11
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "control"
+        ],
+        "receiver": "primary",
+        "relabelled": [],
+        "tick": 12
+      },
+      {
+        "departed": [
+          "old-east"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 12
+      },
+      {
+        "departed": [
+          "api-drop"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 13
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "db-east"
+        ],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 14
+      },
+      {
+        "departed": [
+          "api-latency"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 14
+      },
+      {
+        "departed": [
+          "control"
+        ],
+        "group": {
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "primary",
+        "relabelled": [],
+        "tick": 15
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "east-page",
+          "tags": {
+            "zone": "fiber"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "battery"
+        ],
+        "receiver": "primary",
+        "relabelled": [],
+        "tick": 16
+      },
+      {
+        "departed": [
+          "db-east"
+        ],
+        "group": {
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "cold",
+        "relabelled": [],
+        "tick": 17
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "switch"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 20
+      }
+    ],
+    "receivers": [
+      {
+        "id": "cold",
+        "name": "制冷巡检"
+      },
+      {
+        "id": "edge",
+        "name": "边缘值班"
+      },
+      {
+        "id": "primary",
+        "name": "平台主值"
+      },
+      {
+        "id": "review",
+        "name": "巡检备班"
+      }
+    ]
+  },
+  "title": "凌晨样例 · 候选策略（端到端回归）"
+}

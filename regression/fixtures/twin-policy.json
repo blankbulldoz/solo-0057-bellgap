@@ -1,0 +1,44 @@
+{
+  "name": "回归 · 孪生对共享策略",
+  "receivers": [
+    {
+      "id": "edge",
+      "name": "边缘值班"
+    }
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "gateway",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "group_by": [
+        "cluster"
+      ],
+      "wait": 2,
+      "interval": 4,
+      "repeat": 4
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "edge",
+      "match": [],
+      "group_by": [
+        "service"
+      ],
+      "wait": 2,
+      "interval": 4,
+      "repeat": 4
+    }
+  ],
+  "mutes": [],
+  "inhibitions": []
+}

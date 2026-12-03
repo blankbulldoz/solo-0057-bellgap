@@ -1,0 +1,206 @@
+{
+  "basis": "由 regression/oracle.py 按 PROJECT_SPEC.md 独立重放生成",
+  "capture_digest": "b15c1214402ee3b7f9117c977facc421ad6a53e54044414dbc31995fb37c89a7",
+  "case": "mute-anchor",
+  "first_deliveries": [
+    {
+      "alert": "c0",
+      "receiver": "edge",
+      "tick": 3
+    },
+    {
+      "alert": "m0",
+      "receiver": "edge",
+      "tick": 10
+    }
+  ],
+  "notification_count": 6,
+  "policy_digest": "13c9852a3fe9cd22480f0158957843cda447615efc0a1de7154e4cd784459141",
+  "report": {
+    "changes": [
+      {
+        "decision": {
+          "id": "c0",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "clear"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "c0",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "m0",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "muted"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "m0",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "m0",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "muted"
+          },
+          "mutes": [
+            "due-point-blackout"
+          ],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": false
+        },
+        "id": "m0",
+        "tick": 3
+      },
+      {
+        "decision": {
+          "id": "m0",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "muted"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "m0",
+        "tick": 7
+      },
+      {
+        "decision": null,
+        "id": "c0",
+        "tick": 13
+      },
+      {
+        "decision": null,
+        "id": "m0",
+        "tick": 13
+      }
+    ],
+    "duration": 16,
+    "groups": [],
+    "notifications": [
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "clear"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "c0"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 3
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "clear"
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "c0"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 7
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "muted"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "m0"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 10
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "clear"
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "c0"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 11
+      },
+      {
+        "departed": [
+          "m0"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "muted"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 14
+      },
+      {
+        "departed": [
+          "c0"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "clear"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 15
+      }
+    ],
+    "receivers": [
+      {
+        "id": "edge",
+        "name": "边缘值班"
+      }
+    ]
+  },
+  "title": "静默压在首发与重复到期点、半开区间边界与锚点保留"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "孪生甲 · 两人同组后保持到边界清空",
+  "duration": 13,
+  "initial": [
+    {
+      "id": "alpha",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 5,
+      "id": "beta",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west"
+      }
+    },
+    {
+      "tick": 12,
+      "id": "alpha",
+      "kind": "resolved"
+    },
+    {
+      "tick": 12,
+      "id": "beta",
+      "kind": "resolved"
+    }
+  ]
+}

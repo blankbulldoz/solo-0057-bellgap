@@ -1,0 +1,58 @@
+{
+  "name": "回归 · 边界策略（静默半开区间）",
+  "receivers": [
+    {
+      "id": "edge",
+      "name": "边缘值班"
+    }
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "gateway",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {
+          "key": "service",
+          "op": "eq",
+          "value": "gateway"
+        }
+      ],
+      "group_by": [
+        "zone"
+      ],
+      "wait": 3,
+      "interval": 4,
+      "repeat": 4
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "edge",
+      "match": [],
+      "group_by": [
+        "service"
+      ],
+      "wait": 3,
+      "interval": 4,
+      "repeat": 4
+    }
+  ],
+  "mutes": [
+    {
+      "id": "watch-zone",
+      "start": 7,
+      "end": 10,
+      "match": [
+        {
+          "key": "zone",
+          "op": "eq",
+          "value": "z3"
+        }
+      ],
+      "reason": "三号区整点观察窗"
+    }
+  ],
+  "inhibitions": []
+}

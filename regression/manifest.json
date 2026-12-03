@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "twin-a",
+      "title": "孪生甲：两人同组保持到边界清空",
+      "capture": "fixtures/twin-a-capture.json",
+      "policy": "fixtures/twin-policy.json",
+      "invariants": []
+    },
+    {
+      "name": "twin-b",
+      "title": "孪生乙：第二人间隔点退出再重入",
+      "policy": "fixtures/twin-policy.json",
+      "capture": "fixtures/twin-b-capture.json",
+      "invariants": []
+    },
+    {
+      "name": "boundary",
+      "title": "间隔边界、静默半开区间、缺失/空值分组、同 ID 恢复重报",
+      "capture": "fixtures/boundary-capture.json",
+      "policy": "fixtures/boundary-policy.json",
+      "invariants": [
+        "missing-vs-empty-groups",
+        "mute-half-open",
+        "same-id-retrigger",
+        "interval-boundary-events"
+      ]
+    },
+    {
+      "name": "mute-anchor",
+      "title": "静默压在首发与重复到期点、半开区间边界与锚点保留",
+      "capture": "fixtures/mute-anchor-capture.json",
+      "policy": "fixtures/mute-anchor-policy.json",
+      "invariants": ["mute-due-point-anchor"]
+    },
+    {
+      "name": "riverside-baseline",
+      "title": "河岸样例 · 现行策略（端到端回归）",
+      "capture": "../examples/riverside-capture.json",
+      "policy": "../examples/riverside-baseline.json",
+      "invariants": []
+    },
+    {
+      "name": "riverside-proposed",
+      "title": "河岸样例 · 候选策略（端到端回归）",
+      "capture": "../examples/riverside-capture.json",
+      "policy": "../examples/riverside-proposed.json",
+      "invariants": []
+    },
+    {
+      "name": "overnight-baseline",
+      "title": "凌晨样例 · 现行策略（端到端回归）",
+      "capture": "../examples/overnight-capture.json",
+      "policy": "../examples/overnight-policy.json",
+      "invariants": []
+    },
+    {
+      "name": "overnight-proposed",
+      "title": "凌晨样例 · 候选策略（端到端回归）",
+      "capture": "../examples/overnight-capture.json",
+      "policy": "../examples/overnight-proposed.json",
+      "invariants": []
+    }
+  ],
+  "twin_pair": ["twin-a", "twin-b"],
+  "representation_variants": [
+    {
+      "name": "boundary-reshaped",
+      "base_capture": "fixtures/boundary-capture.json",
+      "variant": "variants/boundary-capture-reshaped.json",
+      "policy": "fixtures/boundary-policy.json",
+      "expect_case": "boundary"
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "basis": "由 regression/oracle.py 按 PROJECT_SPEC.md 独立重放生成",
+  "capture_digest": "ccd30d1c0afab3ba5c24fa50f73dca88bb775a8bd9b2274d0fca20c8fef6fbc5",
+  "case": "boundary",
+  "first_deliveries": [
+    {
+      "alert": "g0",
+      "receiver": "edge",
+      "tick": 3
+    },
+    {
+      "alert": "g1",
+      "receiver": "edge",
+      "tick": 3
+    },
+    {
+      "alert": "g2",
+      "receiver": "edge",
+      "tick": 3
+    },
+    {
+      "alert": "g3",
+      "receiver": "edge",
+      "tick": 3
+    },
+    {
+      "alert": "g4",
+      "receiver": "edge",
+      "tick": 3
+    },
+    {
+      "alert": "g5",
+      "receiver": "edge",
+      "tick": 7
+    },
+    {
+      "alert": "g6",
+      "receiver": "edge",
+      "tick": 15
+    }
+  ],
+  "notification_count": 17,
+  "policy_digest": "24c6beff2451c78e91100f7104c9f637304144f40e0eeeb4e8eab3f778c161be",
+  "report": {
+    "changes": [
+      {
+        "decision": {
+          "id": "g0",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "z1"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g0",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "g1",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "z2"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g1",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "g2",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g2",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "g3",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": ""
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g3",
+        "tick": 0
+      },
+      {
+        "decision": {
+          "id": "g4",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "z1"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g4",
+        "tick": 3
+      },
+      {
+        "decision": null,
+        "id": "g1",
+        "tick": 7
+      },
+      {
+        "decision": {
+          "id": "g5",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "z2"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g5",
+        "tick": 7
+      },
+      {
+        "decision": null,
+        "id": "g5",
+        "tick": 9
+      },
+      {
+        "decision": null,
+        "id": "g4",
+        "tick": 11
+      },
+      {
+        "decision": null,
+        "id": "g2",
+        "tick": 12
+      },
+      {
+        "decision": {
+          "id": "g6",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "z1"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g6",
+        "tick": 13
+      },
+      {
+        "decision": null,
+        "id": "g3",
+        "tick": 14
+      },
+      {
+        "decision": {
+          "id": "g3",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "z3"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g3",
+        "tick": 15
+      },
+      {
+        "decision": null,
+        "id": "g6",
+        "tick": 16
+      },
+      {
+        "decision": {
+          "id": "g6",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "track": "b",
+            "zone": "z1"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g6",
+        "tick": 17
+      },
+      {
+        "decision": null,
+        "id": "g0",
+        "tick": 18
+      },
+      {
+        "decision": {
+          "id": "g7",
+          "inhibitors": [],
+          "labels": {
+            "service": "gateway",
+            "zone": "z2"
+          },
+          "mutes": [],
+          "receiver": "edge",
+          "route": "gateway",
+          "visible": true
+        },
+        "id": "g7",
+        "tick": 19
+      }
+    ],
+    "duration": 20,
+    "groups": [
+      {
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z1"
+          }
+        },
+        "last": 19,
+        "next": 23,
+        "opened": 0,
+        "phase": "open",
+        "receiver": "edge",
+        "sent": [
+          "g6"
+        ],
+        "visible": [
+          "g6"
+        ]
+      },
+      {
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z2"
+          }
+        },
+        "last": null,
+        "next": 22,
+        "opened": 19,
+        "phase": "waiting",
+        "receiver": "edge",
+        "sent": [],
+        "visible": [
+          "g7"
+        ]
+      },
+      {
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z3"
+          }
+        },
+        "last": 18,
+        "next": 22,
+        "opened": 15,
+        "phase": "open",
+        "receiver": "edge",
+        "sent": [
+          "g3"
+        ],
+        "visible": [
+          "g3"
+        ]
+      }
+    ],
+    "notifications": [
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": null
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "g2"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 3
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": ""
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "g3"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 3
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z1"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "g0",
+          "g4"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 3
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z2"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "g1"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 3
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": null
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "g2"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 7
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": ""
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "g3"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 7
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z1"
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "g0",
+          "g4"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 7
+      },
+      {
+        "departed": [
+          "g1"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z2"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "g5"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 7
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": null
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "g2"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 11
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": ""
+          }
+        },
+        "kind": "repeat",
+        "members": [
+          "g3"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 11
+      },
+      {
+        "departed": [
+          "g4"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z1"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "g0"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 11
+      },
+      {
+        "departed": [
+          "g5"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z2"
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 11
+      },
+      {
+        "departed": [
+          "g2"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": null
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 15
+      },
+      {
+        "departed": [
+          "g3"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": ""
+          }
+        },
+        "kind": "resolved",
+        "members": [],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 15
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z1"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "g0",
+          "g6"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 15
+      },
+      {
+        "departed": [],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z3"
+          }
+        },
+        "kind": "initial",
+        "members": [
+          "g3"
+        ],
+        "receiver": "edge",
+        "relabelled": [],
+        "tick": 18
+      },
+      {
+        "departed": [
+          "g0"
+        ],
+        "group": {
+          "route": "gateway",
+          "tags": {
+            "zone": "z1"
+          }
+        },
+        "kind": "update",
+        "members": [
+          "g6"
+        ],
+        "receiver": "edge",
+        "relabelled": [
+          "g6"
+        ],
+        "tick": 19
+      }
+    ],
+    "receivers": [
+      {
+        "id": "edge",
+        "name": "边缘值班"
+      }
+    ]
+  },
+  "title": "间隔边界、静默半开区间、缺失/空值分组、同 ID 恢复重报"
+}

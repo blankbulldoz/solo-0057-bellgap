@@ -1,0 +1,32 @@
+{
+  "name": "回归 · 静默压在到期点与半开边界",
+  "duration": 16,
+  "initial": [
+    {
+      "id": "m0",
+      "labels": {
+        "service": "gateway",
+        "zone": "muted"
+      }
+    },
+    {
+      "id": "c0",
+      "labels": {
+        "service": "gateway",
+        "zone": "clear"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 13,
+      "id": "m0",
+      "kind": "resolved"
+    },
+    {
+      "tick": 13,
+      "id": "c0",
+      "kind": "resolved"
+    }
+  ]
+}
