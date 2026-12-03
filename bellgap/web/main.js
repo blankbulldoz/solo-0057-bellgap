@@ -2,10 +2,12 @@ import {read, readJsonFile, write} from './client.js';
 import {renderDecisions, renderEffects, renderExplanation, resetDetails} from './details.js';
 import {byId, element} from './dom.js';
 import {renderHistory, renderMaterials} from './materials.js';
+import {setupRelease} from './release.js';
 import {renderTimeline} from './timeline.js';
 
 const state = {materials: {}, result: null, sample: 'riverside', side: 'before', after: null};
 let jobs = Promise.resolve();
+let releaseApi = null;
 
 function action(work) {
   return (...args) => {
@@ -141,7 +143,44 @@ async function history(after = null) {
   const result = await read(`items?kind=${kind}${after ? `&after=${after}` : ''}`);
   state.after = result.after;
   byId('history-next').hidden = !state.after;
-  renderHistory(result, kind, action(useHistory));
+  renderHistory(result, kind, action(useHistory), action(useReleaseBase));
+}
+
+async function useReleaseBase(id) {
+  if (releaseApi) await releaseApi.selectBase(id);
+}
+
+function syncSideRadio(side) {
+  state.side = side;
+  const radio = document.querySelector(`input[name="side"][value="${side}"]`);
+  if (radio) radio.checked = true;
+}
+
+// 解除预演返回的对照载荷直接成为时间线的“候选”侧；未登记的修订只带文档，
+// 因此 explain/inspect 仍按同一解除策略复算。
+async function presentRelease(data) {
+  state.result = data.compare;
+  state.materials.candidate = {document: data.revision.document};
+  syncSideRadio('after');
+  renderEffects(data.compare.effects, [data.compare.before, data.compare.after], action(chooseAlert));
+  await showSide();
+}
+
+// 登记成功后新策略已在内容库中，按 ID 作为候选重新运行完整对照并刷新历史。
+async function adoptRegisteredRevision(result) {
+  state.materials.candidate = {id: result.id, document: result.policy};
+  syncSideRadio('after');
+  await run(state.materials, state.sample);
+  await history();
+}
+
+async function adoptScenarioMaterials(materials) {
+  state.materials = materials;
+  state.sample = 'riverside-release';
+  hideReceipt();
+  redrawMaterials();
+  await run(materials, 'riverside-release');
+  await history();
 }
 
 byId('load-sample').addEventListener('click', action(() => loadSample(state.sample === 'riverside' ? 'overnight' : 'riverside')));
@@ -178,6 +217,17 @@ for (const id of ['history-kind', 'history-reload']) {
   byId(id).addEventListener(id === 'history-kind' ? 'change' : 'click', action(() => history()));
 }
 byId('history-next').addEventListener('click', action(() => history(state.after)));
+
+releaseApi = setupRelease({
+  getCaptureSource: () => source('capture'),
+  getCaptureName: () => state.materials.capture?.document?.name || state.materials.capture?.name || '',
+  chooseAlert: action(chooseAlert),
+  presentPreview: presentRelease,
+  onRegistered: adoptRegisteredRevision,
+  refreshHistory: history,
+  onScenarioLoaded: adoptScenarioMaterials,
+});
+
 action(async () => {
   await loadSample(state.sample);
   await history();

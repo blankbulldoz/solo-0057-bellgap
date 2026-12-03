@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent / 'examples'
 SAMPLES = {
     'riverside': ('riverside-capture', 'riverside-baseline', 'riverside-proposed'),
     'overnight': ('overnight-capture', 'overnight-policy', 'overnight-proposed'),
+    'riverside-release': (
+        'release-riverside-capture', 'release-riverside-policy', 'release-riverside-head',
+    ),
 }
 
 

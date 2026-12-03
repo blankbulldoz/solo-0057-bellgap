@@ -151,14 +151,31 @@
         "bellgap/web/details.js",
         "bellgap/web/materials.js",
         "bellgap/web/timeline.js",
+        "bellgap/web/release.js",
         "bellgap/web/base.css",
         "bellgap/web/workspace.css",
         "bellgap/web/timeline.css"
       ],
       "responsibility": "浏览器演练台",
-      "owned_facts": "材料、策略版本、接收端泳道及可追查记录",
+      "owned_facts": "材料、策略版本、接收端泳道、可记录追查与提前解除工作台",
       "consumers": [
         "http"
+      ]
+    },
+    {
+      "id": "release",
+      "name": "提前解除与头版合并",
+      "paths": [
+        "bellgap/release.py",
+        "bellgap/registry.py"
+      ],
+      "responsibility": "静默提前解除派生、解除投影、语义差异、影响识别与三方合并登记",
+      "owned_facts": "解除分钟窗口缩短、逐条放行/受阻证据、头版修订事件、合并冲突与幂等修订",
+      "consumers": [
+        "application",
+        "http",
+        "screen",
+        "archive"
       ]
     }
   ],
@@ -391,6 +408,53 @@
         "http",
         "application",
         "storage"
+      ]
+    },
+    {
+      "id": "release-preview",
+      "name": "预演静默提前解除",
+      "entry": "POST /api/release/preview",
+      "success": "从已保存策略选定静默与解除分钟，给出逐条放行/继续静默/根抑制投影、组批次对照与头版漂移评估",
+      "failure": "静默不存在返回 404，解除分钟不在窗口内或字段非法返回具体错误",
+      "verification": "python3 -m bellgap --check=release-preview",
+      "steps": [
+        "规范化基线并把目标静默结束缩短为解除分钟",
+        "同录制运行基线与解除策略对照",
+        "定位双范围静默目标、根抑制目标与组更新批次",
+        "比对当前头版并输出影响项与复算差异"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "policy",
+        "decisions",
+        "replay",
+        "evaluation",
+        "release",
+        "screen"
+      ]
+    },
+    {
+      "id": "release-register",
+      "name": "登记解除修订与并发合并",
+      "entry": "POST /api/release/commit",
+      "success": "无漂移直接登记；干净漂移返回合并候选与复算，确认后保存新策略；重复确认复用同一修订",
+      "failure": "目标静默被删或结束窗口冲突返回 conflict 与强制复算，非法请求拒绝",
+      "verification": "python3 -m bellgap --check=release-register",
+      "steps": [
+        "按请求指纹识别已登记的等价解除",
+        "读取当前头版并计算语义差异与影响",
+        "字段级三方合并或给出冲突及头版复算",
+        "内容寻址保存新策略、登记修订事件并复算旧档案"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "release",
+        "evaluation",
+        "archive",
+        "screen"
       ]
     }
   ],

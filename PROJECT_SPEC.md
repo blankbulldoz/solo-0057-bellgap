@@ -18,9 +18,13 @@
 4. 生成通知预演并在接收端泳道里阅读通知，选一个身份可查原始事件、裁决变化、通知及末态。
 5. 对照两版策略。按告警身份与接收端比较首次可见通知位置，显示完整回放的组批次供进一步核对。
 6. 封存和复算实验。档案包含完整录制、策略、规约和报告摘要。导入另一份档案即可复算。通过历史目录检索此前保存的录制、策略和实验，下载固定证据文件。
+7. 维护提前解除：从已保存策略选定一条静默并填写解除分钟（整数且严格落在该静默 `start < at < end`），派生把该静默窗口缩短为 `[start, at)` 的新策略；先运行解除前后对照与逐条投影，看清哪些告警立即放行、哪些仍被范围不同的另一条静默覆盖、哪些解除后仍被活跃根抑制，以及已有通知组在何分钟发首次/更新/重复/恢复批次与组末态下一资格分钟。
+8. 解除修订登记与并发核对：`registry` 记录策略头版与修订事件。登记时按内容摘要比对预演基线与当前头版，输出可核对的语义差异、影响项（目标静默删除或改窗、相交静默、路由分组/时钟/接收改动、抑制改动）和同一录制下的头版复算。头版未动目标静默结束分钟时做字段级三方合并，值班员核对 `needs-confirmation` 中的合并候选与复算后二次确认才保存；目标静默被删或同一结束分钟被两边修改时返回 `conflict` 与强制复算，需以新头版重新预演。同一 `(基线, 静默, at, 录制)` 的重复确认返回同一内容标识与同一条修订事件。新策略是普通策略文档，沿用既有回放、对照、封存与 `verify`；旧策略内容文件与旧档案不可变，始终按当时录制和 `bellgap/1` 规约复算。
+
+河岸解除演练材料为 `examples/release-riverside-capture.json`、`release-riverside-policy.json` 与 `release-riverside-head.json`（样例名 `riverside-release`）：宽静默 `maint-gateway-wide`（service=gateway，[6,16)）与窄静默 `north-panel-shield`（cluster=north 且 zone=panel，[8,13)）双重覆盖 `a-overlap-panel`；`b-wide-pass` 仅被宽静默覆盖，at=11 解除后于第 14 分钟进入合组更新；`c-root-blocked` 解除宽静默后仍被根 `r-core-north` 按 `equal=[cluster,zone]` 抑制到第 17 分钟，第 18 分钟首发至平台主值；被静默的根自身仍提供抑制证据并在解除后第 13 分钟首发。头版样例把窄静默延至 15 并将 `gateway-north` 分组改为 `[cluster, zone]`、调整 interval/repeat，合并复算中 A 变为第 17 分钟面板组首发、B 变为第 13 分钟 edge 组首发，用于演示有影响变更的复算与合并。
 
 ## 职责
 
-`schema` 与 `matcher` 验证字段和标签；`policy`、`routes`、`mutes`、`inhibitions` 管辖固定策略；`capture`、`events`、`activity` 还原活跃身份；`decision`、`keys` 与 `groups` 从裁决生成组动作；`notices`、`engine`、`rehearsal` 保留可解释模拟；`compare` 和 `explain` 提供通知对照与告警追查；`codec`、`archive` 与 `vault` 保存键控不可变证据；`api`、`http` 和 `web` 提供操作入口。
+`schema` 与 `matcher` 验证字段和标签；`policy`、`routes`、`mutes`、`inhibitions` 管辖固定策略；`capture`、`events`、`activity` 还原活跃身份；`decision`、`keys` 与 `groups` 从裁决生成组动作；`notices`、`engine`、`rehearsal` 保留可解释模拟；`compare` 和 `explain` 提供通知对照与告警追查；`release` 负责提前解除派生、策略差异、影响识别、三方合并与解除投影，`registry` 维护头版与修订事件；`codec`、`archive` 与 `vault` 保存键控不可变证据；`api`、`http` 和 `web`（含 `release.js` 解除工作台）提供操作入口。
 
 所有输入均由本机提供。默认绑定环回地址，持久化目录由操作人控制。正式自动化测试留待后续交付，当前用临时工作空间的生产入口做有边界的工作流验收。

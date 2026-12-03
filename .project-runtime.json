@@ -62,6 +62,14 @@
     {
       "workflow_id": "receipt",
       "command": "python3 -m bellgap --check=receipt"
+    },
+    {
+      "workflow_id": "release-preview",
+      "command": "python3 -m bellgap --check=release-preview"
+    },
+    {
+      "workflow_id": "release-register",
+      "command": "python3 -m bellgap --check=release-register"
     }
   ]
 }

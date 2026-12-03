@@ -26,7 +26,7 @@ export function renderMaterials(materials, onFile) {
   }
 }
 
-export function renderHistory(result, kind, onUse) {
+export function renderHistory(result, kind, onUse, onRelease) {
   const container = byId('history');
   if (result.items.length === 0) {
     empty(container, '暂无已保存材料。');
@@ -37,11 +37,15 @@ export function renderHistory(result, kind, onUse) {
     const item = element('div', undefined, 'history-row');
     item.append(element('span', row.name || `材料不可读 ${row.id.slice(0, 8)}`));
     if (row.state === 'ready') {
+      const actions = element('span', undefined, 'history-actions');
       if (kind === 'policy') {
-        item.append(textButton('现行', () => onUse('policy', row.id)), textButton('候选', () => onUse('candidate', row.id)));
+        actions.append(textButton('现行', () => onUse('policy', row.id)));
+        actions.append(textButton('候选', () => onUse('candidate', row.id)));
+        if (onRelease) actions.append(textButton('解除', () => onRelease(row.id)));
       } else {
-        item.append(textButton(kind === 'archive' ? '复算' : '使用', () => onUse(kind, row.id)));
+        actions.append(textButton(kind === 'archive' ? '复算' : '使用', () => onUse(kind, row.id)));
       }
+      item.append(actions);
     }
     container.append(item);
   }

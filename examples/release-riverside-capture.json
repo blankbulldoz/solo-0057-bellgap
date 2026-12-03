@@ -1,0 +1,127 @@
+{
+  "name": "河岸 · 提前解除演练",
+  "duration": 24,
+  "initial": [
+    {
+      "id": "gw-anchor-north",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "backbone"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 1,
+      "id": "chiller-north",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 2,
+      "id": "debug-pulse",
+      "kind": "firing",
+      "labels": {
+        "service": "metrics",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 3,
+      "id": "debug-pulse",
+      "kind": "resolved"
+    },
+    {
+      "tick": 5,
+      "id": "chiller-aux",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "tick": 7,
+      "id": "r-core-north",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "root",
+        "zone": "backbone"
+      }
+    },
+    {
+      "tick": 9,
+      "id": "a-overlap-panel",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "panel"
+      }
+    },
+    {
+      "tick": 9,
+      "id": "b-wide-pass",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "edge"
+      }
+    },
+    {
+      "tick": 9,
+      "id": "c-root-blocked",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "north",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "backbone"
+      }
+    },
+    {
+      "tick": 14,
+      "id": "chiller-north",
+      "kind": "resolved"
+    },
+    {
+      "tick": 15,
+      "id": "chiller-aux",
+      "kind": "resolved"
+    },
+    {
+      "tick": 17,
+      "id": "r-core-north",
+      "kind": "resolved"
+    },
+    {
+      "tick": 20,
+      "id": "gw-anchor-north",
+      "kind": "resolved"
+    }
+  ]
+}

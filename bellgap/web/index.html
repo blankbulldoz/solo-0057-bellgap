@@ -28,6 +28,37 @@
     <p id="error" role="alert" hidden></p>
     <div class="columns">
       <section class="workbench" aria-label="回放结果">
+        <article class="card release-card" id="release-panel">
+          <div class="card-title">
+            <div>
+              <h2>维护提前解除</h2>
+              <p>从已保存策略选定一条静默并填写解除分钟，先核对解除后的通知，再登记可继续交接的新策略</p>
+            </div>
+            <button id="release-load-scenario" class="button light" type="button">载入河岸解除场景</button>
+          </div>
+          <div class="panel-body release-body">
+            <p id="release-error" class="release-error" role="alert" hidden></p>
+            <form id="release-form" class="release-form">
+              <label class="release-field"><span>基线策略（已保存）</span>
+                <select id="release-base" required><option value="">选择已保存策略</option></select>
+              </label>
+              <label class="release-field"><span>提前解除的静默</span>
+                <select id="release-mute" required disabled><option value="">先选择策略</option></select>
+              </label>
+              <label class="release-field release-at-field"><span>解除分钟</span>
+                <input id="release-at" type="number" min="0" step="1" placeholder="解除分钟" required disabled>
+              </label>
+              <button id="release-preview-btn" class="button dark" type="submit" disabled>预演解除</button>
+              <button id="release-commit-btn" class="button dark" type="button" hidden>登记为新策略</button>
+              <button id="release-refresh-bases" class="text-link" type="button">刷新策略历史</button>
+            </form>
+            <p id="release-capture-hint" class="release-capture-hint"></p>
+            <div class="release-demo-row">
+              <button id="release-simulate-head" class="text-link" type="button" hidden>演示：另一班已登记新头版（改动静默与路由）</button>
+            </div>
+            <div id="release-result" aria-live="polite"></div>
+          </div>
+        </article>
         <article class="card results">
           <div class="card-title timeline-head">
             <div><h2>通知时间线</h2><p id="time-label">告警录制时间</p></div>

@@ -13,6 +13,7 @@ from .http import make_server
 CASES = (
     'validate-policy', 'register-policy', 'validate-capture', 'register-capture',
     'inspect', 'replay', 'explain', 'compare', 'seal', 'verify', 'catalog', 'receipt',
+    'release-preview', 'release-register',
 )
 
 
@@ -129,6 +130,156 @@ class LocalRun:
         self.get('/api/receipt/' + '0'*64, 404)
         return '完整档案可下载，未知档案拒绝'
 
+    def release_materials(self):
+        sample = self.get('/api/sample?name=riverside-release')
+        capture = self.call('/api/items', {'kind': 'capture', 'document': sample['capture']})
+        base = self.call('/api/items', {'kind': 'policy', 'document': sample['policy']})
+        return sample, capture, base
+
+    def release_preview(self):
+        sample, capture, base = self.release_materials()
+        args = {'capture': capture['id'], 'policy': base['id'],
+                'mute': 'maint-gateway-wide', 'at': 11}
+        first = self.call('/api/release/preview', args)
+        same = self.call('/api/release/preview', args)
+        require(first['revision']['id'] == same['revision']['id'], '同一解除预演标识不稳定')
+        require(first['drift']['status'] == 'current', '刚保存的基线应是当前头版')
+        by_id = {row['id']: row for row in first['analysis']['alerts']}
+
+        overlap = by_id['a-overlap-panel']
+        require(overlap['verdict'] == 'deferred-mute', '双静默目标应判为仍被另一条静默覆盖')
+        require([m['id'] for m in overlap['blockers_at_release']['mutes']] == ['north-panel-shield'],
+                '解除分钟的剩余静默证据错误')
+        require(overlap['cleared_tick'] == 13, '窄静默结束分钟复算错误')
+        require(overlap['post_release_notice'] == {
+            'tick': 14, 'kind': 'update', 'receiver': 'edge',
+            'group': {'route': 'gateway-north', 'tags': {'cluster': 'north'}}},
+            '双静默目标的放行批次错误')
+
+        passed = by_id['b-wide-pass']
+        require(passed['verdict'] == 'released' and passed['immediate'], '宽范围唯一覆盖目标应立即放行')
+        require(passed['post_release_notice']['tick'] == 14 and passed['post_release_notice']['kind'] == 'update',
+                '放行目标应进入既有组的更新批次')
+
+        rooted = by_id['c-root-blocked']
+        require(rooted['verdict'] == 'deferred-inhibition', '解除后仍被根抑制的目标分类错误')
+        require(rooted['blockers_at_release']['inhibitors'] == [
+            {'rule': 'co-located-zone', 'root': 'r-core-north'}], '根抑制证据错误')
+        require(rooted['cleared_tick'] == 17, '活跃根恢复分钟复算错误')
+        require(rooted['post_release_notice']['tick'] == 18
+                and rooted['post_release_notice']['receiver'] == 'primary'
+                and rooted['post_release_notice']['kind'] == 'initial',
+                '根清除后的首次通知错误')
+
+        root = by_id['r-core-north']
+        require(root['verdict'] == 'released' and root['post_release_notice']['tick'] == 13,
+                '被同一宽静默覆盖的根自身也应在解除后首发')
+
+        notices = first['compare']['after']['notifications']
+        center = [n for n in notices if n['tick'] == 14 and n['kind'] == 'update' and n['receiver'] == 'edge']
+        require(any(n['members'] == ['a-overlap-panel', 'b-wide-pass']
+                    and n['departed'] == ['gw-anchor-north'] for n in center),
+                '解除后的合批更新证据缺失')
+        self.call('/api/release/preview', {**args, 'at': 5}, 422)
+        self.call('/api/release/preview', {**args, 'at': 16}, 422)
+        self.call('/api/release/preview', {**args, 'mute': 'missing-mute'}, 404)
+        return '双静默重叠目标、根抑制目标与组更新批次均可复算'
+
+    def release_register(self):
+        sample, capture, base = self.release_materials()
+        args = {'capture': capture['id'], 'policy': base['id'],
+                'mute': 'maint-gateway-wide', 'at': 11}
+
+        # 无并发头版时直接登记；重复确认回到同一修订。
+        direct = self.call('/api/release/commit',
+                           {'capture': capture['id'], 'policy': base['id'],
+                            'mute': 'north-panel-shield', 'at': 10})
+        require(direct['status'] == 'registered' and direct['id'], '直接解除应登记新策略')
+        direct_again = self.call('/api/release/commit',
+                                 {'capture': capture['id'], 'policy': base['id'],
+                                  'mute': 'north-panel-shield', 'at': 10})
+        require(direct_again['status'] == 'duplicate' and direct_again['id'] == direct['id'],
+                '重复确认不得产生等价修订')
+
+        # 回到基线头版，再模拟另一班在预演后登记的新头版。
+        self.call('/api/items', {'kind': 'policy', 'document': sample['policy']})
+        self.call('/api/items', {'kind': 'policy', 'document': sample['candidate']})
+
+        pending = self.call('/api/release/commit', args)
+        require(pending['status'] == 'needs-confirmation', '有影响的头版变更应先请求核对确认')
+        assessment = pending['assessment']
+        require(assessment['merge']['status'] == 'clean', '不重叠编辑应可干净合并')
+        kinds = {item['kind'] for item in assessment['impact']}
+        require('mute-overlap' in kinds and 'route-changed' in kinds,
+                '必须识别另一班改动的静默与路由')
+        changed = {(row['alert'], row['head']['first_notice']['tick'])
+                   for row in assessment['outcome_changes']}
+        require(('a-overlap-panel', 17) in changed and ('b-wide-pass', 13) in changed,
+                '头版复算必须显示同一解除动作的结果变化')
+
+        candidate = assessment['merge']['candidate']
+        merged_replay = self.call('/api/replay', {'capture': capture['id'], 'policy': candidate})
+        edge_batches = [n for n in merged_replay['notifications']
+                        if n['receiver'] == 'edge' and n['kind'] == 'initial']
+        require(any(n['tick'] == 13 and n['group']['tags'] == {'cluster': 'north', 'zone': 'edge'}
+                    and n['members'] == ['b-wide-pass'] for n in edge_batches),
+                '合并复算缺少按新分组的 B 首发')
+        require(any(n['tick'] == 17 and n['group']['tags'] == {'cluster': 'north', 'zone': 'panel'}
+                    and n['members'] == ['a-overlap-panel'] for n in edge_batches),
+                '合并复算缺少延长窄静默后的 A 首发')
+
+        # 冲突一：头版删除了目标静默。
+        removed = deepcopy(sample['policy'])
+        removed['mutes'] = [m for m in removed['mutes'] if m['id'] != 'maint-gateway-wide']
+        self.call('/api/items', {'kind': 'policy', 'document': removed})
+        conflict = self.call('/api/release/commit', args)
+        require(conflict['status'] == 'conflict'
+                and conflict['assessment']['merge']['conflicts'][0]['code'] == 'mute-removed',
+                '删除目标静默必须报冲突')
+
+        # 冲突二：头版也改了同一静默的结束分钟；仍给出强制复算候选。
+        collided = deepcopy(sample['policy'])
+        for mute in collided['mutes']:
+            if mute['id'] == 'maint-gateway-wide':
+                mute['end'] = 10
+        self.call('/api/items', {'kind': 'policy', 'document': collided})
+        collision = self.call('/api/release/commit', args)
+        require(collision['status'] == 'conflict'
+                and collision['assessment']['merge']['conflicts'][0]['code'] == 'end-changed',
+                '同一结束窗口被两边修改必须报冲突')
+        require(collision['assessment']['merge']['candidate'] is not None
+                and collision['assessment']['recompute'] is not None,
+                '冲突也须提供可核对的复算')
+
+        # 回到另一班头版，确认合并登记；重复确认幂等。
+        self.call('/api/items', {'kind': 'policy', 'document': sample['candidate']})
+        done = self.call('/api/release/commit', {**args, 'accept_merge': True})
+        require(done['status'] == 'merged'
+                and done['id'] == pending['assessment']['merge']['policy_id'],
+                '确认后应登记三方合并策略')
+        readback = self.get(f"/api/items/policy/{done['id']}")
+        require(readback['name'] == done['policy']['name'], '合并策略未按内容标识读回')
+        repeat = self.call('/api/release/commit', {**args, 'accept_merge': True})
+        require(repeat['status'] == 'duplicate' and repeat['id'] == done['id'],
+                '合并修订的重复确认不得产生等价新版本')
+
+        head = self.get('/api/head')
+        wide_entries = [r for r in head['revisions']
+                        if r.get('kind') == 'release' and r.get('mute') == 'maint-gateway-wide'
+                        and r.get('at') == 11]
+        require(len(wide_entries) == 1 and wide_entries[0]['policy'] == done['id'],
+                '登记日志中同一解除只能有一个修订事件')
+
+        # 旧基线档案与新合并档案都仍按各自输入复算。
+        old_archive = self.call('/api/seal', {'capture': capture['id'], 'policy': base['id']})
+        old_verify = self.call('/api/verify', {'archive': old_archive['id']})
+        require(old_verify['verified'] and old_verify['policy'] == base['id'],
+                '旧策略交接档案必须按当时内容复算一致')
+        new_archive = self.call('/api/seal', {'capture': capture['id'], 'policy': done['id']})
+        require(self.call('/api/verify', {'archive': new_archive['id']})['verified'],
+                '新合并策略的交接档案必须可复算')
+        return '头版漂移识别、复算、冲突、合并登记与幂等全部成立'
+
 
 def require(condition, message):
     if not condition:
@@ -148,7 +299,7 @@ def check_cases(selection):
                 if operation in ('validate', 'register'):
                     outcome = local.probe_documents(kind, operation == 'register')
                 else:
-                    outcome = getattr(local, case)()
+                    outcome = getattr(local, case.replace('-', '_'))()
                 print(f'{case} ✓ {outcome}')
         finally:
             server.shutdown()
