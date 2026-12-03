@@ -13,6 +13,7 @@ from .http import make_server
 CASES = (
     'validate-policy', 'register-policy', 'validate-capture', 'register-capture',
     'inspect', 'replay', 'explain', 'compare', 'seal', 'verify', 'catalog', 'receipt',
+    'maintenance-plan',
 )
 
 
@@ -22,21 +23,21 @@ class LocalRun:
         self.sample = self.get('/api/sample')
         self.inputs = {key: self.sample[key] for key in ('capture', 'policy')}
 
-    def call(self, path, body=None, status=200):
+    def call(self, path, body=None, status=200, timeout=5):
         headers, data = {}, None
         if body is not None:
             headers, data = {'Content-Type': 'application/json'}, encode(body)
         request = Request(self.base + path, data, headers)
         try:
-            response = urlopen(request, timeout=5)
+            response = urlopen(request, timeout=timeout)
         except HTTPError as exc:
             response = exc
         with response:
             require(response.status == status, f'{path} 应返回 {status}，实得 {response.status}')
             return decode(response.read())
 
-    def get(self, path, status=200):
-        return self.call(path, status=status)
+    def get(self, path, status=200, timeout=5):
+        return self.call(path, status=status, timeout=timeout)
 
     def probe_documents(self, kind, register):
         raw = deepcopy(self.sample[kind])
@@ -129,6 +130,124 @@ class LocalRun:
         self.get('/api/receipt/' + '0'*64, 404)
         return '完整档案可下载，未知档案拒绝'
 
+    def maintenance_plan(self):
+        sample = self.get('/api/sample?name=riverside-maint', timeout=10)
+        capture, policy, brief = sample['capture'], sample['policy'], sample['brief']
+        require(brief['max_windows'] == 2 and brief['shared_keys'] == ['cluster', 'service'], '维护示例前置参数变化')
+
+        def plan(brief_doc):
+            return self.call('/api/maintenance/plan',
+                             {'capture': capture, 'policy': policy, 'brief': brief_doc}, timeout=60)
+
+        result = plan(deepcopy(brief))
+        require(result['status'] == 'deliverable', '河岸维护示例应找到可交付草案')
+        search = result['search']
+        require(search['catalog_selectors'] >= 3 and search['catalog_intervals'] == 136, '候选目录规模证据缺失')
+        require(len(result['candidates']) >= 4, '应给出多个可比较方案')
+
+        def shape(candidate):
+            return {(w['start'], w['end']): tuple(sorted(c['key'] for c in w['match']))
+                    for w in candidate['windows']}
+
+        split = next((c for c in result['candidates']
+                      if len(c['windows']) == 2 and shape(c) == {(0, 3): ('change',), (5, 15): ('change',)}), None)
+        require(split is not None, '拆窗方案 [0,3)+[5,15) 应在候选中')
+        require(split['metrics']['maint_reduced'] == 5 and split['metrics']['maint_members_after'] == 0,
+                '拆窗方案应压掉全部五条维护成员通知')
+        split_guard = {(p['alert'], p['receiver']): p for p in split['protection']}
+        require(split_guard[('crit-edge-north', 'edge')]['first'] == 5
+                and split_guard[('crit-edge-north', 'edge')]['ok'], '拆窗不得晚于关键告警第 5 分钟时限')
+        require(split_guard[('http-north', 'edge')]['first'] == 5
+                and split_guard[('fan-north', 'cold')]['first'] == 11, '其余保护首达被改变')
+        root_evidence = next(row for row in split['evidence'] if row['alert'] == 'crit-edge-north')
+        relay = next((root for root in root_evidence['roots'] if root['root'] == 'relay-north'), None)
+        require(relay is not None and relay['root_silenced_ranges'], '静默根仍需留下抑制证据')
+        require(any('planned-' in mute for mute in relay['mute_ids']), '草案窗口本身应参与根静默证据')
+
+        anchor = next((c for c in result['candidates']
+                       if len(c['windows']) == 1 and shape(c) == {(3, 15): ('change',)}), None)
+        require(anchor is not None and anchor['metrics']['maint_reduced'] == 4,
+                '单窗锚点方案应保留第 2 分钟开组锚点并压掉四次维护成员通知')
+
+        aggressive = result.get('aggressive')
+        require(aggressive is not None
+                and any(w['start'] == 0 and w['end'] >= 14
+                        and any(x['key'] == 'change' for x in w['match'])
+                        for w in aggressive['windows'])
+                and any(not p['ok'] and p['alert'] == 'crit-edge-north'
+                        and p['first'] == 7 for p in aggressive['protection']),
+                '全段精准覆盖应作为未兑现保护的激进可重放反例')
+        require(aggressive.get('evidence'), '激进反例应带根抑制证据')
+
+        # 限制收紧：最多 1 窗，完整授权键 -> 仍可交付，且单窗空间被完整枚举。
+        one_window = deepcopy(brief)
+        one_window['max_windows'] = 1
+        tight = plan(one_window)
+        require(tight['status'] == 'deliverable', '窗口条数收紧到 1 后仍应可交付')
+        require(all(len(c['windows']) <= 1 for c in tight['candidates']), '候选不得超过窗口上限')
+        require(tight['search']['complete'] and tight['search']['examined'] == tight['search']['grammar_combos'],
+                '单窗搜索应穷尽整个候选目录')
+        require(any(shape(c) == {(3, 15): ('change',)} for c in tight['candidates']), '单窗推荐方案丢失')
+
+        # 限制收紧：只允许同域共享标签键 + 1 窗 -> 仍有交付，但压噪与外溢取舍变差。
+        shared = deepcopy(brief)
+        shared['allowed_keys'] = list(brief['shared_keys'])
+        shared['max_windows'] = 1
+        shared_result = plan(shared)
+        require(shared_result['status'] == 'deliverable', '仅共享键下应仍能找到带取舍的方案')
+        require(shared_result['search']['complete'] and shared_result['search']['examined'] == 405,
+                '共享键单窗目录应为 3 条件 × 135 区间并穷尽')
+        require(all(p['ok'] for c in shared_result['candidates'] for p in c['protection']), '收紧后候选仍须过保护')
+
+        # 无可交付且搜索穷尽：把关键告警时限压到根抑制解除之前（第 4 分钟）。
+        impossible = deepcopy(shared)
+        impossible['protection'] = [{'alert': 'crit-edge-north', 'receiver': 'edge', 'deadline': 4}]
+        impossible['search'] = {'max_combos': 8000, 'max_plans': 6}
+        none_result = plan(impossible)
+        require(none_result['status'] == 'infeasible', '穷尽后无解必须判定 infeasible')
+        require(none_result['search']['complete'] and none_result['search']['examined'] == 405,
+                '无解结论必须建立在穷尽证据上')
+        require(none_result['nearest'] is not None, '无解时应给出最接近的反例证据')
+        nearest_guard = next(p for p in none_result['nearest']['protection']
+                            if p['alert'] == 'crit-edge-north')
+        require(nearest_guard['first'] == 5 and nearest_guard['deadline'] == 4, '反例应显示实际最早首达 5')
+        require(none_result['nearest'].get('evidence'), '无解证据应包含根抑制扫描')
+
+        # 搜索范围不足：同一无解问题但组合预算只给 20 -> indeterminate，而不是误报无解。
+        limited = deepcopy(impossible)
+        limited['search'] = {'max_combos': 20, 'max_plans': 6}
+        limited_result = plan(limited)
+        require(limited_result['status'] == 'indeterminate', '预算耗尽且未找到方案必须判定 indeterminate')
+        require(not limited_result['search']['complete']
+                and limited_result['search']['examined'] == 20
+                and limited_result['search']['budget'] == 20, '搜索范围证据应说明已查与预算')
+        require(limited_result['nearest'] is not None, '范围不足时也要给已检查的最近证据')
+
+        # 登记拆分草案：落为内容寻址的草案记录与可回放策略，现行两个静默原样保留。
+        registered = self.call('/api/maintenance/register', {
+            'capture': capture, 'policy': policy, 'brief': brief,
+            'windows': result['candidates'][0]['windows'], 'note': '验收登记',
+        }, timeout=30)
+        draft_id, policy_id = registered['id'], registered['policy_id']
+        saved_draft = self.get(f'/api/items/draft/{draft_id}')
+        require(saved_draft == registered['draft'], '草案记录读回不一致')
+        catalog = self.get('/api/items?kind=draft')
+        require(any(row['id'] == draft_id and row['state'] == 'ready' for row in catalog['items']),
+                '草案应进入材料目录')
+        saved_policy = self.get(f'/api/items/policy/{policy_id}')
+        mute_ids = [row['id'] for row in saved_policy['mutes']]
+        require({'maint-south', 'root-console'} <= set(mute_ids), '现行策略既有静默必须保留')
+        require(len([mid for mid in mute_ids if mid.startswith('draft-window-')]) == 2, '登记应含两条新窗口')
+        replay = self.call('/api/replay', {'capture': capture, 'policy': policy_id}, timeout=30)
+        require(any(n['tick'] == 5 and n['kind'] == 'initial'
+                    and {'crit-edge-north', 'http-north'} <= set(n['members'])
+                    for n in replay['notifications']), '登记草案经生产回放应复现拆窗首达')
+        self.call('/api/maintenance/register', {
+            'capture': capture, 'policy': policy, 'brief': brief,
+            'windows': [{'start': 0, 'end': 3, 'match': [{'key': 'crew', 'op': 'eq', 'value': 'netops'}]}],
+        }, status=422)
+        return '河岸维护示例的多方案取舍、收紧交付、无解/搜索不足证据与草案登记复算'
+
 
 def require(condition, message):
     if not condition:
@@ -144,11 +263,14 @@ def check_cases(selection):
         try:
             local = LocalRun(server)
             for case in CASES if selection == 'all' else (selection,):
-                operation, _, kind = case.partition('-')
-                if operation in ('validate', 'register'):
-                    outcome = local.probe_documents(kind, operation == 'register')
+                if case == 'maintenance-plan':
+                    outcome = local.maintenance_plan()
                 else:
-                    outcome = getattr(local, case)()
+                    operation, _, kind = case.partition('-')
+                    if operation in ('validate', 'register'):
+                        outcome = local.probe_documents(kind, operation == 'register')
+                    else:
+                        outcome = getattr(local, case)()
                 print(f'{case} ✓ {outcome}')
         finally:
             server.shutdown()

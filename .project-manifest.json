@@ -114,6 +114,20 @@
       ]
     },
     {
+      "id": "maintenance",
+      "name": "维护静默拟定",
+      "paths": [
+        "bellgap/maintenance.py"
+      ],
+      "responsibility": "在现行策略上派生、搜索、预演并登记维护静默草案",
+      "owned_facts": "维护简报授权边界、候选窗口目录、方案取舍度量、保护时限判定与无解/搜索不足证据",
+      "consumers": [
+        "application",
+        "screen",
+        "storage"
+      ]
+    },
+    {
       "id": "storage",
       "name": "本机内容存储",
       "paths": [
@@ -151,12 +165,14 @@
         "bellgap/web/details.js",
         "bellgap/web/materials.js",
         "bellgap/web/timeline.js",
+        "bellgap/web/maintenance.js",
         "bellgap/web/base.css",
         "bellgap/web/workspace.css",
-        "bellgap/web/timeline.css"
+        "bellgap/web/timeline.css",
+        "bellgap/web/maintenance.css"
       ],
       "responsibility": "浏览器演练台",
-      "owned_facts": "材料、策略版本、接收端泳道及可追查记录",
+      "owned_facts": "材料、策略版本、接收端泳道、维护草案方案与可追查记录",
       "consumers": [
         "http"
       ]
@@ -392,6 +408,30 @@
         "application",
         "storage"
       ]
+    },
+    {
+      "id": "maintenance-plan",
+      "name": "维护静默拟定",
+      "entry": "POST /api/maintenance/plan 与 POST /api/maintenance/register",
+      "success": "河岸维护示例返回多个可预演方案与分钟级减噪证据，收紧后仍可交付；登记草案可经回放复算",
+      "failure": "穷尽搜索仍无可行草案判定 infeasible，预算耗尽判定 indeterminate 并附最近反例证据；越权键或越界窗口拒绝登记",
+      "verification": "python3 -m bellgap --check=maintenance-plan",
+      "steps": [
+        "载入河岸维护录制、现行策略与维护简报（对象、范围、保护时限、授权键、窗口上限）",
+        "派生条件与区间候选目录，逐案用现行回放引擎预演并度量减噪与保护首达",
+        "输出候选取舍、拆窗时序证据、反例与搜索穷尽程度",
+        "复核授权边界后登记 policy 与 draft 材料并复算"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "maintenance",
+        "decisions",
+        "replay",
+        "evaluation",
+        "storage",
+        "screen"
+      ]
     }
   ],
   "complexity": {
@@ -405,7 +445,8 @@
       "versioning_audit",
       "lineage",
       "snapshot_consistency",
-      "capacity"
+      "capacity",
+      "bounded_search"
     ],
     "mechanism_evidence": {
       "state_machine": [
@@ -447,6 +488,9 @@
       "capacity": [
         "replay",
         "seal"
+      ],
+      "bounded_search": [
+        "maintenance-plan"
       ]
     }
   }

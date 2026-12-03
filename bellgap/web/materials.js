@@ -40,7 +40,8 @@ export function renderHistory(result, kind, onUse) {
       if (kind === 'policy') {
         item.append(textButton('现行', () => onUse('policy', row.id)), textButton('候选', () => onUse('candidate', row.id)));
       } else {
-        item.append(textButton(kind === 'archive' ? '复算' : '使用', () => onUse(kind, row.id)));
+        const label = kind === 'archive' ? '复算' : kind === 'draft' ? '预演' : '使用';
+        item.append(textButton(label, () => onUse(kind, row.id)));
       }
     }
     container.append(item);

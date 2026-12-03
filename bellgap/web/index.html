@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/web/base.css">
   <link rel="stylesheet" href="/web/workspace.css">
   <link rel="stylesheet" href="/web/timeline.css">
+  <link rel="stylesheet" href="/web/maintenance.css">
   <script type="module" src="/web/main.js"></script>
 </head>
 <body>
@@ -21,6 +22,7 @@
     <div class="workspace-head">
       <div><h1>策略回放</h1><p id="material-title">正在载入录制</p></div>
       <div class="actionbar">
+        <button id="goto-maint" class="button light" type="button">维护静默拟定</button>
         <button id="load-sample" class="button light" type="button">切换样例</button>
         <button id="replay" class="button dark" type="button">运行对照 <span aria-hidden="true">↗</span></button>
       </div>
@@ -28,6 +30,31 @@
     <p id="error" role="alert" hidden></p>
     <div class="columns">
       <section class="workbench" aria-label="回放结果">
+        <article class="card maintenance-card" id="maintenance-panel">
+          <div class="card-title">
+            <div><h2>维护静默拟定</h2><p>以现行策略为底，在获准对象、时间范围与标签键内搜索可预演、可登记的静默草案</p></div>
+            <button id="maint-load-sample" class="button light" type="button">载入河岸维护示例</button>
+          </div>
+          <div class="panel-body maint-body">
+            <div class="maint-scope" id="maint-scope"></div>
+            <form id="maint-form" class="maint-controls">
+              <fieldset class="maint-keys">
+                <legend>允许作为静默条件的标签键（值班员授权范围）</legend>
+                <div id="maint-key-checks" class="key-checks"></div>
+              </fieldset>
+              <label class="maint-number">最多批准窗口 <input id="maint-max-windows" type="number" min="1" max="8" step="1" value="2" required></label>
+              <label class="maint-number">搜索组合预算 <input id="maint-budget" type="number" min="1" max="20000" step="100" value="8000" required></label>
+              <button id="maint-submit" class="button dark" type="submit">生成并预演草案</button>
+              <div class="maint-tighten">
+                <span>限制收紧演练：</span>
+                <button id="maint-tight-windows" class="button light" type="button">窗口上限收紧到 1</button>
+                <button id="maint-tight-keys" class="button light" type="button">条件键仅限共享标签</button>
+              </div>
+            </form>
+            <div id="maint-status" class="maint-status" role="status" aria-live="polite" hidden></div>
+            <div id="maint-results" class="maint-results"></div>
+          </div>
+        </article>
         <article class="card results">
           <div class="card-title timeline-head">
             <div><h2>通知时间线</h2><p id="time-label">告警录制时间</p></div>
@@ -78,7 +105,7 @@
           <div class="card-title"><h2>材料历史</h2><button id="history-reload" class="text-link">刷新</button></div>
           <div class="panel-body">
             <label class="sr-only" for="history-kind">材料种类</label>
-            <select id="history-kind"><option value="policy">策略</option><option value="capture">录制</option><option value="archive">交接档案</option></select>
+            <select id="history-kind"><option value="policy">策略</option><option value="capture">录制</option><option value="draft">维护草案</option><option value="archive">交接档案</option></select>
             <div id="history"></div>
             <button id="history-next" class="text-link" hidden>下一页</button>
           </div>

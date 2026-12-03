@@ -6,7 +6,7 @@ from .codec import decode, digest, encode, identifier
 from .schema import InputError, MissingError
 
 
-KINDS = ('policy', 'capture', 'archive')
+KINDS = ('policy', 'capture', 'archive', 'draft')
 
 
 class Vault:

@@ -1,6 +1,7 @@
 import {read, readJsonFile, write} from './client.js';
 import {renderDecisions, renderEffects, renderExplanation, resetDetails} from './details.js';
 import {byId, element} from './dom.js';
+import {initMaintenance} from './maintenance.js';
 import {renderHistory, renderMaterials} from './materials.js';
 import {renderTimeline} from './timeline.js';
 
@@ -132,6 +133,19 @@ async function useHistory(kind, id) {
     await verify(id);
     return;
   }
+  if (kind === 'draft') {
+    const doc = await read(`items/draft/${id}`);
+    state.side = 'after';
+    document.querySelector('input[name="side"][value="after"]').checked = true;
+    const materials = {
+      capture: {document: doc.capture},
+      policy: {document: doc.policy},
+      candidate: {id: doc.policy_id, document: doc.draft_policy},
+    };
+    await run(materials, 'riverside-maint');
+    await history();
+    return;
+  }
   const document = await read(`items/${kind === 'candidate' ? 'policy' : kind}/${id}`);
   await run({...state.materials, [kind]: {id, document}});
 }
@@ -178,6 +192,43 @@ for (const id of ['history-kind', 'history-reload']) {
   byId(id).addEventListener(id === 'history-kind' ? 'change' : 'click', action(() => history()));
 }
 byId('history-next').addEventListener('click', action(() => history(state.after)));
+
+function showDraftSide() {
+  state.side = 'after';
+  const radio = document.querySelector('input[name="side"][value="after"]');
+  if (radio) radio.checked = true;
+}
+
+async function rehearseMaintenance(payload) {
+  showDraftSide();
+  const materials = {
+    capture: {document: payload.capture},
+    policy: {document: payload.policy},
+    candidate: {document: payload.candidate.draft_policy},
+  };
+  await run(materials, 'riverside-maint');
+  byId('timeline').scrollIntoView({block: 'start', behavior: 'smooth'});
+}
+
+initMaintenance({
+  onRehearse: rehearseMaintenance,
+  onAlert: async payload => {
+    await rehearseMaintenance(payload);
+    await chooseAlert(payload.alert);
+  },
+  onRegistered: async reg => {
+    const draft = reg.draft;
+    showDraftSide();
+    const materials = {
+      capture: {document: draft.capture},
+      policy: {document: draft.policy},
+      candidate: {id: reg.policy_id, document: draft.draft_policy},
+    };
+    await run(materials, 'riverside-maint');
+    await history();
+  },
+});
+
 action(async () => {
   await loadSample(state.sample);
   await history();

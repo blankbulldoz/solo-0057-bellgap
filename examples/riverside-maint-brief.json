@@ -1,0 +1,63 @@
+{
+  "name": "河岸北网关 CHG-2207 维护静默拟定",
+  "maintenance": {
+    "objects": [
+      {
+        "id": "chg-2207",
+        "note": "携带变更单 CHG-2207 标签的维护期告警，含维护探针根 relay-north 与维护告警 maint-gw-north",
+        "match": [
+          {
+            "key": "change",
+            "op": "eq",
+            "value": "CHG-2207"
+          }
+        ]
+      }
+    ],
+    "ranges": [
+      {
+        "start": 0,
+        "end": 16
+      }
+    ]
+  },
+  "protection": [
+    {
+      "alert": "http-north",
+      "receiver": "edge",
+      "deadline": 6,
+      "note": "北网关核心 HTTP 关键告警，边缘值班必须在第 6 分钟前首达"
+    },
+    {
+      "alert": "crit-edge-north",
+      "receiver": "edge",
+      "deadline": 5,
+      "note": "北网关骨干关键告警；维护根在第 5 分钟才解除抑制，首达不能晚于第 5 分钟"
+    },
+    {
+      "alert": "fan-north",
+      "receiver": "cold",
+      "deadline": 12,
+      "note": "北岸制冷风机关键告警，制冷巡检须在第 12 分钟前首达"
+    }
+  ],
+  "allowed_keys": [
+    "change",
+    "signal",
+    "cluster",
+    "service",
+    "severity",
+    "zone"
+  ],
+  "shared_keys": [
+    "cluster",
+    "service"
+  ],
+  "max_windows": 2,
+  "search": {
+    "max_combos": 8000,
+    "max_plans": 6,
+    "pool_size": 56,
+    "max_conj": 2
+  }
+}

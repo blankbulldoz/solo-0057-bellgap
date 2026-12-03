@@ -1,4 +1,4 @@
-from . import archive, compare, explain, rehearsal
+from . import archive, compare, explain, maintenance, rehearsal
 from .codec import MAX_BODY, digest, encode
 from .materials import normalize, resolve
 from .samples import sample
@@ -47,6 +47,17 @@ class Operations:
             if isinstance(source, str):
                 source = self.vault.read('archive', source)
             return archive.verify(source)
+        if route == '/api/maintenance/plan':
+            fields(body, '维护拟定请求', ('capture', 'policy', 'brief'))
+            capture = resolve(self.vault, 'capture', body['capture'])
+            policy = resolve(self.vault, 'policy', body['policy'])
+            return maintenance.plan(capture, policy, body['brief'])
+        if route == '/api/maintenance/register':
+            fields(body, '维护草案登记请求', ('capture', 'policy', 'brief', 'windows'), ('note',))
+            capture = resolve(self.vault, 'capture', body['capture'])
+            policy = resolve(self.vault, 'policy', body['policy'])
+            return maintenance.register_draft(
+                self.vault, capture, policy, body['brief'], body['windows'], body.get('note'))
         if route not in ACTION_FIELDS:
             raise MissingError('没有该接口')
         fields(body, '演练请求', ('capture', 'policy', *ACTION_FIELDS[route]))
