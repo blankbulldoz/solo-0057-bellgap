@@ -59,7 +59,12 @@ class Vault:
                 items.append({'id': key, 'state': 'unreadable'})
                 continue
             if kind == 'archive':
-                label = doc['policy']['name'] + ' / ' + doc['capture']['name']
+                if 'capture' in doc:
+                    label = doc['policy']['name'] + ' / ' + doc['capture']['name']
+                else:
+                    label = doc['policy']['name'] + ' / ' + ' + '.join(
+                        segment['name'] for segment in doc['segments']
+                    )
                 items.append({'id': key, 'archive': doc['id'], 'name': label, 'state': 'ready'})
             else:
                 items.append({'id': key, 'name': doc['name'], 'state': 'ready'})

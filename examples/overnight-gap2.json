@@ -1,0 +1,93 @@
+{
+  "name": "凌晨 · 漏录后段（13–22 分）",
+  "start": 13,
+  "duration": 9,
+  "initial": [
+    {
+      "id": "api-latency",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": ""
+      }
+    },
+    {
+      "id": "api-drop",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    },
+    {
+      "id": "control",
+      "labels": {
+        "service": "gateway",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "backbone"
+      }
+    },
+    {
+      "id": "db-east",
+      "labels": {
+        "service": "cooling",
+        "cluster": "east",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "fiber"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "id": "battery",
+      "kind": "firing",
+      "labels": {
+        "service": "cooling",
+        "cluster": "east",
+        "severity": "critical",
+        "signal": "symptom",
+        "zone": "fiber"
+      }
+    },
+    {
+      "tick": 1,
+      "id": "api-latency",
+      "kind": "resolved"
+    },
+    {
+      "tick": 2,
+      "id": "control",
+      "kind": "resolved"
+    },
+    {
+      "tick": 3,
+      "id": "api-drop",
+      "kind": "resolved"
+    },
+    {
+      "tick": 4,
+      "id": "db-east",
+      "kind": "resolved"
+    },
+    {
+      "tick": 6,
+      "id": "switch",
+      "kind": "firing",
+      "labels": {
+        "service": "gateway",
+        "cluster": "west",
+        "severity": "warning",
+        "signal": "symptom",
+        "zone": "cabinet"
+      }
+    }
+  ]
+}

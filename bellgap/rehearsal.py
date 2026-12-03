@@ -4,6 +4,7 @@ from .codec import digest
 from .decision import evaluate
 from .engine import run
 from .schema import integer
+from .splice import run_segments
 
 
 def inspect(capture, policy, tick):
@@ -15,4 +16,11 @@ def replay(capture, policy):
     return {
         'engine': ENGINE_VERSION, 'capture': digest(capture), 'policy': digest(policy),
         **run(capture, policy),
+    }
+
+
+def splice(segments, policy):
+    return {
+        'engine': ENGINE_VERSION, 'segments': [digest(segment) for segment in segments],
+        'policy': digest(policy), **run_segments(segments, policy),
     }

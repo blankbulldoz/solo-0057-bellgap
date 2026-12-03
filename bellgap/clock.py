@@ -1,7 +1,7 @@
-def boundaries(capture, policy, event_frames):
-    marked = {0, *event_frames}
+def boundaries(policy, event_frames, start, end):
+    marked = {start, *event_frames}
     for window in policy['mutes']:
-        marked.update(value for value in (window['start'], window['end']) if value < capture['duration'])
+        marked.update(value for value in (window['start'], window['end']) if start < value < end)
     return iter(sorted(marked))
 
 

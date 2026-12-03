@@ -2,7 +2,8 @@ from . import archive, compare, explain, rehearsal
 from .codec import MAX_BODY, digest, encode
 from .materials import normalize, resolve
 from .samples import sample
-from .schema import InputError, MissingError, fields
+from .schema import InputError, MissingError, array, fields
+from .splice import MAX_SEGMENTS
 
 
 ACTION_FIELDS = {
@@ -34,6 +35,20 @@ class Operations:
             return self.vault.read('archive', parts[3])
         raise MissingError('没有该接口')
 
+    def splice_inputs(self, body):
+        fields(body, '拼接演练请求', ('segments', 'policy'))
+        segments = [
+            resolve(self.vault, 'capture', item)
+            for item in array(body['segments'], '分段录制', 2, MAX_SEGMENTS)
+        ]
+        return segments, resolve(self.vault, 'policy', body['policy'])
+
+    def seal(self, evidence):
+        if len(encode({'archive': evidence})) > MAX_BODY:
+            raise InputError('交接档案超过上传复算上限，请缩短录制或缩小策略范围')
+        key = self.vault.save('archive', evidence)
+        return {'id': key, 'receipt': evidence['id']}
+
     def write(self, route, body):
         if route in ('/api/validate', '/api/items'):
             fields(body, '材料请求', ('kind', 'document'))
@@ -47,8 +62,14 @@ class Operations:
             if isinstance(source, str):
                 source = self.vault.read('archive', source)
             return archive.verify(source)
+        if route == '/api/splice':
+            segments, policy = self.splice_inputs(body)
+            return rehearsal.splice(segments, policy)
         if route not in ACTION_FIELDS:
             raise MissingError('没有该接口')
+        if route == '/api/seal' and 'segments' in body:
+            segments, policy = self.splice_inputs(body)
+            return self.seal(archive.make_splice_archive(segments, policy))
         fields(body, '演练请求', ('capture', 'policy', *ACTION_FIELDS[route]))
         capture = resolve(self.vault, 'capture', body['capture'])
         policy = resolve(self.vault, 'policy', body['policy'])
@@ -60,9 +81,5 @@ class Operations:
             candidate = resolve(self.vault, 'policy', body['candidate'])
             return compare.compare(capture, policy, candidate)
         if route == '/api/seal':
-            evidence = archive.make_archive(capture, policy)
-            if len(encode({'archive': evidence})) > MAX_BODY:
-                raise InputError('交接档案超过上传复算上限，请缩短录制或缩小策略范围')
-            key = self.vault.save('archive', evidence)
-            return {'id': key, 'receipt': evidence['id']}
+            return self.seal(archive.make_archive(capture, policy))
         return rehearsal.replay(capture, policy)
