@@ -1,0 +1,39 @@
+{
+  "name": "凌晨值班表 · 本地零点交接",
+  "timezone": "Asia/Shanghai",
+  "people": [
+    {"id": "ye", "name": "叶雯"},
+    {"id": "shen", "name": "沈渡"},
+    {"id": "han", "name": "韩舟"}
+  ],
+  "shifts": [
+    {
+      "id": "edge-night",
+      "receiver": "edge",
+      "oncall": "ye",
+      "start": "2026-11-15T22:00:00",
+      "end": "2026-11-16T01:00:00"
+    },
+    {
+      "id": "edge-dawn",
+      "receiver": "edge",
+      "oncall": "shen",
+      "start": "2026-11-16T01:00:00",
+      "end": "2026-11-16T04:00:00"
+    },
+    {
+      "id": "cold-night",
+      "receiver": "cold",
+      "oncall": "han",
+      "start": "2026-11-15T22:00:00",
+      "end": "2026-11-16T00:30:00"
+    },
+    {
+      "id": "cold-dawn",
+      "receiver": "cold",
+      "oncall": "shen",
+      "start": "2026-11-16T01:10:00",
+      "end": "2026-11-16T04:00:00"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ from .http import make_server
 CASES = (
     'validate-policy', 'register-policy', 'validate-capture', 'register-capture',
     'inspect', 'replay', 'explain', 'compare', 'seal', 'verify', 'catalog', 'receipt',
+    'oncall-handoff', 'oncall-rollback', 'oncall-verify',
 )
 
 
@@ -129,6 +130,79 @@ class LocalRun:
         self.get('/api/receipt/' + '0'*64, 404)
         return '完整档案可下载，未知档案拒绝'
 
+    def drill_inputs(self, name):
+        sample = self.get(f'/api/sample?name={name}')
+        saved = {
+            'capture': self.call('/api/items', {'kind': 'capture', 'document': sample['capture']})['id'],
+            'policy': self.call('/api/items', {'kind': 'policy', 'document': sample['policy']})['id'],
+            'roster': self.call('/api/items', {'kind': 'roster', 'document': sample['roster']})['id'],
+        }
+        return {**saved, 'anchor': sample['anchor']}
+
+    def oncall_handoff(self):
+        inputs = self.drill_inputs('handoff')
+        plans = self.call('/api/oncall/plans', inputs)
+        require(not plans['needs_choice'] and len(plans['plans']) == 1, '无歧义值班表只应有一个方案')
+        require(plans['anchor']['start_utc'] == '2026-11-15T16:00:00Z', '绝对起点未换算为可复核 UTC')
+        result = self.call('/api/oncall/replay', inputs)
+        notices = {(row['tick'], row['receiver']): row for row in result['notifications']}
+        boundary = notices[(60, 'edge')]
+        require(boundary['on_boundary'] and boundary['oncall'] == ['shen'], '交接边界未按半开区间取接班人')
+        gap = [row for row in result['notifications'] if row['oncall_status'] == 'uncovered']
+        require(gap and all(row['receiver'] == 'cold' for row in gap), '排班空窗未被识别为无当班人')
+        kinds = result['summary']['by_kind']
+        require(all(kinds[kind] > 0 for kind in ('initial', 'update', 'repeat', 'resolved')), '四类通知未全部出现')
+        edge = next(row for row in result['group_handovers'] if row['receiver'] == 'edge')
+        require([s['oncall'] for s in edge['sequence']] == [['ye'], ['shen']], '同组跨交接的接班人序列缺失')
+        self.call('/api/oncall/replay', {**inputs, 'plan_id': '0'*64}, 422)
+        return '绝对起点、交接边界、空窗与同组接班序列均可核对'
+
+    def oncall_rollback(self):
+        inputs = self.drill_inputs('fallback')
+        plans = self.call('/api/oncall/plans', inputs)
+        require(plans['needs_choice'] and len(plans['plans']) == 2, '时钟回拨应展开两个候选交接点')
+        options = plans['ambiguities'][0]['options']
+        require({row['utc'] for row in options} == {'2026-11-01T05:30:00Z', '2026-11-01T06:30:00Z'},
+                '同一本地时刻未展开为两个真实时点')
+        self.call('/api/oncall/replay', inputs, 422)
+        first, second = plans['plans']
+        left = self.call('/api/oncall/replay', {**inputs, 'plan_id': first['id']})
+        right = self.call('/api/oncall/replay', {**inputs, 'plan_id': second['id']})
+        require(left['id'] != right['id'], '不同交接点选择应得到不同演练结果')
+        left_edge = [row for row in left['notifications']
+                     if row['receiver'] == 'edge' and row['tick'] == 150]
+        right_edge = [row for row in right['notifications']
+                      if row['receiver'] == 'edge' and row['tick'] == 150]
+        require(left_edge and not left_edge[0]['on_boundary'], '早交接方案不应把 01:30 视为边界')
+        require(right_edge and right_edge[0]['on_boundary'], '晚交接方案应识别 01:30 边界')
+        shared = [row for row in right['notifications'] if row['oncall_status'] == 'shared']
+        require(shared, '多人同时有效时段未被识别')
+        self.call('/api/oncall/seal', inputs, 422)
+        spring = self.get('/api/sample?name=fallback')
+        spring['roster']['shifts'][0]['start'] = '2026-03-08T02:30:00'
+        spring['roster']['shifts'][0]['end'] = '2026-03-08T04:00:00'
+        rejected = self.call('/api/oncall/plans', {
+            'capture': inputs['capture'], 'policy': inputs['policy'],
+            'roster': spring['roster'], 'anchor': inputs['anchor'],
+        }, 422)
+        require('不存在' in rejected['error'], '时钟前跳的空时刻应被拒绝')
+        return '两个可能交接点需明确选择，边界与多人同时有效结论不同'
+
+    def oncall_verify(self):
+        inputs = self.drill_inputs('fallback')
+        plans = self.call('/api/oncall/plans', inputs)
+        plan_id = plans['plans'][1]['id']
+        sealed = self.call('/api/oncall/seal', {**inputs, 'plan_id': plan_id})
+        require(sealed['receipt'] == self.get(f"/api/items/drill/{sealed['id']}")['id'], '演练档案未登记')
+        require(self.call('/api/verify', {'archive': sealed['id']})['verified'], '演练档案无法复算')
+        evidence = self.get(f"/api/receipt/{sealed['id']}")
+        require(self.call('/api/verify', {'archive': evidence})['verified'], '下载的演练档案无法复算')
+        evidence['drill']['notifications'][0]['oncall'] = ['forged']
+        self.call('/api/verify', {'archive': evidence}, 422)
+        replay = self.call('/api/oncall/replay', {**inputs, 'plan_id': plan_id})
+        require(replay['plan']['id'] == evidence['drill']['plan']['id'], '重放应采用同一交接方案依据')
+        return '封存演练可异地原样复算，归属篡改被拒绝'
+
 
 def require(condition, message):
     if not condition:
@@ -148,7 +222,7 @@ def check_cases(selection):
                 if operation in ('validate', 'register'):
                     outcome = local.probe_documents(kind, operation == 'register')
                 else:
-                    outcome = getattr(local, case)()
+                    outcome = getattr(local, case.replace('-', '_'))()
                 print(f'{case} ✓ {outcome}')
         finally:
             server.shutdown()

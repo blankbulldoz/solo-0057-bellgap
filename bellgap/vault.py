@@ -6,7 +6,7 @@ from .codec import decode, digest, encode, identifier
 from .schema import InputError, MissingError
 
 
-KINDS = ('policy', 'capture', 'archive')
+KINDS = ('policy', 'capture', 'roster', 'archive', 'drill')
 
 
 class Vault:
@@ -61,6 +61,8 @@ class Vault:
             if kind == 'archive':
                 label = doc['policy']['name'] + ' / ' + doc['capture']['name']
                 items.append({'id': key, 'archive': doc['id'], 'name': label, 'state': 'ready'})
+            elif kind == 'drill':
+                items.append({'id': key, 'archive': doc['id'], 'name': doc['roster']['name'], 'state': 'ready'})
             else:
                 items.append({'id': key, 'name': doc['name'], 'state': 'ready'})
         return {'items': items, 'after': keys[limit - 1] if len(keys) > limit else None}

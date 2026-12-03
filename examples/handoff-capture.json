@@ -1,0 +1,62 @@
+{
+  "name": "凌晨录制 · 横跨零点接班的批次",
+  "duration": 90,
+  "initial": [],
+  "events": [
+    {
+      "tick": 0,
+      "id": "gw-a",
+      "kind": "firing",
+      "labels": {"service": "gateway", "cluster": "west", "severity": "warning"}
+    },
+    {
+      "tick": 0,
+      "id": "gw-b",
+      "kind": "firing",
+      "labels": {"service": "gateway", "cluster": "west", "severity": "warning"}
+    },
+    {
+      "tick": 0,
+      "id": "cool-x",
+      "kind": "firing",
+      "labels": {"service": "cooling", "cluster": "east", "severity": "warning"}
+    },
+    {
+      "tick": 15,
+      "id": "gw-c",
+      "kind": "firing",
+      "labels": {"service": "gateway", "cluster": "west", "severity": "critical"}
+    },
+    {
+      "tick": 40,
+      "id": "cool-y",
+      "kind": "firing",
+      "labels": {"service": "cooling", "cluster": "east", "severity": "critical"}
+    },
+    {
+      "tick": 50,
+      "id": "gw-b",
+      "kind": "resolved"
+    },
+    {
+      "tick": 60,
+      "id": "gw-c",
+      "kind": "resolved"
+    },
+    {
+      "tick": 75,
+      "id": "cool-x",
+      "kind": "resolved"
+    },
+    {
+      "tick": 75,
+      "id": "cool-y",
+      "kind": "resolved"
+    },
+    {
+      "tick": 83,
+      "id": "gw-a",
+      "kind": "resolved"
+    }
+  ]
+}

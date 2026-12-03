@@ -1,0 +1,74 @@
+{
+  "name": "回拨录制 · 同一本地时刻两个真实时点",
+  "duration": 281,
+  "initial": [],
+  "events": [
+    {
+      "tick": 0,
+      "id": "gw-west-1",
+      "kind": "firing",
+      "labels": {"service": "gateway", "cluster": "west", "severity": "warning"}
+    },
+    {
+      "tick": 0,
+      "id": "gw-east-1",
+      "kind": "firing",
+      "labels": {"service": "gateway", "cluster": "east", "severity": "warning"}
+    },
+    {
+      "tick": 0,
+      "id": "cool-a",
+      "kind": "firing",
+      "labels": {"service": "cooling", "cluster": "east", "severity": "warning"}
+    },
+    {
+      "tick": 0,
+      "id": "cool-b",
+      "kind": "firing",
+      "labels": {"service": "cooling", "cluster": "east", "severity": "critical"}
+    },
+    {
+      "tick": 120,
+      "id": "cool-a",
+      "kind": "resolved"
+    },
+    {
+      "tick": 120,
+      "id": "cool-b",
+      "kind": "resolved"
+    },
+    {
+      "tick": 160,
+      "id": "gw-west-2",
+      "kind": "firing",
+      "labels": {"service": "gateway", "cluster": "west", "severity": "critical"}
+    },
+    {
+      "tick": 170,
+      "id": "gw-east-2",
+      "kind": "firing",
+      "labels": {"service": "gateway", "cluster": "east", "severity": "critical"}
+    },
+    {
+      "tick": 175,
+      "id": "gw-west-1",
+      "kind": "resolved"
+    },
+    {
+      "tick": 195,
+      "id": "gw-west-2",
+      "kind": "resolved"
+    },
+    {
+      "tick": 230,
+      "id": "cool-c",
+      "kind": "firing",
+      "labels": {"service": "cooling", "cluster": "east", "severity": "warning"}
+    },
+    {
+      "tick": 280,
+      "id": "cool-c",
+      "kind": "resolved"
+    }
+  ]
+}

@@ -57,6 +57,30 @@
           </div>
           <div id="explanation" class="detail" aria-live="polite"></div>
         </article>
+        <article class="card" id="oncall-panel">
+          <div class="card-title"><div><h2>值班归属演练</h2><p>绝对起点、带时区交接时间与当班人证据</p></div></div>
+          <div class="panel-body oncall-body">
+            <form id="oncall-form" class="oncall-form">
+              <label>值班表
+                <select id="oncall-roster"></select>
+              </label>
+              <label class="text-link import-link" for="oncall-roster-file">导入值班表 JSON</label>
+              <input id="oncall-roster-file" class="sr-only" type="file" accept=".json,application/json">
+              <label>起点时区
+                <input id="oncall-tz" value="Asia/Shanghai" required>
+              </label>
+              <label>起点本地时间
+                <input id="oncall-start" value="2026-11-16T00:00:00" required>
+              </label>
+              <button class="button dark full" type="submit">展开交接方案</button>
+            </form>
+            <div id="oncall-sample" class="oncall-samples"></div>
+            <div id="oncall-plans" class="oncall-plans" aria-live="polite"></div>
+            <button id="oncall-seal" class="button light full" type="button" hidden>封存本次值班演练</button>
+            <a id="oncall-receipt" class="text-link" hidden>下载值班演练档案</a>
+            <div id="oncall-result" class="oncall-result" aria-live="polite"></div>
+          </div>
+        </article>
       </section>
       <aside aria-label="输入与交接" class="materials">
         <article class="card">

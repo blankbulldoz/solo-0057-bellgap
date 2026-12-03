@@ -1,0 +1,42 @@
+{
+  "name": "时钟回拨 · 值班归属策略",
+  "receivers": [
+    {"id": "edge", "name": "边缘值班"},
+    {"id": "cold", "name": "制冷巡检"}
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "gateway",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [{"key": "service", "op": "eq", "value": "gateway"}],
+      "group_by": ["cluster"],
+      "wait": 60,
+      "interval": 10,
+      "repeat": 90
+    },
+    {
+      "id": "cooling",
+      "priority": 20,
+      "receiver": "cold",
+      "match": [{"key": "service", "op": "eq", "value": "cooling"}],
+      "group_by": ["cluster"],
+      "wait": 10,
+      "interval": 40,
+      "repeat": 40
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "edge",
+      "match": [],
+      "group_by": ["service"],
+      "wait": 30,
+      "interval": 30,
+      "repeat": 60
+    }
+  ],
+  "mutes": [],
+  "inhibitions": []
+}

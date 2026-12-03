@@ -2,6 +2,7 @@ import {read, readJsonFile, write} from './client.js';
 import {renderDecisions, renderEffects, renderExplanation, resetDetails} from './details.js';
 import {byId, element} from './dom.js';
 import {renderHistory, renderMaterials} from './materials.js';
+import {mountOncall} from './oncall.js';
 import {renderTimeline} from './timeline.js';
 
 const state = {materials: {}, result: null, sample: 'riverside', side: 'before', after: null};
@@ -22,6 +23,14 @@ function action(work) {
 const source = (kind, materials = state.materials) => materials[kind]?.id || materials[kind]?.document;
 const runInputs = () => ({capture: source('capture'), policy: source(state.side === 'before' ? 'policy' : 'candidate')});
 const report = () => state.result[state.side];
+
+function getMaterials() {
+  return state.materials;
+}
+
+async function useMaterials(next) {
+  await run({...state.materials, ...next});
+}
 
 async function chooseAlert(alert, scroll = true) {
   byId('alert').value = alert;
@@ -181,4 +190,5 @@ byId('history-next').addEventListener('click', action(() => history(state.after)
 action(async () => {
   await loadSample(state.sample);
   await history();
+  await mountOncall(getMaterials, useMaterials);
 })();

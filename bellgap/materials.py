@@ -1,9 +1,10 @@
 from .capture import parse_capture
 from .policy import parse_policy
+from .roster import parse_roster
 from .schema import InputError
 
 
-PARSERS = {'policy': parse_policy, 'capture': parse_capture}
+PARSERS = {'policy': parse_policy, 'capture': parse_capture, 'roster': parse_roster}
 
 
 def normalize(kind, raw):

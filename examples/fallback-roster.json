@@ -1,0 +1,40 @@
+{
+  "name": "回拨值班表 · 零点后重叠与空窗",
+  "timezone": "America/New_York",
+  "people": [
+    {"id": "lin", "name": "林澈"},
+    {"id": "qiao", "name": "乔榛"},
+    {"id": "han", "name": "韩舟"},
+    {"id": "shen", "name": "沈渡"}
+  ],
+  "shifts": [
+    {
+      "id": "edge-overnight",
+      "receiver": "edge",
+      "oncall": "lin",
+      "start": "2026-10-31T22:00:00",
+      "end": "2026-11-01T01:30:00"
+    },
+    {
+      "id": "edge-daylight",
+      "receiver": "edge",
+      "oncall": "qiao",
+      "start": "2026-11-01T00:30:00",
+      "end": "2026-11-01T04:00:00"
+    },
+    {
+      "id": "cold-overnight",
+      "receiver": "cold",
+      "oncall": "han",
+      "start": "2026-10-31T22:00:00",
+      "end": "2026-11-01T00:30:00"
+    },
+    {
+      "id": "cold-morning",
+      "receiver": "cold",
+      "oncall": "shen",
+      "start": "2026-11-01T03:00:00",
+      "end": "2026-11-01T04:45:00"
+    }
+  ]
+}
