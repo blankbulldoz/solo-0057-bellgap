@@ -1,0 +1,7981 @@
+{
+  "engine": "bellgap/1",
+  "evidence_by_alert": {
+    "overnight/candidate": {
+      "api-drop": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 0
+          },
+          {
+            "decision": null,
+            "tick": 4
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 7
+          },
+          {
+            "decision": null,
+            "tick": 13
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "api-drop"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": "fiber"
+            },
+            "tick": 1
+          },
+          {
+            "departed": [
+              "api-drop"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": "fiber"
+            },
+            "tick": 4
+          },
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "api-drop"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": "cabinet"
+            },
+            "tick": 8
+          },
+          {
+            "departed": [
+              "api-drop"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": "cabinet"
+            },
+            "tick": 13
+          }
+        ]
+      },
+      "api-latency": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 0
+          },
+          {
+            "decision": null,
+            "tick": 12
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "api-latency"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": ""
+            },
+            "tick": 1
+          },
+          {
+            "departed": [],
+            "kind": "repeat",
+            "members": [
+              "api-latency"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": ""
+            },
+            "tick": 6
+          },
+          {
+            "departed": [],
+            "kind": "repeat",
+            "members": [
+              "api-latency"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": ""
+            },
+            "tick": 11
+          },
+          {
+            "departed": [
+              "api-latency"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": ""
+            },
+            "tick": 14
+          }
+        ]
+      },
+      "battery": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "east-page",
+              "visible": true
+            },
+            "tick": 13
+          }
+        ],
+        "groups": [
+          {
+            "group": {
+              "route": "east-page",
+              "tags": {
+                "zone": "fiber"
+              }
+            },
+            "last": 16,
+            "next": 23,
+            "opened": 13,
+            "phase": "open",
+            "receiver": "primary",
+            "sent": [
+              "battery"
+            ],
+            "visible": [
+              "battery"
+            ]
+          }
+        ],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "battery"
+            ],
+            "receiver": "primary",
+            "relabelled": [],
+            "route": "east-page",
+            "tags": {
+              "zone": "fiber"
+            },
+            "tick": 16
+          }
+        ]
+      },
+      "control": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "east-page",
+              "visible": true
+            },
+            "tick": 1
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "east-page",
+              "visible": false
+            },
+            "tick": 2
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [
+                "night-maint"
+              ],
+              "receiver": "primary",
+              "route": "east-page",
+              "visible": false
+            },
+            "tick": 3
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "east-page",
+              "visible": true
+            },
+            "tick": 6
+          },
+          {
+            "decision": null,
+            "tick": 8
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "east-page",
+              "visible": true
+            },
+            "tick": 9
+          },
+          {
+            "decision": null,
+            "tick": 15
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "control"
+            ],
+            "receiver": "primary",
+            "relabelled": [],
+            "route": "east-page",
+            "tags": {
+              "zone": "cabinet"
+            },
+            "tick": 12
+          },
+          {
+            "departed": [
+              "control"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "primary",
+            "relabelled": [],
+            "route": "east-page",
+            "tags": {
+              "zone": "cabinet"
+            },
+            "tick": 15
+          }
+        ]
+      },
+      "db-east": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": true
+            },
+            "tick": 2
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [
+                "fiber-panel"
+              ],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": false
+            },
+            "tick": 5
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": true
+            },
+            "tick": 8
+          },
+          {
+            "decision": null,
+            "tick": 17
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "db-east"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 3
+          },
+          {
+            "departed": [
+              "db-east"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 5
+          },
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "db-east"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 9
+          },
+          {
+            "departed": [],
+            "kind": "repeat",
+            "members": [
+              "db-east"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 14
+          },
+          {
+            "departed": [
+              "db-east"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 17
+          }
+        ]
+      },
+      "old-east": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 0
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 2
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [
+                "night-maint"
+              ],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 3
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [
+                "fiber-panel",
+                "night-maint"
+              ],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 5
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [
+                "fiber-panel"
+              ],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 6
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 8
+          },
+          {
+            "decision": null,
+            "tick": 10
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "old-east"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east",
+              "zone": "fiber"
+            },
+            "tick": 1
+          },
+          {
+            "departed": [
+              "old-east"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east",
+              "zone": "fiber"
+            },
+            "tick": 4
+          },
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "old-east"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east",
+              "zone": "fiber"
+            },
+            "tick": 9
+          },
+          {
+            "departed": [
+              "old-east"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east",
+              "zone": "fiber"
+            },
+            "tick": 12
+          }
+        ]
+      },
+      "switch": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 19
+          }
+        ],
+        "groups": [
+          {
+            "group": {
+              "route": "gateway",
+              "tags": {
+                "cluster": "west",
+                "zone": "cabinet"
+              }
+            },
+            "last": 20,
+            "next": 25,
+            "opened": 19,
+            "phase": "open",
+            "receiver": "edge",
+            "sent": [
+              "switch"
+            ],
+            "visible": [
+              "switch"
+            ]
+          }
+        ],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "switch"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west",
+              "zone": "cabinet"
+            },
+            "tick": 20
+          }
+        ]
+      }
+    },
+    "overnight/policy": {
+      "api-drop": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 0
+          },
+          {
+            "decision": null,
+            "tick": 4
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 7
+          },
+          {
+            "decision": null,
+            "tick": 13
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "api-drop",
+              "api-latency",
+              "base-ping"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west"
+            },
+            "tick": 2
+          },
+          {
+            "departed": [
+              "api-drop",
+              "base-ping"
+            ],
+            "kind": "update",
+            "members": [
+              "api-latency"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west"
+            },
+            "tick": 5
+          },
+          {
+            "departed": [],
+            "kind": "update",
+            "members": [
+              "api-drop",
+              "api-latency"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west"
+            },
+            "tick": 8
+          },
+          {
+            "departed": [
+              "api-latency"
+            ],
+            "kind": "update",
+            "members": [
+              "api-drop"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west"
+            },
+            "tick": 12
+          },
+          {
+            "departed": [
+              "api-drop"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west"
+            },
+            "tick": 15
+          }
+        ]
+      },
+      "battery": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": true
+            },
+            "tick": 13
+          }
+        ],
+        "groups": [
+          {
+            "group": {
+              "route": "cooling",
+              "tags": {
+                "cluster": "east"
+              }
+            },
+            "last": 17,
+            "next": 22,
+            "opened": 8,
+            "phase": "open",
+            "receiver": "cold",
+            "sent": [
+              "battery"
+            ],
+            "visible": [
+              "battery"
+            ]
+          }
+        ],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "update",
+            "members": [
+              "battery",
+              "db-east"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 13
+          },
+          {
+            "departed": [
+              "db-east"
+            ],
+            "kind": "update",
+            "members": [
+              "battery"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 17
+          }
+        ]
+      },
+      "control": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 1
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 2
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [
+                "night-maint"
+              ],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 3
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 6
+          },
+          {
+            "decision": null,
+            "tick": 8
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 9
+          },
+          {
+            "decision": null,
+            "tick": 15
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [
+              "old-east"
+            ],
+            "kind": "update",
+            "members": [
+              "control"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 11
+          },
+          {
+            "departed": [
+              "control"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 15
+          }
+        ]
+      },
+      "old-east": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 0
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 2
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [
+                "night-maint"
+              ],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 3
+          },
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "control-root",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [
+                "fiber-panel",
+                "night-maint"
+              ],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 5
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [
+                "fiber-panel"
+              ],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 6
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 8
+          },
+          {
+            "decision": null,
+            "tick": 10
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "old-east"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 8
+          },
+          {
+            "departed": [
+              "old-east"
+            ],
+            "kind": "update",
+            "members": [
+              "control"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "east"
+            },
+            "tick": 11
+          }
+        ]
+      },
+      "switch": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 19
+          }
+        ],
+        "groups": [
+          {
+            "group": {
+              "route": "gateway",
+              "tags": {
+                "cluster": "west"
+              }
+            },
+            "last": 21,
+            "next": 26,
+            "opened": 19,
+            "phase": "open",
+            "receiver": "edge",
+            "sent": [
+              "switch"
+            ],
+            "visible": [
+              "switch"
+            ]
+          }
+        ],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "switch"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "west"
+            },
+            "tick": 21
+          }
+        ]
+      }
+    },
+    "riverside/baseline": {
+      "chiller-north": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": true
+            },
+            "tick": 2
+          },
+          {
+            "decision": null,
+            "tick": 9
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "chiller-north"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 3
+          },
+          {
+            "departed": [],
+            "kind": "update",
+            "members": [
+              "chiller-aux",
+              "chiller-north"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 5
+          },
+          {
+            "departed": [
+              "chiller-north"
+            ],
+            "kind": "update",
+            "members": [
+              "chiller-aux"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 9
+          }
+        ]
+      },
+      "debug-pulse": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "review",
+              "route": "other",
+              "visible": true
+            },
+            "tick": 2
+          },
+          {
+            "decision": null,
+            "tick": 3
+          }
+        ],
+        "groups": [],
+        "notifications": []
+      },
+      "http-north": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "relay-north",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": false
+            },
+            "tick": 1
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 5
+          },
+          {
+            "decision": null,
+            "tick": 12
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 13
+          }
+        ],
+        "groups": [
+          {
+            "group": {
+              "route": "gateway",
+              "tags": {
+                "cluster": "north"
+              }
+            },
+            "last": 13,
+            "next": 20,
+            "opened": 5,
+            "phase": "open",
+            "receiver": "edge",
+            "sent": [
+              "http-north"
+            ],
+            "visible": [
+              "http-north"
+            ]
+          }
+        ],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "http-north",
+              "queue-north"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 7
+          },
+          {
+            "departed": [
+              "queue-north"
+            ],
+            "kind": "update",
+            "members": [
+              "http-north"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 10
+          },
+          {
+            "departed": [],
+            "kind": "update",
+            "members": [
+              "http-north"
+            ],
+            "receiver": "edge",
+            "relabelled": [
+              "http-north"
+            ],
+            "route": "gateway",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 13
+          }
+        ]
+      }
+    },
+    "riverside/candidate": {
+      "chiller-aux": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": true
+            },
+            "tick": 5
+          },
+          {
+            "decision": null,
+            "tick": 14
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "chiller-aux"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 6
+          },
+          {
+            "departed": [],
+            "kind": "update",
+            "members": [
+              "chiller-aux",
+              "fan-north"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 11
+          },
+          {
+            "departed": [
+              "chiller-aux"
+            ],
+            "kind": "update",
+            "members": [
+              "fan-north"
+            ],
+            "receiver": "cold",
+            "relabelled": [],
+            "route": "cooling",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 14
+          }
+        ]
+      },
+      "chiller-north": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "relay-north",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": false
+            },
+            "tick": 2
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": true
+            },
+            "tick": 5
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [
+                "panel-noise"
+              ],
+              "receiver": "cold",
+              "route": "cooling",
+              "visible": false
+            },
+            "tick": 6
+          },
+          {
+            "decision": null,
+            "tick": 9
+          }
+        ],
+        "groups": [],
+        "notifications": []
+      },
+      "debug-pulse": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "relay-north",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "review",
+              "route": "other",
+              "visible": false
+            },
+            "tick": 2
+          },
+          {
+            "decision": null,
+            "tick": 3
+          }
+        ],
+        "groups": [],
+        "notifications": []
+      },
+      "http-north": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [
+                {
+                  "root": "relay-north",
+                  "rule": "co-located"
+                }
+              ],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "urgent-gateway",
+              "visible": false
+            },
+            "tick": 1
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "urgent-gateway",
+              "visible": true
+            },
+            "tick": 5
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [
+                "panel-noise"
+              ],
+              "receiver": "primary",
+              "route": "urgent-gateway",
+              "visible": false
+            },
+            "tick": 6
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "urgent-gateway",
+              "visible": true
+            },
+            "tick": 9
+          },
+          {
+            "decision": null,
+            "tick": 12
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "urgent-gateway",
+              "visible": true
+            },
+            "tick": 13
+          }
+        ],
+        "groups": [
+          {
+            "group": {
+              "route": "urgent-gateway",
+              "tags": {
+                "cluster": "north",
+                "zone": "cabinet"
+              }
+            },
+            "last": 16,
+            "next": 22,
+            "opened": 13,
+            "phase": "open",
+            "receiver": "primary",
+            "sent": [
+              "http-north"
+            ],
+            "visible": [
+              "http-north"
+            ]
+          }
+        ],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "http-north"
+            ],
+            "receiver": "primary",
+            "relabelled": [],
+            "route": "urgent-gateway",
+            "tags": {
+              "cluster": "north",
+              "zone": "cabinet"
+            },
+            "tick": 16
+          }
+        ]
+      },
+      "http-south": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [
+                "maint-south"
+              ],
+              "receiver": "primary",
+              "route": "urgent-gateway",
+              "visible": false
+            },
+            "tick": 1
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "urgent-gateway",
+              "visible": true
+            },
+            "tick": 4
+          },
+          {
+            "decision": null,
+            "tick": 8
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "http-south"
+            ],
+            "receiver": "primary",
+            "relabelled": [],
+            "route": "urgent-gateway",
+            "tags": {
+              "cluster": "south",
+              "zone": "panel"
+            },
+            "tick": 7
+          },
+          {
+            "departed": [
+              "http-south"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "primary",
+            "relabelled": [],
+            "route": "urgent-gateway",
+            "tags": {
+              "cluster": "south",
+              "zone": "panel"
+            },
+            "tick": 9
+          }
+        ]
+      },
+      "queue-north": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "edge",
+              "route": "gateway",
+              "visible": true
+            },
+            "tick": 7
+          },
+          {
+            "decision": null,
+            "tick": 10
+          }
+        ],
+        "groups": [],
+        "notifications": [
+          {
+            "departed": [],
+            "kind": "initial",
+            "members": [
+              "queue-north"
+            ],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 9
+          },
+          {
+            "departed": [
+              "queue-north"
+            ],
+            "kind": "resolved",
+            "members": [],
+            "receiver": "edge",
+            "relabelled": [],
+            "route": "gateway",
+            "tags": {
+              "cluster": "north"
+            },
+            "tick": 12
+          }
+        ]
+      },
+      "relay-north": {
+        "decisions": [
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "roots",
+              "visible": true
+            },
+            "tick": 0
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [
+                "root-console"
+              ],
+              "receiver": "primary",
+              "route": "roots",
+              "visible": false
+            },
+            "tick": 2
+          },
+          {
+            "decision": {
+              "inhibitors": [],
+              "mutes": [],
+              "receiver": "primary",
+              "route": "roots",
+              "visible": true
+            },
+            "tick": 4
+          },
+          {
+            "decision": null,
+            "tick": 5
+          }
+        ],
+        "groups": [],
+        "notifications": []
+      }
+    }
+  },
+  "inputs": {
+    "overnight-capture": "0cccf072b5e4a88b8bc39e5e2ebed8fb01e9eb0a3d936ed0883caaee809b0972",
+    "overnight-policy": "8d450167b01dab368d1c25fc36f9c1c0435d5e274a8e9974f287aac3fccbc47b",
+    "overnight-proposed": "ce0140513f9b7fa35b6dac661cc292bf538cc9fa978eb6d9d90cfe65b7be6127",
+    "riverside-baseline": "ee4c0d5d6f3cf5a34cd954c7664df425ff5e84aee38704ef61ca5d2a80bf4786",
+    "riverside-capture": "71c17e67c6096d64b10020c9318e88f6e67c10484b377d7748a32e00de23ac5d",
+    "riverside-proposed": "245b7811d699ab94c71d74ea2d2452daac3e9ca31b3049700b0d410a8fbcc460"
+  },
+  "outcomes_by_pair": {
+    "overnight/candidate": {
+      "api-latency@edge": {
+        "category": "received",
+        "detail": 1
+      },
+      "battery@cold": {
+        "category": "not-routed-to-receiver",
+        "detail": {
+          "receiver": "cold",
+          "route": "east-page"
+        }
+      },
+      "battery@primary": {
+        "category": "received",
+        "detail": 16
+      },
+      "control@edge": {
+        "category": "not-routed-to-receiver",
+        "detail": {
+          "receiver": "edge",
+          "route": "east-page"
+        }
+      },
+      "control@primary": {
+        "category": "received",
+        "detail": 12
+      },
+      "old-east@edge": {
+        "category": "received",
+        "detail": 1
+      }
+    },
+    "overnight/policy": {
+      "battery@cold": {
+        "category": "received",
+        "detail": 13
+      },
+      "control@edge": {
+        "category": "received",
+        "detail": 11
+      },
+      "old-east@edge": {
+        "category": "received",
+        "detail": 8
+      }
+    },
+    "riverside/baseline": {
+      "chiller-north@cold": {
+        "category": "received",
+        "detail": 3
+      },
+      "debug-pulse@review": {
+        "category": "not-sent-life-shorter",
+        "detail": {
+          "blocked": 0,
+          "first_block": null,
+          "route": "other",
+          "route_wait": 3,
+          "visible_ticks": [
+            2
+          ]
+        }
+      },
+      "http-north@edge": {
+        "category": "received-after-deadline",
+        "detail": 7
+      }
+    },
+    "riverside/candidate": {
+      "chiller-north@cold": {
+        "category": "not-sent-wait-cancelled",
+        "detail": {
+          "blocked": 6,
+          "first_block": {
+            "inhibitors": [
+              {
+                "root": "relay-north",
+                "rule": "co-located"
+              }
+            ],
+            "mutes": [],
+            "tick": 2
+          },
+          "route": "cooling",
+          "route_wait": 1,
+          "visible_ticks": [
+            5
+          ]
+        }
+      },
+      "chiller-north@primary": {
+        "category": "not-routed-to-receiver",
+        "detail": {
+          "receiver": "primary",
+          "route": "cooling"
+        }
+      },
+      "debug-pulse@review": {
+        "category": "not-sent-never-visible",
+        "detail": {
+          "blocked": 1,
+          "first_block": {
+            "inhibitors": [
+              {
+                "root": "relay-north",
+                "rule": "co-located"
+              }
+            ],
+            "mutes": [],
+            "tick": 2
+          },
+          "route": "other",
+          "route_wait": 3,
+          "visible_ticks": []
+        }
+      },
+      "http-north@edge": {
+        "category": "not-routed-to-receiver",
+        "detail": {
+          "receiver": "edge",
+          "route": "urgent-gateway"
+        }
+      },
+      "http-north@primary": {
+        "category": "received-after-deadline",
+        "detail": 16
+      },
+      "http-south@edge": {
+        "category": "not-routed-to-receiver",
+        "detail": {
+          "receiver": "edge",
+          "route": "urgent-gateway"
+        }
+      },
+      "http-south@primary": {
+        "category": "received",
+        "detail": 7
+      },
+      "queue-north@edge": {
+        "category": "received",
+        "detail": 9
+      }
+    }
+  },
+  "scenarios": {
+    "overnight/M1-narrow-inhibition-target": {
+      "effects_vs_candidate": [],
+      "first": {
+        "api-drop@edge": 1,
+        "api-latency@edge": 1,
+        "base-ping@edge": 1,
+        "battery@primary": 16,
+        "control@primary": 12,
+        "db-east@cold": 3,
+        "old-east@edge": 1,
+        "switch@edge": 20
+      },
+      "identical_to_candidate": true,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "base-ping"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "base-ping"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "control"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "api-latency"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "control"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "battery"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "fiber"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 17
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "switch"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 20
+        }
+      ],
+      "policy_digest": "4648cab7275adcc87d87523a40985b8e907d77d22a846505ffd64a8957ab8337",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 15,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "overnight"
+    },
+    "overnight/M2-narrow-panel-mute": {
+      "effects_vs_candidate": [],
+      "first": {
+        "api-drop@edge": 1,
+        "api-latency@edge": 1,
+        "base-ping@edge": 1,
+        "battery@primary": 16,
+        "control@primary": 12,
+        "db-east@cold": 3,
+        "old-east@edge": 1,
+        "switch@edge": 20
+      },
+      "identical_to_candidate": true,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "base-ping"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "base-ping"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "control"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "api-latency"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "control"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "battery"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "fiber"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 17
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "switch"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 20
+        }
+      ],
+      "policy_digest": "ce0140513f9b7fa35b6dac661cc292bf538cc9fa978eb6d9d90cfe65b7be6127",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 15,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "overnight"
+    },
+    "overnight/M3-cooling-wait-0": {
+      "effects_vs_candidate": [
+        {
+          "after": 2,
+          "alert": "db-east",
+          "before": 3,
+          "receiver": "cold"
+        }
+      ],
+      "first": {
+        "api-drop@edge": 1,
+        "api-latency@edge": 1,
+        "base-ping@edge": 1,
+        "battery@primary": 16,
+        "control@primary": 12,
+        "db-east@cold": 2,
+        "old-east@edge": 1,
+        "switch@edge": 20
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "base-ping"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 2
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "base-ping"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "control"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "api-latency"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "control"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "battery"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "fiber"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 17
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "switch"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 20
+        }
+      ],
+      "policy_digest": "f084cc1e4eb0e9dbe8f1e770e4739d6885ff3f09ac404182c83805abccbbc3eb",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 15,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "overnight"
+    },
+    "overnight/M4-drop-panel-mute": {
+      "effects_vs_candidate": [],
+      "first": {
+        "api-drop@edge": 1,
+        "api-latency@edge": 1,
+        "base-ping@edge": 1,
+        "battery@primary": 16,
+        "control@primary": 12,
+        "db-east@cold": 3,
+        "old-east@edge": 1,
+        "switch@edge": 20
+      },
+      "identical_to_candidate": true,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "base-ping"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "base-ping"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "control"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "api-latency"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "control"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "battery"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "fiber"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 17
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "switch"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 20
+        }
+      ],
+      "policy_digest": "ce0140513f9b7fa35b6dac661cc292bf538cc9fa978eb6d9d90cfe65b7be6127",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 15,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "overnight"
+    },
+    "overnight/candidate": {
+      "effects_vs_candidate": [],
+      "first": {
+        "api-drop@edge": 1,
+        "api-latency@edge": 1,
+        "base-ping@edge": 1,
+        "battery@primary": 16,
+        "control@primary": 12,
+        "db-east@cold": 3,
+        "old-east@edge": 1,
+        "switch@edge": 20
+      },
+      "identical_to_candidate": true,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "base-ping"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 1
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "fiber"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "base-ping"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": null
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "control"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east",
+            "zone": "fiber"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "api-latency"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": ""
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "control"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "cabinet"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "battery"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "east-page",
+          "tags": {
+            "zone": "fiber"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 17
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "switch"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west",
+            "zone": "cabinet"
+          },
+          "tick": 20
+        }
+      ],
+      "policy_digest": "ce0140513f9b7fa35b6dac661cc292bf538cc9fa978eb6d9d90cfe65b7be6127",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 15,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "overnight"
+    },
+    "overnight/policy": {
+      "effects_vs_candidate": [
+        {
+          "after": 2,
+          "alert": "api-drop",
+          "before": 1,
+          "receiver": "edge"
+        },
+        {
+          "after": 2,
+          "alert": "api-latency",
+          "before": 1,
+          "receiver": "edge"
+        },
+        {
+          "after": 2,
+          "alert": "base-ping",
+          "before": 1,
+          "receiver": "edge"
+        },
+        {
+          "after": 13,
+          "alert": "battery",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": null,
+          "alert": "battery",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 11,
+          "alert": "control",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "control",
+          "before": 12,
+          "receiver": "primary"
+        },
+        {
+          "after": 8,
+          "alert": "old-east",
+          "before": 1,
+          "receiver": "edge"
+        },
+        {
+          "after": 21,
+          "alert": "switch",
+          "before": 20,
+          "receiver": "edge"
+        }
+      ],
+      "first": {
+        "api-drop@edge": 2,
+        "api-latency@edge": 2,
+        "base-ping@edge": 2,
+        "battery@cold": 13,
+        "control@edge": 11,
+        "db-east@cold": 3,
+        "old-east@edge": 8,
+        "switch@edge": 21
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "api-drop",
+            "api-latency",
+            "base-ping"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          },
+          "tick": 2
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "api-drop",
+            "base-ping"
+          ],
+          "kind": "update",
+          "members": [
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "old-east"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "api-drop",
+            "api-latency"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "old-east"
+          ],
+          "kind": "update",
+          "members": [
+            "control"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "api-latency"
+          ],
+          "kind": "update",
+          "members": [
+            "api-drop"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "battery",
+            "db-east"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "control"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [
+            "api-drop"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [
+            "db-east"
+          ],
+          "kind": "update",
+          "members": [
+            "battery"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "east"
+          },
+          "tick": 17
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "switch"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "west"
+          },
+          "tick": 21
+        }
+      ],
+      "policy_digest": "8d450167b01dab368d1c25fc36f9c1c0435d5e274a8e9974f287aac3fccbc47b",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 9,
+        "primary": 0,
+        "review": 0
+      },
+      "sample": "overnight"
+    },
+    "riverside/M1-narrow-inhibition-target": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "chiller-aux",
+          "before": 6,
+          "receiver": "cold"
+        },
+        {
+          "after": 3,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 5,
+        "chiller-north@cold": 3,
+        "fan-north@cold": 11,
+        "http-north@primary": 16,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "mitigation_verdict": {
+        "chiller-north@cold": 3,
+        "receivers_with_changed_first": [
+          "cold"
+        ],
+        "side_effect": "no-other-receiver-change",
+        "timing": "before-6"
+      },
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "b1f354257634c2c98fa11e9d4a1be4faf879eb491485764aeb8504118de23925",
+      "receiver_counts": {
+        "cold": 6,
+        "edge": 2,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/M2-narrow-panel-mute": {
+      "effects_vs_candidate": [
+        {
+          "after": 6,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "chiller-north@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 16,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "mitigation_verdict": {
+        "chiller-north@cold": 6,
+        "receivers_with_changed_first": [
+          "cold"
+        ],
+        "side_effect": "no-other-receiver-change",
+        "timing": "at-6-boundary"
+      },
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "3d73f7ef679960e2c412390d90a924e67048185d03ac2e4811a4a99eb1c56145",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 2,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/M3-cooling-wait-0": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "chiller-aux",
+          "before": 6,
+          "receiver": "cold"
+        },
+        {
+          "after": 5,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 5,
+        "chiller-north@cold": 5,
+        "fan-north@cold": 11,
+        "http-north@primary": 16,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "mitigation_verdict": {
+        "chiller-north@cold": 5,
+        "receivers_with_changed_first": [
+          "cold"
+        ],
+        "side_effect": "changes-cold-group",
+        "timing": "before-6"
+      },
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "4afb69398917e2f8676aaac6db38a9b5d1a706c6f09ddaaa2f90ccd8e858ad68",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 2,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/M4-drop-panel-mute": {
+      "effects_vs_candidate": [
+        {
+          "after": 6,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": 8,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "chiller-north@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 8,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "mitigation_verdict": {
+        "chiller-north@cold": 6,
+        "receivers_with_changed_first": [
+          "cold",
+          "primary"
+        ],
+        "side_effect": "changes-primary-notices",
+        "timing": "at-6-boundary"
+      },
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "http-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "819203c91e3ec0cd415443993d74826ca74d042077cc3fffef6f3d09c1e4f0f5",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 2,
+        "primary": 5,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/M5-narrow-mute-no-cluster": {
+      "effects_vs_candidate": [
+        {
+          "after": 6,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": null,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "chiller-north@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 16,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "mitigation_verdict": {
+        "chiller-north@cold": 6,
+        "receivers_with_changed_first": [
+          "cold",
+          "primary"
+        ],
+        "side_effect": "causes-new-unsent-on-another-receiver",
+        "timing": "at-6-boundary"
+      },
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "e0dcfc1c380ade875264f9d382b00d63ac7b52783175011b2580f56a9b09fe27",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 2,
+        "primary": 1,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/baseline": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "chiller-aux",
+          "before": 6,
+          "receiver": "cold"
+        },
+        {
+          "after": 3,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": 7,
+          "alert": "http-north",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        },
+        {
+          "after": 7,
+          "alert": "queue-north",
+          "before": 9,
+          "receiver": "edge"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 5,
+        "chiller-north@cold": 3,
+        "fan-north@cold": 11,
+        "http-north@edge": 7,
+        "http-south@edge": 6,
+        "queue-north@edge": 7
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north",
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "update",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 10
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [
+            "http-north"
+          ],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "ee4c0d5d6f3cf5a34cd954c7664df425ff5e84aee38704ef61ca5d2a80bf4786",
+      "receiver_counts": {
+        "cold": 6,
+        "edge": 5,
+        "primary": 0,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/candidate": {
+      "effects_vs_candidate": [],
+      "first": {
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 16,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": true,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "245b7811d699ab94c71d74ea2d2452daac3e9ca31b3049700b0d410a8fbcc460",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 2,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/control-demote-urgent": {
+      "effects_vs_candidate": [
+        {
+          "after": 9,
+          "alert": "http-north",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@edge": 9,
+        "http-south@edge": 6,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north",
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "http-north",
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "42d1ce6ccf3902be4d1b0f2216357db1aa372a05f30370c9a21031d57651ea3c",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 5,
+        "primary": 0,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/control-maint-south": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "batch-south",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": 2,
+          "alert": "heartbeat-old",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": 4,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "batch-south@edge": 5,
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "heartbeat-old@edge": 2,
+        "http-north@primary": 16,
+        "http-south@primary": 4,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "heartbeat-old"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 2
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 4
+        },
+        {
+          "departed": [
+            "heartbeat-old"
+          ],
+          "kind": "update",
+          "members": [
+            "batch-south"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [
+            "batch-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "18d5916af8f40a3360d979bb539044b398449e08599e0eb1aaf0d37a406e5055",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 5,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/control-root-console": {
+      "effects_vs_candidate": [
+        {
+          "after": 2,
+          "alert": "relay-north",
+          "before": null,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 16,
+        "http-south@primary": 7,
+        "queue-north@edge": 9,
+        "relay-north@primary": 2
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "relay-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "roots",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 2
+        },
+        {
+          "departed": [
+            "relay-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "roots",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "bb8d083b9cfee1eb06cc11d3d6fafecc839eae6187be90cb7258cb4be32fad24",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 2,
+        "primary": 5,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/control-urgent-cluster-group": {
+      "effects_vs_candidate": [
+        {
+          "after": 11,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 11,
+        "http-south@primary": 6,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [
+            "http-north"
+          ],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        },
+        {
+          "departed": [],
+          "kind": "repeat",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 19
+        }
+      ],
+      "policy_digest": "efe88557c3fc241a424c7aaa5676650e5da0858afa1e521af5c92210c004523d",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 2,
+        "primary": 5,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/control-urgent-wait-1": {
+      "effects_vs_candidate": [
+        {
+          "after": 10,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 5,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 10,
+        "http-south@primary": 5,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 10
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "http-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "585011815ad97c07c488bfae86a0fc7e9ef0b893f9db6b6727798d7b1fcde325",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 2,
+        "primary": 5,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/control-urgent-wait-2": {
+      "effects_vs_candidate": [
+        {
+          "after": 11,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 11,
+        "http-south@primary": 6,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "http-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "4bea7792cf99fd5b92a3299b46607f7c845364c23e370273131f655bf55951b5",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 2,
+        "primary": 5,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/withdraw-A": {
+      "effects_vs_candidate": [
+        {
+          "after": 9,
+          "alert": "http-north",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@edge": 9,
+        "http-south@edge": 6,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north",
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "http-north",
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "0b633d6c6e3031a9d4fe97f18213d1e45dbe82309d0ed25a60c81b79d5bc045d",
+      "receiver_counts": {
+        "cold": 4,
+        "edge": 5,
+        "primary": 0,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/withdraw-AB": {
+      "effects_vs_candidate": [
+        {
+          "after": 6,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": 7,
+          "alert": "http-north",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        },
+        {
+          "after": 7,
+          "alert": "queue-north",
+          "before": 9,
+          "receiver": "edge"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "chiller-north@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@edge": 7,
+        "http-south@edge": 6,
+        "queue-north@edge": 7
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north",
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "update",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 10
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [
+            "http-north"
+          ],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "9fd3bcff2f96ca40ae975f6b9eb8407f37a79c99aeff6286722a4854b6c4b4a1",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 5,
+        "primary": 0,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/withdraw-ABC": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "chiller-aux",
+          "before": 6,
+          "receiver": "cold"
+        },
+        {
+          "after": 3,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": 7,
+          "alert": "http-north",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        },
+        {
+          "after": 7,
+          "alert": "queue-north",
+          "before": 9,
+          "receiver": "edge"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 5,
+        "chiller-north@cold": 3,
+        "fan-north@cold": 11,
+        "http-north@edge": 7,
+        "http-south@edge": 6,
+        "queue-north@edge": 7
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north",
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "update",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 10
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [
+            "http-north"
+          ],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 13
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "f73280328113e55929be38560f92100ba4ac0e346982c921dd446f6a0cec2ca1",
+      "receiver_counts": {
+        "cold": 6,
+        "edge": 5,
+        "primary": 0,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/withdraw-AC": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "chiller-aux",
+          "before": 6,
+          "receiver": "cold"
+        },
+        {
+          "after": 3,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": 9,
+          "alert": "http-north",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        },
+        {
+          "after": 6,
+          "alert": "http-south",
+          "before": null,
+          "receiver": "edge"
+        },
+        {
+          "after": null,
+          "alert": "http-south",
+          "before": 7,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 5,
+        "chiller-north@cold": 3,
+        "fan-north@cold": 11,
+        "http-north@edge": 9,
+        "http-south@edge": 6,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north",
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "south"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "http-north",
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 15
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "638fe69532e7575daad22bde14f86390bc1870819e2631ff1701fcc2bfb28813",
+      "receiver_counts": {
+        "cold": 6,
+        "edge": 5,
+        "primary": 0,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/withdraw-B": {
+      "effects_vs_candidate": [
+        {
+          "after": 6,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": 8,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 6,
+        "chiller-north@cold": 6,
+        "fan-north@cold": 11,
+        "http-north@primary": 8,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 6
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "http-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "819203c91e3ec0cd415443993d74826ca74d042077cc3fffef6f3d09c1e4f0f5",
+      "receiver_counts": {
+        "cold": 5,
+        "edge": 2,
+        "primary": 5,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/withdraw-BC": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "chiller-aux",
+          "before": 6,
+          "receiver": "cold"
+        },
+        {
+          "after": 3,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        },
+        {
+          "after": 8,
+          "alert": "http-north",
+          "before": 16,
+          "receiver": "primary"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 5,
+        "chiller-north@cold": 3,
+        "fan-north@cold": 11,
+        "http-north@primary": 8,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 8
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "http-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "panel"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "e51fd522724e5370eac7a47db9238eec0cbf0874a9ffad21e1e65382b0d1c24f",
+      "receiver_counts": {
+        "cold": 6,
+        "edge": 2,
+        "primary": 5,
+        "review": 0
+      },
+      "sample": "riverside"
+    },
+    "riverside/withdraw-C": {
+      "effects_vs_candidate": [
+        {
+          "after": 5,
+          "alert": "chiller-aux",
+          "before": 6,
+          "receiver": "cold"
+        },
+        {
+          "after": 3,
+          "alert": "chiller-north",
+          "before": null,
+          "receiver": "cold"
+        }
+      ],
+      "first": {
+        "chiller-aux@cold": 5,
+        "chiller-north@cold": 3,
+        "fan-north@cold": 11,
+        "http-north@primary": 16,
+        "http-south@primary": 7,
+        "queue-north@edge": 9
+      },
+      "identical_to_candidate": false,
+      "notifications": [
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 3
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "chiller-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 5
+        },
+        {
+          "departed": [
+            "chiller-north"
+          ],
+          "kind": "update",
+          "members": [
+            "chiller-aux"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-south"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 7
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "queue-north"
+          ],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [
+            "http-south"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "south",
+            "zone": "panel"
+          },
+          "tick": 9
+        },
+        {
+          "departed": [],
+          "kind": "update",
+          "members": [
+            "chiller-aux",
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 11
+        },
+        {
+          "departed": [
+            "queue-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "edge",
+          "relabelled": [],
+          "route": "gateway",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 12
+        },
+        {
+          "departed": [
+            "chiller-aux"
+          ],
+          "kind": "update",
+          "members": [
+            "fan-north"
+          ],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 14
+        },
+        {
+          "departed": [],
+          "kind": "initial",
+          "members": [
+            "http-north"
+          ],
+          "receiver": "primary",
+          "relabelled": [],
+          "route": "urgent-gateway",
+          "tags": {
+            "cluster": "north",
+            "zone": "cabinet"
+          },
+          "tick": 16
+        },
+        {
+          "departed": [
+            "fan-north"
+          ],
+          "kind": "resolved",
+          "members": [],
+          "receiver": "cold",
+          "relabelled": [],
+          "route": "cooling",
+          "tags": {
+            "cluster": "north"
+          },
+          "tick": 18
+        }
+      ],
+      "policy_digest": "274b0a79005dc10cc65853e202b359a43bbe93580dcca738671bc2c51b3cdd2f",
+      "receiver_counts": {
+        "cold": 6,
+        "edge": 2,
+        "primary": 3,
+        "review": 0
+      },
+      "sample": "riverside"
+    }
+  }
+}
