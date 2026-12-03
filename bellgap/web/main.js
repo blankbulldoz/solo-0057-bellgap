@@ -2,6 +2,7 @@ import {read, readJsonFile, write} from './client.js';
 import {renderDecisions, renderEffects, renderExplanation, resetDetails} from './details.js';
 import {byId, element} from './dom.js';
 import {renderHistory, renderMaterials} from './materials.js';
+import {renderReachability} from './reachability.js';
 import {renderTimeline} from './timeline.js';
 
 const state = {materials: {}, result: null, sample: 'riverside', side: 'before', after: null};
@@ -35,6 +36,18 @@ async function inspect() {
   const tick = byId('tick').valueAsNumber;
   const result = await write('inspect', {...runInputs(), tick});
   renderDecisions(result, action(chooseAlert), report());
+}
+
+async function inspectWitness(capture) {
+  const result = await write('inspect', {capture, policy: source(state.side === 'before' ? 'policy' : 'candidate'), tick: 0});
+  byId('tick').value = 0;
+  renderDecisions(result, action(chooseAlert), report());
+  byId('decisions').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+
+async function runReachability() {
+  await renderReachability({capture: source('capture'), policy: source(state.side === 'before' ? 'policy' : 'candidate')},
+    action(inspectWitness));
 }
 
 async function showSide() {
@@ -146,6 +159,7 @@ async function history(after = null) {
 
 byId('load-sample').addEventListener('click', action(() => loadSample(state.sample === 'riverside' ? 'overnight' : 'riverside')));
 byId('replay').addEventListener('click', action(() => run()));
+byId('reachability-run').addEventListener('click', action(runReachability));
 for (const control of document.querySelectorAll('input[name="side"]')) {
   control.addEventListener('change', action(async () => {
     state.side = document.querySelector('input[name="side"]:checked').value;

@@ -98,6 +98,19 @@
       ]
     },
     {
+      "id": "reachability",
+      "name": "上线评审可达性证明",
+      "paths": [
+        "bellgap/reachability.py"
+      ],
+      "responsibility": "路由首匹配联合覆盖与抑制联合标签域的有界可达性证明",
+      "owned_facts": "可达/不可达/未完成判定、可复算见证、覆盖与矛盾依据、节点预算",
+      "consumers": [
+        "application",
+        "screen"
+      ]
+    },
+    {
       "id": "evaluation",
       "name": "结果与证据投影",
       "paths": [
@@ -149,6 +162,7 @@
         "bellgap/web/client.js",
         "bellgap/web/dom.js",
         "bellgap/web/details.js",
+        "bellgap/web/reachability.js",
         "bellgap/web/materials.js",
         "bellgap/web/timeline.js",
         "bellgap/web/base.css",
@@ -319,6 +333,26 @@
       ]
     },
     {
+      "id": "reachability",
+      "name": "上线评审可达性检查",
+      "entry": "POST /api/reachability",
+      "success": "可成立规则给可复算见证，不可达规则给覆盖单元或同键矛盾依据",
+      "failure": "预算耗尽标记分析未完成，越界预算与非法策略被拒绝",
+      "verification": "python3 -m bellgap --check=reachability",
+      "steps": [
+        "按标签键分域回溯，联合所有更靠前首匹配规则判定路由覆盖",
+        "在根目标联合标签域构造不同身份与同值关联标签并复算抑制证据"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "policy",
+        "decisions",
+        "reachability",
+        "screen"
+      ]
+    },
+    {
       "id": "seal",
       "name": "封存实验",
       "entry": "POST /api/seal",
@@ -418,7 +452,8 @@
       ],
       "policy_rules": [
         "validate-policy",
-        "inspect"
+        "inspect",
+        "reachability"
       ],
       "error_propagation": [
         "validate-capture",

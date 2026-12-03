@@ -13,6 +13,7 @@ from .http import make_server
 CASES = (
     'validate-policy', 'register-policy', 'validate-capture', 'register-capture',
     'inspect', 'replay', 'explain', 'compare', 'seal', 'verify', 'catalog', 'receipt',
+    'reachability',
 )
 
 
@@ -92,6 +93,31 @@ class LocalRun:
         require({'alert':'chiller-north','receiver':'cold','before':3,'after':None} in result['effects'], '缺失通知未列出')
         require(self.call('/api/compare', {**args, 'candidate': args['policy']})['effects'] == [], '同策略应无差异')
         return '同录制对照首达变更、重路由和缺失'
+
+    def reachability(self):
+        from pathlib import Path
+        from .codec import decode
+        review = decode((Path(__file__).resolve().parent.parent / 'examples' / 'reachability-policy.json').read_bytes())
+        result = self.call('/api/reachability', {'capture': self.inputs['capture'], 'policy': review})
+        routes = {row['id']: row for row in result['routes']}
+        inhibitions = {row['id']: row for row in result['inhibitions']}
+        require(routes['database-rest']['status'] == 'unreachable', '多规则联合覆盖应判不可达')
+        require(routes['database-rest']['basis']['kind'] == 'covered', '联合覆盖须给出可核对依据')
+        require(len(routes['database-rest']['basis']['covering_rules']) >= 2, '联合覆盖须列出多条优先规则')
+        require(routes['missing-zone-dead']['basis']['kind'] == 'contradiction', '缺失与存在矛盾须定位')
+        require(routes['gateway-any']['status'] == 'reachable' and routes['gateway-any']['witness'], '可达路由须给见证')
+        witness = routes['gateway-any']['witness']
+        probe = self.call('/api/inspect', {'capture': witness['capture'], 'policy': review, 'tick': 0})
+        require(probe['decisions'][0]['route'] == 'gateway-any', '路由见证须能在瞬时检查复算')
+        require(inhibitions['stage-empty-vs-neq-dead']['status'] == 'unreachable', '共享键矛盾须判抑制不可达')
+        muted = inhibitions['north-root-symptoms']
+        require(muted['status'] == 'reachable', '静默根仍应能构造抑制见证')
+        require(muted['witness']['verification']['root']['mutes'] == ['root-north'], '见证根应处于静默')
+        require(not muted['witness']['verification']['target']['visible'], '静默根的目标仍须被抑制')
+        limited = self.call('/api/reachability',
+                            {'capture': self.inputs['capture'], 'policy': review, 'scope': 'routes', 'budget': 50}, 422)
+        require('预算' in limited['error'], '越界预算须被拒绝')
+        return '见证可复算、覆盖与矛盾可核对，静默根仍留抑制证据'
 
     def sealed(self):
         data = self.call('/api/seal', self.inputs)

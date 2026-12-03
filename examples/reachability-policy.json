@@ -1,0 +1,288 @@
+{
+  "name": "上线评审 · 可达性演示策略",
+  "receivers": [
+    {"id": "edge", "name": "边缘值班"},
+    {"id": "primary", "name": "平台主值"},
+    {"id": "cold", "name": "制冷巡检"},
+    {"id": "review", "name": "巡检备班"}
+  ],
+  "fallback": "other",
+  "routes": [
+    {
+      "id": "gateway-zone",
+      "priority": 10,
+      "receiver": "edge",
+      "match": [
+        {"key": "service", "op": "eq", "value": "gateway"},
+        {"key": "zone", "op": "present"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 2,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "gateway-any",
+      "priority": 12,
+      "receiver": "edge",
+      "match": [
+        {"key": "service", "op": "eq", "value": "gateway"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 2,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "empty-zone",
+      "priority": 15,
+      "receiver": "edge",
+      "match": [
+        {"key": "service", "op": "eq", "value": "gateway"},
+        {"key": "zone", "op": "eq", "value": ""}
+      ],
+      "group_by": ["zone"],
+      "wait": 2,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "critical-nonpaged",
+      "priority": 18,
+      "receiver": "primary",
+      "match": [
+        {"key": "severity", "op": "eq", "value": "critical"},
+        {"key": "page", "op": "neq", "value": "on"}
+      ],
+      "group_by": ["service"],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "critical-paged",
+      "priority": 20,
+      "receiver": "primary",
+      "match": [
+        {"key": "severity", "op": "eq", "value": "critical"},
+        {"key": "page", "op": "eq", "value": "on"}
+      ],
+      "group_by": ["service"],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "cooling-warning",
+      "priority": 22,
+      "receiver": "cold",
+      "match": [
+        {"key": "service", "op": "eq", "value": "cooling"},
+        {"key": "severity", "op": "eq", "value": "warning"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "cooling-critical",
+      "priority": 24,
+      "receiver": "cold",
+      "match": [
+        {"key": "service", "op": "eq", "value": "cooling"},
+        {"key": "severity", "op": "eq", "value": "critical"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "database-north",
+      "priority": 26,
+      "receiver": "primary",
+      "match": [
+        {"key": "service", "op": "eq", "value": "database"},
+        {"key": "cluster", "op": "eq", "value": "north"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "database-south",
+      "priority": 28,
+      "receiver": "primary",
+      "match": [
+        {"key": "service", "op": "eq", "value": "database"},
+        {"key": "cluster", "op": "eq", "value": "south"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 1,
+      "interval": 2,
+      "repeat": 5
+    },
+    {
+      "id": "database-absent-cluster",
+      "priority": 29,
+      "receiver": "review",
+      "match": [
+        {"key": "service", "op": "eq", "value": "database"},
+        {"key": "cluster", "op": "absent"}
+      ],
+      "group_by": ["service"],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "database-named-cluster",
+      "priority": 30,
+      "receiver": "review",
+      "match": [
+        {"key": "service", "op": "eq", "value": "database"},
+        {"key": "cluster", "op": "neq", "value": "north"},
+        {"key": "cluster", "op": "neq", "value": "south"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "database-rest",
+      "priority": 31,
+      "receiver": "review",
+      "match": [
+        {"key": "service", "op": "eq", "value": "database"}
+      ],
+      "group_by": ["cluster"],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "missing-zone-dead",
+      "priority": 32,
+      "receiver": "review",
+      "match": [
+        {"key": "zone", "op": "absent"},
+        {"key": "zone", "op": "present"}
+      ],
+      "group_by": ["service"],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "empty-mismatch-dead",
+      "priority": 34,
+      "receiver": "review",
+      "match": [
+        {"key": "stage", "op": "eq", "value": ""},
+        {"key": "stage", "op": "neq", "value": ""}
+      ],
+      "group_by": ["service"],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    },
+    {
+      "id": "other",
+      "priority": 99,
+      "receiver": "review",
+      "match": [],
+      "group_by": ["service"],
+      "wait": 3,
+      "interval": 3,
+      "repeat": 7
+    }
+  ],
+  "mutes": [
+    {
+      "id": "root-north",
+      "start": 0,
+      "end": 5,
+      "match": [
+        {"key": "signal", "op": "eq", "value": "root"},
+        {"key": "cluster", "op": "eq", "value": "north"}
+      ],
+      "reason": "北机房根探针维护窗口"
+    }
+  ],
+  "inhibitions": [
+    {
+      "id": "north-root-symptoms",
+      "root": [
+        {"key": "signal", "op": "eq", "value": "root"},
+        {"key": "cluster", "op": "eq", "value": "north"}
+      ],
+      "target": [
+        {"key": "signal", "op": "eq", "value": "symptom"},
+        {"key": "cluster", "op": "eq", "value": "north"}
+      ],
+      "equal": ["cluster", "service"]
+    },
+    {
+      "id": "cooling-symptoms",
+      "root": [
+        {"key": "signal", "op": "eq", "value": "root"},
+        {"key": "service", "op": "eq", "value": "cooling"}
+      ],
+      "target": [
+        {"key": "signal", "op": "eq", "value": "symptom"},
+        {"key": "service", "op": "eq", "value": "cooling"}
+      ],
+      "equal": ["cluster"]
+    },
+    {
+      "id": "edge-nonempty",
+      "root": [
+        {"key": "signal", "op": "eq", "value": "root"},
+        {"key": "zone", "op": "neq", "value": ""}
+      ],
+      "target": [
+        {"key": "signal", "op": "eq", "value": "symptom"},
+        {"key": "zone", "op": "present"}
+      ],
+      "equal": ["cluster"]
+    },
+    {
+      "id": "partition-symptoms",
+      "root": [
+        {"key": "signal", "op": "eq", "value": "root"},
+        {"key": "partition", "op": "present"}
+      ],
+      "target": [
+        {"key": "signal", "op": "eq", "value": "symptom"},
+        {"key": "partition", "op": "present"}
+      ],
+      "equal": ["partition"]
+    },
+    {
+      "id": "stage-empty-vs-neq-dead",
+      "root": [
+        {"key": "signal", "op": "eq", "value": "root"},
+        {"key": "stage", "op": "eq", "value": ""}
+      ],
+      "target": [
+        {"key": "signal", "op": "eq", "value": "symptom"},
+        {"key": "stage", "op": "neq", "value": ""}
+      ],
+      "equal": ["cluster", "stage"]
+    },
+    {
+      "id": "absent-eq-dead",
+      "root": [
+        {"key": "signal", "op": "eq", "value": "root"},
+        {"key": "rack", "op": "absent"}
+      ],
+      "target": [
+        {"key": "signal", "op": "eq", "value": "symptom"}
+      ],
+      "equal": ["rack"]
+    }
+  ]
+}

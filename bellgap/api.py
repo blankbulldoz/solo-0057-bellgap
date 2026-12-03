@@ -1,4 +1,4 @@
-from . import archive, compare, explain, rehearsal
+from . import archive, compare, explain, reachability, rehearsal
 from .codec import MAX_BODY, digest, encode
 from .materials import normalize, resolve
 from .samples import sample
@@ -47,8 +47,13 @@ class Operations:
             if isinstance(source, str):
                 source = self.vault.read('archive', source)
             return archive.verify(source)
-        if route not in ACTION_FIELDS:
+        if route not in ACTION_FIELDS and route != '/api/reachability':
             raise MissingError('没有该接口')
+        if route == '/api/reachability':
+            fields(body, '可达性请求', ('capture', 'policy'), ('scope', 'budget'))
+            policy = resolve(self.vault, 'policy', body['policy'])
+            scope = body['scope'] if 'scope' in body else 'all'
+            return reachability.reachability_report(policy, scope, body.get('budget'))
         fields(body, '演练请求', ('capture', 'policy', *ACTION_FIELDS[route]))
         capture = resolve(self.vault, 'capture', body['capture'])
         policy = resolve(self.vault, 'policy', body['policy'])
@@ -59,6 +64,10 @@ class Operations:
         if route == '/api/compare':
             candidate = resolve(self.vault, 'policy', body['candidate'])
             return compare.compare(capture, policy, candidate)
+        if route == '/api/reachability':
+            scope = body['scope'] if 'scope' in body else 'all'
+            budget = body.get('budget')
+            return reachability.reachability_report(policy, scope, budget)
         if route == '/api/seal':
             evidence = archive.make_archive(capture, policy)
             if len(encode({'archive': evidence})) > MAX_BODY:

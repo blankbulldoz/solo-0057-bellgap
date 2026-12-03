@@ -48,6 +48,10 @@
       "command": "python3 -m bellgap --check=compare"
     },
     {
+      "workflow_id": "reachability",
+      "command": "python3 -m bellgap --check=reachability"
+    },
+    {
       "workflow_id": "seal",
       "command": "python3 -m bellgap --check=seal"
     },
